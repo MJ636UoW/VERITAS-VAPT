@@ -19,7 +19,13 @@ VERITAS-VAPT investigates whether a machine-checkable evidence lifecycle, determ
 - `config/default.yaml` — External configuration and safety policy invariants.
 - `src/veritas_vapt/` — Core domain models, deterministic verification rules, structured logging, and SQLite persistence.
 - `tests/` — Unit and integration test suite.
-- `docs/architecture.md` — Milestone 1 architecture and lifecycle specification.
+- `docs/` — Formal architecture, threat model, verification policy, audit, and test results:
+  - [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) — 10-component system architecture and present vs. proposed scope.
+  - [docs/DATA_FLOW.md](docs/DATA_FLOW.md) — Trust boundaries, sequence diagrams, and state machines.
+  - [docs/THREAT_MODEL.md](docs/THREAT_MODEL.md) — Threat scenarios, security controls, and safety boundaries.
+  - [docs/VERIFICATION_POLICY.md](docs/VERIFICATION_POLICY.md) — Epistemic rules, selective invalidation, and reproducibility contract.
+  - [docs/ARCHITECTURE_DECISIONS.md](docs/ARCHITECTURE_DECISIONS.md) — Architecture Decision Records (ADRs).
+  - [docs/CODE_AUDIT.md](docs/CODE_AUDIT.md), [docs/KNOWN_LIMITATIONS.md](docs/KNOWN_LIMITATIONS.md), [docs/TEST_RESULTS.md](docs/TEST_RESULTS.md) — Milestone 1 audit artifacts.
 
 ## Setup and Testing
 
@@ -31,5 +37,5 @@ python -m venv .venv
 
 ## Milestone Status
 
-- **Milestone 1 (Core Schemas, Deterministic Verification & SQLite Lifecycle):** Implemented and tested. See [docs/architecture.md](docs/architecture.md).
-- **Upcoming:** FastAPI REST API, local Ollama adapter, and synthetic target harness.
+- **Milestone 1 (Core Schemas, Deterministic Verification & SQLite Lifecycle):** Implemented, audited, and tested. See [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) and [docs/TEST_RESULTS.md](docs/TEST_RESULTS.md).
+- **Upcoming:** FastAPI REST API, local Ollama adapter, bounded probe runners, and synthetic target harness.
