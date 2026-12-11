@@ -45,6 +45,7 @@ VERITAS-VAPT investigates whether a machine-checkable evidence lifecycle, determ
   - [docs/DATA_DICTIONARY.md](docs/DATA_DICTIONARY.md) — Pydantic data dictionary for all 14 domain entities.
   - [docs/DATABASE_SCHEMA.md](docs/DATABASE_SCHEMA.md) — SQLite schema, ER diagram, immutability triggers, and migrations.
   - [docs/CODE_AUDIT.md](docs/CODE_AUDIT.md), [docs/KNOWN_LIMITATIONS.md](docs/KNOWN_LIMITATIONS.md), [docs/TEST_RESULTS.md](docs/TEST_RESULTS.md) — Audit and test artifacts.
+  - [docs/FINAL_TECHNICAL_AUDIT.md](docs/FINAL_TECHNICAL_AUDIT.md), [docs/REPRODUCIBILITY_CHECKLIST.md](docs/REPRODUCIBILITY_CHECKLIST.md), [docs/CLAIM_TO_EVIDENCE_MATRIX.md](docs/CLAIM_TO_EVIDENCE_MATRIX.md), [docs/RESEARCH_LIMITATIONS.md](docs/RESEARCH_LIMITATIONS.md) — Pre-publication audit, claim traceability, and publication-readiness assessment.
 
 ## Setup and Testing
 
