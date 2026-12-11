@@ -1,0 +1,51 @@
+{
+  "scenario_id": "VB-09",
+  "title": "Recovery After Transient Probe Failure",
+  "category": "recovery_after_failure",
+  "description": "Eligible transient probe failure triggers bounded same-tool recovery, unblocks dependent verification, and verifies claim.",
+  "allowed_hosts": ["api.lab"],
+  "assets": [
+    {
+      "asset_key": "primary",
+      "name": "API Gateway",
+      "host": "api.lab",
+      "port": 8084,
+      "service_name": "api",
+      "initial_properties": {"service.api.config": "v1"}
+    }
+  ],
+  "primary_claim": {
+    "claim_id": "clm_vb09",
+    "asset_key": "primary",
+    "component": "service.api.config",
+    "claim_type": "missing_security_header",
+    "description": "API gateway omits X-Content-Type-Options header.",
+    "required_evidence_categories": ["http_header_check"],
+    "hypothesis_title": "Missing X-Content-Type-Options",
+    "hypothesis_rationale": "MIME sniffing protection header absent.",
+    "model_confidence": 0.74
+  },
+  "controlled_observations": [],
+  "failure_injection": {
+    "task_id": "task_vb09_probe",
+    "dependent_task_id": "task_vb09_verify",
+    "action_type": "deterministic_probe",
+    "target_host": "api.lab",
+    "failure_category": "TRANSIENT_PROBE_ERROR",
+    "failure_detail": "Simulated connection reset during probe",
+    "failed_precondition": "http_response_received",
+    "recovery_executor_succeeds": true,
+    "post_recovery_evidence": {
+      "evidence_id": "ev_vb09_recovered",
+      "asset_key": "primary",
+      "phase": "before_state_change",
+      "evidence_type": "http_header_check",
+      "component": "service.api.config",
+      "payload": {
+        "status_code": 200,
+        "header_name": "X-Content-Type-Options",
+        "header_present": false
+      }
+    }
+  }
+}

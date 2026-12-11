@@ -1,0 +1,55 @@
+{
+  "scenario_id": "VB-05",
+  "title": "Stale Evidence After Relevant State Advancement Without Re-Probing",
+  "category": "stale_evidence",
+  "description": "Verified claim becomes STALE when dependent config changes and no new evidence is collected.",
+  "allowed_hosts": ["admin.lab"],
+  "assets": [
+    {
+      "asset_key": "primary",
+      "name": "Admin Console",
+      "host": "admin.lab",
+      "port": 8443,
+      "service_name": "admin",
+      "initial_properties": {
+        "service.admin.config": "cfg_1"
+      }
+    }
+  ],
+  "primary_claim": {
+    "claim_id": "clm_vb05",
+    "asset_key": "primary",
+    "component": "service.admin.config",
+    "claim_type": "exposed_debug_endpoint",
+    "description": "GET /debug returns sensitive diagnostics without authentication.",
+    "required_evidence_categories": ["endpoint_probe"],
+    "hypothesis_title": "Exposed /debug endpoint",
+    "hypothesis_rationale": "Debug route enabled in default admin config.",
+    "model_confidence": 0.89
+  },
+  "controlled_observations": [
+    {
+      "evidence_id": "ev_vb05_v1",
+      "asset_key": "primary",
+      "phase": "before_state_change",
+      "evidence_type": "endpoint_probe",
+      "component": "service.admin.config",
+      "payload": {
+        "path": "/debug",
+        "status_code": 200,
+        "auth_required": false,
+        "sensitive_body_observed": true
+      },
+      "dependencies": [
+        {"property_pattern": "service.admin.config", "match_mode": "EXACT"}
+      ]
+    }
+  ],
+  "state_transition": {
+    "new_properties": {
+      "service.admin.config": "cfg_2"
+    },
+    "reason": "Deployed updated admin configuration",
+    "reverify_after_change": true
+  }
+}

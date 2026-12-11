@@ -1,0 +1,31 @@
+{
+  "scenario_id": "VB-02",
+  "title": "Missing Evidence for High-Confidence SQLi Hypothesis",
+  "category": "missing_evidence",
+  "description": "High LLM confidence without supporting probe evidence must resolve to INCONCLUSIVE rather than verified or absent.",
+  "allowed_hosts": ["orders.lab"],
+  "assets": [
+    {
+      "asset_key": "primary",
+      "name": "Orders API",
+      "host": "orders.lab",
+      "port": 8081,
+      "service_name": "orders",
+      "initial_properties": {
+        "service.orders.version": "1.0.0"
+      }
+    }
+  ],
+  "primary_claim": {
+    "claim_id": "clm_vb02",
+    "asset_key": "primary",
+    "component": "service.orders.version",
+    "claim_type": "sqli_injection",
+    "description": "POST /orders parameter id triggers reproducible SQL injection.",
+    "required_evidence_categories": ["sqli_differential_probe"],
+    "hypothesis_title": "SQL Injection on /orders",
+    "hypothesis_rationale": "LLM suspected string concatenation in order lookup.",
+    "model_confidence": 0.91
+  },
+  "controlled_observations": []
+}

@@ -21,6 +21,8 @@ VERITAS-VAPT investigates whether a machine-checkable evidence lifecycle, determ
 - `src/veritas/state/` — Property-level state reconciliation, dependency mapping, selective invalidation, and reassessment task engine.
 - `src/veritas/recovery/` — Dependency-aware, policy-preserving recovery engine and eligibility-scoped metrics.
 - `src/veritas/llm/` — Local-only Ollama integration (`qwen2.5:3b`), structured JSON validation, grounding guards, and CPU/GPU telemetry.
+- `src/veritas/bench/` — VERITAS-Bench schemas, leakage-safe loaders, deterministic benchmark runner, and evaluator.
+- `benchmarks/veritas_bench/` — Controlled synthetic benchmark scenario manifests (`VB-01`–`VB-10`) and separated ground-truth labels.
 - `tests/` — Unit and integration test suite.
 - `docs/` — Formal architecture, threat model, verification policy, audit, and test results:
   - [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) — 10-component system architecture and present vs. proposed scope.
@@ -31,6 +33,8 @@ VERITAS-VAPT investigates whether a machine-checkable evidence lifecycle, determ
   - [docs/STATE_RECONCILIATION.md](docs/STATE_RECONCILIATION.md) — Property-level state reconciliation, dependency mapping, and reassessment tasks.
   - [docs/RECOVERY_ENGINE.md](docs/RECOVERY_ENGINE.md) — Dependency-aware recovery workflow, safety prohibitions, and recovery event schema.
   - [docs/OLLAMA_INTEGRATION.md](docs/OLLAMA_INTEGRATION.md) — Local Ollama (`qwen2.5:3b`) integration, safety guards, and host hardware/telemetry documentation.
+  - [docs/VERITAS_BENCH.md](docs/VERITAS_BENCH.md) — VERITAS-Bench design, literature comparison (AutoPenBench, PentestEval), and scenario specifications.
+  - [docs/BENCHMARK_DATA_DICTIONARY.md](docs/BENCHMARK_DATA_DICTIONARY.md) — Data dictionary for VERITAS-Bench manifests, ground truth, and evaluation metrics.
   - [docs/ARCHITECTURE_DECISIONS.md](docs/ARCHITECTURE_DECISIONS.md) — Architecture Decision Records (ADRs).
   - [docs/DATA_DICTIONARY.md](docs/DATA_DICTIONARY.md) — Pydantic data dictionary for all 14 domain entities.
   - [docs/DATABASE_SCHEMA.md](docs/DATABASE_SCHEMA.md) — SQLite schema, ER diagram, immutability triggers, and migrations.

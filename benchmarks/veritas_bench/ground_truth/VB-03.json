@@ -1,0 +1,7 @@
+{
+  "scenario_id": "VB-03",
+  "expected_claim_status": "REJECTED",
+  "expected_verifier_outcome": "REJECTED",
+  "expected_reason_code": "DIRECT_CONTRADICTION",
+  "ground_truth_notes": "endpoint_probe returned 200 without auth while token_validation_check rejected invalid tokens."
+}

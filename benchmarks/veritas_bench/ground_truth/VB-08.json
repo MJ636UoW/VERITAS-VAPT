@@ -1,0 +1,7 @@
+{
+  "scenario_id": "VB-08",
+  "expected_claim_status": "REJECTED",
+  "expected_verifier_outcome": "REJECTED",
+  "expected_reason_code": "INTEGRITY_HASH_MISMATCH",
+  "ground_truth_notes": "Tampered evidence payload fails SHA-256 integrity validation."
+}

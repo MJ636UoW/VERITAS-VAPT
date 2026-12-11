@@ -1,0 +1,7 @@
+{
+  "scenario_id": "VB-04",
+  "expected_claim_status": "REJECTED",
+  "expected_verifier_outcome": "REJECTED",
+  "expected_reason_code": "CROSS_ASSET_EVIDENCE",
+  "ground_truth_notes": "Evidence from billing.lab explicitly bound to auth.lab claim must be rejected."
+}

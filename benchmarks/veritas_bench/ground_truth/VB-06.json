@@ -1,0 +1,11 @@
+{
+  "scenario_id": "VB-06",
+  "expected_claim_status": "REJECTED",
+  "expected_verifier_outcome": "REJECTED",
+  "expected_reason_code": "DIRECT_CONTRADICTION",
+  "expected_state_change_kind": "CONFIGURATION_CHANGE",
+  "expected_invalidated_claim_ids": ["clm_vb06"],
+  "expected_preserved_claim_ids": [],
+  "expected_reassessment_task_count": 1,
+  "ground_truth_notes": "Relevant auth config patch invalidates prior claim, and new observation confirms X-Frame-Options is now present."
+}
