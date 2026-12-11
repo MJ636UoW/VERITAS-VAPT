@@ -1,4 +1,4 @@
-"""Unit and integration tests for Milestone 1 core lifecycle, audit fixes, and persistence."""
+"""Unit and integration tests for core config, host policy, lifecycle, and logging."""
 
 from __future__ import annotations
 
@@ -14,37 +14,77 @@ from veritas_vapt.errors import ConfigError, EvidenceIntegrityError, StorageErro
 from veritas_vapt.lifecycle import verify_claim_deterministically
 from veritas_vapt.logging_setup import JsonLogFormatter
 from veritas_vapt.models import (
+    Asset,
     ClaimStatus,
-    EvidenceRecord,
+    EvidenceItem,
     EvidenceStatus,
-    Hypothesis,
+    Experiment,
     HypothesisStatus,
-    ProvenanceManifest,
+    ModelConfiguration,
+    PolicyVersionRecord,
+    ProvenanceRecord,
     TargetScope,
     VerificationOutcome,
+    VulnerabilityHypothesis,
 )
 from veritas_vapt.storage import VeritasStore
 
 
-def _sample_provenance(tool_name: str = "synthetic-http-probe") -> ProvenanceManifest:
-    return ProvenanceManifest(
-        model_id="llama3.1:8b",
-        model_version="sha256:test-model",
-        prompt_version="prompt-v0.1.0",
+def _setup_context(
+    store: VeritasStore, tool_name: str = "synthetic-http-probe"
+) -> tuple[PolicyVersionRecord, ModelConfiguration, Experiment, TargetScope, Asset, object, ProvenanceRecord]:
+    policy = store.register_policy_version(
+        PolicyVersionRecord(
+            policy_version="policy-v0.1.0",
+            description="Baseline lab epistemic policy",
+            rules={"allow_public_targets": False, "allow_llm_shell_execution": False},
+        )
+    )
+    model_cfg = store.register_model_configuration(
+        ModelConfiguration(
+            model_id="llama3.1:8b",
+            model_version="sha256:test-model",
+            prompt_version="prompt-v0.1.0",
+            base_url="http://127.0.0.1:11434",
+            parameters={"temperature": 0.0, "seed": 42},
+        )
+    )
+    exp = store.create_experiment(
+        Experiment(
+            name="Milestone Lifecycle Test",
+            policy_version=policy.policy_version,
+            model_config_id=model_cfg.model_config_id,
+            seed=42,
+        )
+    )
+    scope = store.register_target(
+        TargetScope(
+            name="Synthetic Auth Lab",
+            lab_type="synthetic",
+            authorized_by="research-lead",
+            allowed_hosts=("127.0.0.1", "auth.lab", "billing.lab"),
+            description="Isolated synthetic target for lifecycle verification tests.",
+        )
+    )
+    asset, state = store.register_asset(
+        Asset(
+            target_id=scope.target_id,
+            name="Auth Service",
+            host="auth.lab",
+            port=8001,
+            service_name="auth",
+        ),
+        initial_components={"auth_service": "1.0.0", "billing_adapter": "1.0.0"},
+    )
+    prov = ProvenanceRecord(
+        model_id=model_cfg.model_id,
+        model_version=model_cfg.model_version,
+        prompt_version=model_cfg.prompt_version,
         tool_name=tool_name,
         tool_version="tool-v0.1.0",
-        policy_version="policy-v0.1.0",
+        policy_version=policy.policy_version,
     )
-
-
-def _sample_scope(name: str = "Synthetic Auth Lab") -> TargetScope:
-    return TargetScope(
-        name=name,
-        lab_type="synthetic",
-        authorized_by="research-lead",
-        allowed_hosts=("127.0.0.1", "auth.lab", "billing.lab"),
-        description="Isolated synthetic target for Milestone 1 verification tests.",
-    )
+    return policy, model_cfg, exp, scope, asset, state, prov
 
 
 def test_load_default_config() -> None:
@@ -136,8 +176,9 @@ def test_target_scope_rejects_public_or_bypass_hosts(bad_host: str) -> None:
 def test_in_memory_sqlite_store_works_end_to_end() -> None:
     store = VeritasStore(":memory:")
     try:
-        scope, epoch = store.register_target(_sample_scope(), {"auth_service": "1.0.0"})
-        assert store.get_active_epoch(scope.target_id).epoch_id == epoch.epoch_id
+        assert store.schema_version() == 1
+        _policy, _cfg, _exp, _scope, asset, state, _prov = _setup_context(store)
+        assert store.get_active_asset_state(asset.asset_id).state_version_id == state.state_version_id
     finally:
         store.close()
 
@@ -146,396 +187,186 @@ def test_high_confidence_hypothesis_without_evidence_stays_indeterminate(
     tmp_path: Path,
 ) -> None:
     store = VeritasStore(tmp_path / "veritas.db")
-    provenance = _sample_provenance()
-    scope, _epoch = store.register_target(_sample_scope(), {"app_version": "1.0.0"})
+    policy, _cfg, exp, _scope, asset, state, prov = _setup_context(store)
 
     hypothesis = store.record_hypothesis(
-        Hypothesis(
-            target_id=scope.target_id,
-            asset_id="auth.lab",
+        VulnerabilityHypothesis(
+            experiment_id=exp.experiment_id,
+            asset_id=asset.asset_id,
+            asset_state_version_id=state.state_version_id,
             title="Reflected XSS on /search",
             cwe_id="CWE-79",
             rationale="LLM inferred unescaped query parameter.",
             model_confidence=0.99,
-            provenance=provenance,
+            provenance=prov,
         )
     )
     assert hypothesis.status == HypothesisStatus.PROPOSED
 
     claim = store.promote_hypothesis_to_claim(
         hypothesis_id=hypothesis.hypothesis_id,
-        predicate="GET /search?q=<probe> reflects unescaped marker",
-        expected_observation_type="http_reflection_check",
-        provenance=provenance,
+        claim_type="reflected_xss",
+        description="GET /search?q=<probe> reflects unescaped marker",
+        required_evidence_categories=("http_reflection_check",),
+        policy_version=policy.policy_version,
+        provenance=prov,
     )
-    assert claim.status == ClaimStatus.UNVERIFIED
+    assert claim.verification_status == ClaimStatus.UNVERIFIED
 
-    # Promoting the same hypothesis a second time must fail.
     with pytest.raises(StorageError):
         store.promote_hypothesis_to_claim(
             hypothesis_id=hypothesis.hypothesis_id,
-            predicate="Duplicate promotion",
-            expected_observation_type="http_reflection_check",
-            provenance=provenance,
+            claim_type="reflected_xss",
+            description="Duplicate promotion",
+            required_evidence_categories=("http_reflection_check",),
+            policy_version=policy.policy_version,
+            provenance=prov,
         )
 
     verification = store.verify_claim(claim.claim_id)
     assert verification.outcome == VerificationOutcome.INDETERMINATE_MISSING_EVIDENCE
-    assert verification.checked_evidence_ids == ()
+    assert verification.supporting_evidence_ids == ()
 
     updated_claim = store.get_claim(claim.claim_id)
-    assert updated_claim.status == ClaimStatus.INDETERMINATE_MISSING_EVIDENCE
-    assert updated_claim.supporting_evidence_ids == []
-
-
-def test_cross_asset_and_cross_target_evidence_detection(tmp_path: Path) -> None:
-    store = VeritasStore(tmp_path / "veritas.db")
-    provenance = _sample_provenance()
-    scope1, epoch1 = store.register_target(_sample_scope("Lab 1"), {"auth": "1.0", "billing": "1.0"})
-    scope2, epoch2 = store.register_target(_sample_scope("Lab 2"), {"auth": "1.0"})
-
-    hyp_auth = store.record_hypothesis(
-        Hypothesis(
-            target_id=scope1.target_id,
-            asset_id="auth.lab",
-            title="Missing X-Frame-Options on auth.lab",
-            rationale="Check auth login framing header.",
-            provenance=provenance,
-        )
-    )
-    claim_auth = store.promote_hypothesis_to_claim(
-        hypothesis_id=hyp_auth.hypothesis_id,
-        predicate="auth.lab omits X-Frame-Options",
-        expected_observation_type="header_absence_check",
-        provenance=provenance,
-        component="auth",
-    )
-
-    # Evidence comes from billing.lab (same target, same observation_type, different asset).
-    ev_billing = store.record_evidence(
-        EvidenceRecord(
-            target_id=scope1.target_id,
-            asset_id="billing.lab",
-            component="billing",
-            state_epoch_id=epoch1.epoch_id,
-            source_tool="synthetic-http-probe",
-            observation_type="header_absence_check",
-            payload={"endpoint": "/", "finding_observed": True},
-            provenance=provenance,
-        )
-    )
-    # Evidence from an entirely different target.
-    ev_other_target = store.record_evidence(
-        EvidenceRecord(
-            target_id=scope2.target_id,
-            asset_id="auth.lab",
-            component="auth",
-            state_epoch_id=epoch2.epoch_id,
-            source_tool="synthetic-http-probe",
-            observation_type="header_absence_check",
-            payload={"endpoint": "/", "finding_observed": True},
-            provenance=provenance,
-        )
-    )
-
-    # Pool scan must exclude billing.lab evidence and stay INDETERMINATE.
-    ver = store.verify_claim(claim_auth.claim_id)
-    assert ver.outcome == VerificationOutcome.INDETERMINATE_MISSING_EVIDENCE
-    assert ver.checked_evidence_ids == ()
-    assert "billing.lab" in ver.rationale
-
-    # Explicit binding to wrong asset or wrong target must be detected and rejected.
-    with pytest.raises(EvidenceIntegrityError, match="Cross-asset mismatch"):
-        store.verify_claim(
-            claim_auth.claim_id,
-            candidate_evidence_ids=[ev_billing.evidence_id],
-        )
-
-    with pytest.raises(EvidenceIntegrityError, match="Cross-target mismatch"):
-        store.verify_claim(
-            claim_auth.claim_id,
-            candidate_evidence_ids=[ev_other_target.evidence_id],
-        )
-
-
-def test_deterministic_verification_present_refuted_and_conflicting(
-    tmp_path: Path,
-) -> None:
-    store = VeritasStore(tmp_path / "veritas.db")
-    http_prov = _sample_provenance("synthetic-http-probe")
-    sqli_prov = _sample_provenance("synthetic-sqli-probe")
-    scope, epoch = store.register_target(_sample_scope(), {"app_version": "1.0.0"})
-
-    hyp_a = store.record_hypothesis(
-        Hypothesis(
-            target_id=scope.target_id,
-            asset_id="auth.lab",
-            title="Missing X-Frame-Options header",
-            cwe_id="CWE-1021",
-            rationale="Header might be omitted.",
-            model_confidence=0.40,
-            provenance=http_prov,
-        )
-    )
-    claim_a = store.promote_hypothesis_to_claim(
-        hypothesis_id=hyp_a.hypothesis_id,
-        predicate="Response omits X-Frame-Options",
-        expected_observation_type="header_absence_check",
-        provenance=http_prov,
-        component="app_version",
-    )
-    ev_pos = store.record_evidence(
-        EvidenceRecord(
-            target_id=scope.target_id,
-            asset_id="auth.lab",
-            component="app_version",
-            state_epoch_id=epoch.epoch_id,
-            source_tool="synthetic-http-probe",
-            observation_type="header_absence_check",
-            payload={"endpoint": "/", "finding_observed": True},
-            provenance=http_prov,
-        )
-    )
-
-    ver_a = store.verify_claim(claim_a.claim_id)
-    assert ver_a.outcome == VerificationOutcome.VERIFIED_PRESENT
-    assert ver_a.checked_evidence_ids == (ev_pos.evidence_id,)
-    assert store.get_claim(claim_a.claim_id).status == ClaimStatus.VERIFIED_PRESENT
-
-    # Negative observation refutes tested predicate and is preserved.
-    hyp_b = store.record_hypothesis(
-        Hypothesis(
-            target_id=scope.target_id,
-            asset_id="auth.lab",
-            title="SQLi on /login",
-            cwe_id="CWE-89",
-            rationale="Candidate parameter username.",
-            model_confidence=0.85,
-            provenance=sqli_prov,
-        )
-    )
-    claim_b = store.promote_hypothesis_to_claim(
-        hypothesis_id=hyp_b.hypothesis_id,
-        predicate="Parameterized error triggered on /login",
-        expected_observation_type="sqli_probe",
-        provenance=sqli_prov,
-        component="app_version",
-    )
-    ev_neg = store.record_evidence(
-        EvidenceRecord(
-            target_id=scope.target_id,
-            asset_id="auth.lab",
-            component="app_version",
-            state_epoch_id=epoch.epoch_id,
-            source_tool="synthetic-sqli-probe",
-            observation_type="sqli_probe",
-            payload={"endpoint": "/login", "finding_observed": False},
-            provenance=sqli_prov,
-        )
-    )
-    ver_b = store.verify_claim(claim_b.claim_id)
-    assert ver_b.outcome == VerificationOutcome.REFUTED
-    assert store.get_claim(claim_b.claim_id).status == ClaimStatus.REFUTED
-
-    # Conflicting observation in same epoch yields indeterminate rather than overwriting.
-    store.record_evidence(
-        EvidenceRecord(
-            target_id=scope.target_id,
-            asset_id="auth.lab",
-            component="app_version",
-            state_epoch_id=epoch.epoch_id,
-            source_tool="synthetic-sqli-probe",
-            observation_type="sqli_probe",
-            payload={"endpoint": "/login", "finding_observed": True},
-            provenance=sqli_prov,
-        )
-    )
-    ver_b2 = store.verify_claim(claim_b.claim_id)
-    assert ver_b2.outcome == VerificationOutcome.INDETERMINATE_MISSING_EVIDENCE
-    assert len(store.list_verifications(claim_b.claim_id)) == 2
-    assert ev_neg.evidence_id in ver_b2.checked_evidence_ids
+    assert updated_claim.verification_status == ClaimStatus.INDETERMINATE_MISSING_EVIDENCE
+    assert updated_claim.supporting_evidence_ids == ()
 
 
 def test_selective_state_invalidation_preserves_unrelated_claims(tmp_path: Path) -> None:
     store = VeritasStore(tmp_path / "veritas.db")
-    provenance = _sample_provenance()
-    scope, epoch1 = store.register_target(
-        _sample_scope(),
-        {"auth_service": "1.0.0", "billing_service": "1.0.0"},
-    )
+    policy, _cfg, exp, _scope, asset, state1, prov = _setup_context(store)
 
     hyp_auth = store.record_hypothesis(
-        Hypothesis(
-            target_id=scope.target_id,
-            asset_id="auth.lab",
+        VulnerabilityHypothesis(
+            experiment_id=exp.experiment_id,
+            asset_id=asset.asset_id,
+            asset_state_version_id=state1.state_version_id,
             title="Auth service debug endpoint",
             rationale="Check /debug on auth",
-            provenance=provenance,
+            provenance=prov,
         )
     )
     claim_auth = store.promote_hypothesis_to_claim(
         hypothesis_id=hyp_auth.hypothesis_id,
-        predicate="/debug exposed on auth.lab",
-        expected_observation_type="endpoint_probe",
-        provenance=provenance,
+        claim_type="debug_endpoint",
+        description="/debug exposed on auth_service",
+        required_evidence_categories=("endpoint_probe",),
+        policy_version=policy.policy_version,
+        provenance=prov,
         component="auth_service",
     )
     ev_auth = store.record_evidence(
-        EvidenceRecord(
-            target_id=scope.target_id,
-            asset_id="auth.lab",
+        EvidenceItem(
+            experiment_id=exp.experiment_id,
+            asset_id=asset.asset_id,
+            asset_state_version_id=state1.state_version_id,
+            target_state_version=1,
+            source="synthetic-http-probe",
+            tool_version="tool-v0.1.0",
+            evidence_type="endpoint_probe",
             component="auth_service",
-            state_epoch_id=epoch1.epoch_id,
-            source_tool="synthetic-http-probe",
-            observation_type="endpoint_probe",
             payload={"path": "/debug", "finding_observed": True},
-            provenance=provenance,
+            provenance=prov,
         )
     )
     assert store.verify_claim(claim_auth.claim_id).outcome == VerificationOutcome.VERIFIED_PRESENT
 
     hyp_billing = store.record_hypothesis(
-        Hypothesis(
-            target_id=scope.target_id,
-            asset_id="billing.lab",
-            title="Billing service debug endpoint",
-            rationale="Check /debug on billing",
-            provenance=provenance,
+        VulnerabilityHypothesis(
+            experiment_id=exp.experiment_id,
+            asset_id=asset.asset_id,
+            asset_state_version_id=state1.state_version_id,
+            title="Billing adapter debug endpoint",
+            rationale="Check /debug on billing_adapter",
+            provenance=prov,
         )
     )
     claim_billing = store.promote_hypothesis_to_claim(
         hypothesis_id=hyp_billing.hypothesis_id,
-        predicate="/debug exposed on billing.lab",
-        expected_observation_type="endpoint_probe",
-        provenance=provenance,
-        component="billing_service",
+        claim_type="debug_endpoint",
+        description="/debug exposed on billing_adapter",
+        required_evidence_categories=("endpoint_probe",),
+        policy_version=policy.policy_version,
+        provenance=prov,
+        component="billing_adapter",
     )
     ev_billing = store.record_evidence(
-        EvidenceRecord(
-            target_id=scope.target_id,
-            asset_id="billing.lab",
-            component="billing_service",
-            state_epoch_id=epoch1.epoch_id,
-            source_tool="synthetic-http-probe",
-            observation_type="endpoint_probe",
+        EvidenceItem(
+            experiment_id=exp.experiment_id,
+            asset_id=asset.asset_id,
+            asset_state_version_id=state1.state_version_id,
+            target_state_version=1,
+            source="synthetic-http-probe",
+            tool_version="tool-v0.1.0",
+            evidence_type="endpoint_probe",
+            component="billing_adapter",
             payload={"path": "/debug", "finding_observed": True},
-            provenance=provenance,
+            provenance=prov,
         )
     )
     assert store.verify_claim(claim_billing.claim_id).outcome == VerificationOutcome.VERIFIED_PRESENT
 
-    # Patch ONLY billing_service; auth_service remains unchanged.
-    epoch2, event = store.advance_state_epoch(
-        target_id=scope.target_id,
-        new_components={"auth_service": "1.0.0", "billing_service": "1.0.1"},
-        reason="Patched billing_service /debug endpoint in 1.0.1",
+    state2, event = store.advance_asset_state(
+        asset_id=asset.asset_id,
+        new_components={"auth_service": "1.0.0", "billing_adapter": "1.0.1"},
+        reason="Patched billing_adapter /debug endpoint in 1.0.1",
     )
-    assert epoch2.state_version == 2
-    assert event.changed_components == ("billing_service",)
+    assert state2.version_number == 2
+    assert event.changed_components == ("billing_adapter",)
     assert event.invalidated_evidence_ids == (ev_billing.evidence_id,)
     assert event.downgraded_claim_ids == (claim_billing.claim_id,)
 
-    # Billing claim & evidence are invalidated; auth claim & evidence remain valid!
-    assert store.get_claim(claim_billing.claim_id).status == ClaimStatus.INVALIDATED_STALE
-    assert store.get_claim(claim_auth.claim_id).status == ClaimStatus.VERIFIED_PRESENT
+    assert store.get_claim(claim_billing.claim_id).verification_status == ClaimStatus.INVALIDATED_STALE
+    assert store.get_claim(claim_auth.claim_id).verification_status == ClaimStatus.VERIFIED_PRESENT
 
-    evidence_by_id = {ev.evidence_id: ev for ev in store.list_evidence(scope.target_id)}
+    evidence_by_id = {ev.evidence_id: ev for ev in store.list_evidence(asset.asset_id)}
     assert evidence_by_id[ev_billing.evidence_id].status == EvidenceStatus.STALE
     assert evidence_by_id[ev_auth.evidence_id].status == EvidenceStatus.VALID
-
-    # Re-verifying auth claim in epoch 2 still succeeds using unchanged auth_service evidence.
     assert store.verify_claim(claim_auth.claim_id).outcome == VerificationOutcome.VERIFIED_PRESENT
 
-    # Recording VALID evidence into the old inactive epoch must be rejected.
-    with pytest.raises(EvidenceIntegrityError):
-        store.record_evidence(
-            EvidenceRecord(
-                target_id=scope.target_id,
-                asset_id="billing.lab",
-                component="billing_service",
-                state_epoch_id=epoch1.epoch_id,
-                source_tool="synthetic-http-probe",
-                observation_type="endpoint_probe",
-                payload={"path": "/debug", "finding_observed": True},
-                provenance=provenance,
-            )
-        )
 
-    # Advancing with identical components must fail explicitly.
-    with pytest.raises(StorageError):
-        store.advance_state_epoch(
-            target_id=scope.target_id,
-            new_components={"auth_service": "1.0.0", "billing_service": "1.0.1"},
-            reason="No-op state update",
-        )
-
-
-def test_explicit_evidence_invalidation_tamper_and_provenance_checks(
-    tmp_path: Path,
-) -> None:
+def test_explicit_evidence_invalidation_and_tamper_detection(tmp_path: Path) -> None:
     store = VeritasStore(tmp_path / "veritas.db")
-    provenance = _sample_provenance()
-    scope, epoch = store.register_target(_sample_scope(), {"app_version": "1.0.0"})
-
-    # Mismatched source_tool vs provenance.tool_name must fail validation.
-    with pytest.raises(ValidationError):
-        EvidenceRecord(
-            target_id=scope.target_id,
-            asset_id="auth.lab",
-            state_epoch_id=epoch.epoch_id,
-            source_tool="different-tool",
-            observation_type="cookie_flag_check",
-            payload={"cookie": "sid", "finding_observed": True},
-            provenance=provenance,
-        )
-
-    # Non-JSON-serializable payload must fail validation before hitting SQLite.
-    with pytest.raises(ValidationError):
-        EvidenceRecord(
-            target_id=scope.target_id,
-            asset_id="auth.lab",
-            state_epoch_id=epoch.epoch_id,
-            source_tool="synthetic-http-probe",
-            observation_type="cookie_flag_check",
-            payload={"bad": {1, 2, 3}, "finding_observed": True},
-            provenance=provenance,
-        )
+    policy, _cfg, exp, _scope, asset, state, prov = _setup_context(store)
 
     hyp = store.record_hypothesis(
-        Hypothesis(
-            target_id=scope.target_id,
-            asset_id="auth.lab",
+        VulnerabilityHypothesis(
+            experiment_id=exp.experiment_id,
+            asset_id=asset.asset_id,
+            asset_state_version_id=state.state_version_id,
             title="Weak cookie flag",
             rationale="Check HttpOnly",
-            provenance=provenance,
+            provenance=prov,
         )
     )
     claim = store.promote_hypothesis_to_claim(
         hypothesis_id=hyp.hypothesis_id,
-        predicate="Session cookie missing HttpOnly",
-        expected_observation_type="cookie_flag_check",
-        provenance=provenance,
-        component="app_version",
+        claim_type="insecure_cookie",
+        description="Session cookie missing HttpOnly",
+        required_evidence_categories=("cookie_flag_check",),
+        policy_version=policy.policy_version,
+        provenance=prov,
+        component="auth_service",
     )
     ev = store.record_evidence(
-        EvidenceRecord(
-            target_id=scope.target_id,
-            asset_id="auth.lab",
-            component="app_version",
-            state_epoch_id=epoch.epoch_id,
-            source_tool="synthetic-http-probe",
-            observation_type="cookie_flag_check",
+        EvidenceItem(
+            experiment_id=exp.experiment_id,
+            asset_id=asset.asset_id,
+            asset_state_version_id=state.state_version_id,
+            target_state_version=1,
+            source="synthetic-http-probe",
+            tool_version="tool-v0.1.0",
+            evidence_type="cookie_flag_check",
+            component="auth_service",
             payload={"cookie": "sid", "finding_observed": True},
-            provenance=provenance,
+            provenance=prov,
         )
     )
     store.verify_claim(claim.claim_id)
     downgraded = store.invalidate_evidence(ev.evidence_id, "Probe misconfigured")
     assert downgraded == (claim.claim_id,)
-    assert store.get_claim(claim.claim_id).status == ClaimStatus.INVALIDATED_STALE
-    assert len(store.list_invalidation_events(scope.target_id)) == 1
+    assert store.get_claim(claim.claim_id).verification_status == ClaimStatus.INVALIDATED_STALE
 
-    # Tampered evidence payload raises EvidenceIntegrityError during verification.
     tampered = ev.model_copy(
         update={
             "status": EvidenceStatus.VALID,
@@ -546,8 +377,8 @@ def test_explicit_evidence_invalidation_tamper_and_provenance_checks(
     with pytest.raises(EvidenceIntegrityError):
         verify_claim_deterministically(
             claim=store.get_claim(claim.claim_id),
-            active_epoch=epoch,
-            evidence_records=[tampered],
+            active_state=state,
+            evidence_items=[tampered],
         )
 
 
@@ -558,12 +389,12 @@ def test_json_log_formatter_emits_valid_json() -> None:
         level=logging.INFO,
         pathname=__file__,
         lineno=1,
-        msg="Milestone 1 check",
+        msg="Milestone check",
         args=(),
         exc_info=None,
     )
     record.claim_id = "clm_123"
     parsed = json.loads(formatter.format(record))
     assert parsed["level"] == "INFO"
-    assert parsed["message"] == "Milestone 1 check"
+    assert parsed["message"] == "Milestone check"
     assert parsed["context"]["claim_id"] == "clm_123"

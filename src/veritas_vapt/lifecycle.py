@@ -6,18 +6,18 @@ from collections.abc import Mapping, Sequence
 
 from veritas_vapt.errors import ClaimVerificationError, EvidenceIntegrityError
 from veritas_vapt.models import (
+    AssetStateVersion,
     Claim,
     ClaimStatus,
-    EvidenceRecord,
+    ContradictoryEvidence,
+    EvidenceItem,
     EvidenceStatus,
-    TargetStateSnapshot,
     VerificationOutcome,
-    VerificationRecord,
-    compute_canonical_sha256,
+    VerificationResult,
 )
 
 VERIFIER_NAME = "deterministic-evidence-verifier"
-VERIFIER_VERSION = "verifier-v0.2.0"
+VERIFIER_VERSION = "verifier-v0.3.0"
 
 
 def outcome_to_claim_status(outcome: VerificationOutcome) -> ClaimStatus:
@@ -28,197 +28,278 @@ def outcome_to_claim_status(outcome: VerificationOutcome) -> ClaimStatus:
         VerificationOutcome.INDETERMINATE_MISSING_EVIDENCE: (
             ClaimStatus.INDETERMINATE_MISSING_EVIDENCE
         ),
+        VerificationOutcome.INDETERMINATE_CONFLICTING_EVIDENCE: (
+            ClaimStatus.INDETERMINATE_CONFLICTING_EVIDENCE
+        ),
     }
     return mapping[outcome]
 
 
-def _component_unchanged_across_epochs(
+def _component_unchanged_across_states(
     component: str | None,
-    origin_epoch_id: str,
-    active_epoch: TargetStateSnapshot,
-    epochs_by_id: Mapping[str, TargetStateSnapshot] | None,
+    origin_state_version_id: str,
+    active_state: AssetStateVersion,
+    states_by_id: Mapping[str, AssetStateVersion] | None,
 ) -> bool:
-    """Return True if an epoch matches active_epoch or its declared component is unchanged."""
-    if origin_epoch_id == active_epoch.epoch_id:
+    """Return True if origin matches active_state or its declared component is unchanged."""
+    if origin_state_version_id == active_state.state_version_id:
         return True
-    if component is None or epochs_by_id is None:
+    if component is None or states_by_id is None:
         return False
-    origin_epoch = epochs_by_id.get(origin_epoch_id)
-    if origin_epoch is None or origin_epoch.target_id != active_epoch.target_id:
+    origin_state = states_by_id.get(origin_state_version_id)
+    if origin_state is None or origin_state.asset_id != active_state.asset_id:
         return False
-    origin_val = origin_epoch.components.get(component)
-    active_val = active_epoch.components.get(component)
+    origin_val = origin_state.components.get(component)
+    active_val = active_state.components.get(component)
     return origin_val is not None and origin_val == active_val
 
 
 def verify_claim_deterministically(
     claim: Claim,
-    active_epoch: TargetStateSnapshot,
-    evidence_records: Sequence[EvidenceRecord],
+    active_state: AssetStateVersion,
+    evidence_items: Sequence[EvidenceItem],
     verifier_name: str = VERIFIER_NAME,
     verifier_version: str = VERIFIER_VERSION,
-    epochs_by_id: Mapping[str, TargetStateSnapshot] | None = None,
+    states_by_id: Mapping[str, AssetStateVersion] | None = None,
     candidate_evidence_ids: Sequence[str] | None = None,
-) -> VerificationRecord:
-    """Evaluate a claim strictly from valid, asset-matched machine-checkable evidence.
+) -> tuple[VerificationResult, tuple[ContradictoryEvidence, ...]]:
+    """Evaluate a Claim deterministically from asset-matched, valid EvidenceItems.
 
-    Model confidence is never considered. Missing or stale evidence produces
-    INDETERMINATE_MISSING_EVIDENCE and never implies vulnerability absence.
-    Explicit cross-target or cross-asset evidence bindings raise EvidenceIntegrityError.
+    Model confidence is never considered. Missing evidence yields
+    INDETERMINATE_MISSING_EVIDENCE; conflicting evidence produces explicit
+    ContradictoryEvidence records and INDETERMINATE_CONFLICTING_EVIDENCE.
     """
-    if active_epoch.target_id != claim.target_id:
+    if active_state.asset_id != claim.asset_id:
         raise ClaimVerificationError(
-            f"Target mismatch: claim target '{claim.target_id}' != epoch target '{active_epoch.target_id}'."
+            f"Asset mismatch: claim asset '{claim.asset_id}' != state asset '{active_state.asset_id}'."
         )
-    if not active_epoch.is_active:
+    if not active_state.is_active:
         raise ClaimVerificationError(
-            f"Epoch '{active_epoch.epoch_id}' is not active for target '{claim.target_id}'."
+            f"State version '{active_state.state_version_id}' is not active for asset '{claim.asset_id}'."
         )
 
-    if not _component_unchanged_across_epochs(
-        claim.component, claim.state_epoch_id, active_epoch, epochs_by_id
+    if not _component_unchanged_across_states(
+        claim.component, claim.asset_state_version_id, active_state, states_by_id
     ):
-        return VerificationRecord(
-            claim_id=claim.claim_id,
-            state_epoch_id=active_epoch.epoch_id,
-            verifier_name=verifier_name,
-            verifier_version=verifier_version,
-            outcome=VerificationOutcome.INDETERMINATE_MISSING_EVIDENCE,
-            checked_evidence_ids=(),
-            rationale=(
-                f"Claim belongs to epoch '{claim.state_epoch_id}', which does not match "
-                f"active epoch '{active_epoch.epoch_id}' for component '{claim.component}'."
+        return (
+            VerificationResult(
+                claim_id=claim.claim_id,
+                experiment_id=claim.experiment_id,
+                asset_id=claim.asset_id,
+                asset_state_version_id=active_state.state_version_id,
+                policy_version=claim.policy_version,
+                verifier_name=verifier_name,
+                verifier_version=verifier_version,
+                outcome=VerificationOutcome.INDETERMINATE_MISSING_EVIDENCE,
+                missing_evidence_categories=claim.required_evidence_categories,
+                rationale=(
+                    f"Claim belongs to state '{claim.asset_state_version_id}', which does not match "
+                    f"active state '{active_state.state_version_id}' for component '{claim.component}'."
+                ),
             ),
+            (),
         )
 
-    records_to_check = evidence_records
+    items_to_check = evidence_items
     if candidate_evidence_ids is not None:
         requested = set(candidate_evidence_ids)
-        records_to_check = [r for r in evidence_records if r.evidence_id in requested]
-        if len(records_to_check) != len(requested):
-            found_ids = {r.evidence_id for r in records_to_check}
+        items_to_check = [item for item in evidence_items if item.evidence_id in requested]
+        if len(items_to_check) != len(requested):
+            found_ids = {item.evidence_id for item in items_to_check}
             missing = sorted(requested - found_ids)
             raise EvidenceIntegrityError(
                 f"Referenced evidence ID(s) not found: {', '.join(missing)}."
             )
-        for record in records_to_check:
-            if record.target_id != claim.target_id:
+        for item in items_to_check:
+            if item.asset_id != claim.asset_id:
                 raise EvidenceIntegrityError(
-                    f"Cross-target mismatch: evidence '{record.evidence_id}' belongs to "
-                    f"target '{record.target_id}', expected '{claim.target_id}'."
+                    f"Cross-asset mismatch: evidence '{item.evidence_id}' belongs to "
+                    f"asset '{item.asset_id}', expected '{claim.asset_id}'."
                 )
-            if record.asset_id != claim.asset_id:
+            if item.experiment_id != claim.experiment_id:
                 raise EvidenceIntegrityError(
-                    f"Cross-asset mismatch: evidence '{record.evidence_id}' belongs to "
-                    f"asset '{record.asset_id}', expected '{claim.asset_id}'."
+                    f"Cross-experiment mismatch: evidence '{item.evidence_id}' belongs to "
+                    f"experiment '{item.experiment_id}', expected '{claim.experiment_id}'."
                 )
-            if claim.component is not None and record.component != claim.component:
+            if claim.component is not None and item.component != claim.component:
                 raise EvidenceIntegrityError(
-                    f"Component mismatch: evidence '{record.evidence_id}' belongs to "
-                    f"component '{record.component}', expected '{claim.component}'."
+                    f"Component mismatch: evidence '{item.evidence_id}' belongs to "
+                    f"component '{item.component}', expected '{claim.component}'."
                 )
 
-    matching_valid: list[EvidenceRecord] = []
+    required_set = set(claim.required_evidence_categories)
+    matching_valid: list[EvidenceItem] = []
     excluded_other_assets: list[str] = []
-    for record in records_to_check:
-        if record.target_id != claim.target_id:
+    for item in items_to_check:
+        if item.experiment_id != claim.experiment_id:
             continue
-        if record.observation_type != claim.expected_observation_type:
+        if item.evidence_type not in required_set:
             continue
-        if record.asset_id != claim.asset_id:
-            if record.status == EvidenceStatus.VALID:
-                excluded_other_assets.append(record.asset_id)
+        if item.asset_id != claim.asset_id:
+            if item.status == EvidenceStatus.VALID:
+                excluded_other_assets.append(item.asset_id)
             continue
-        if claim.component is not None and record.component != claim.component:
+        if claim.component is not None and item.component != claim.component:
             continue
-        if record.status != EvidenceStatus.VALID:
+        if item.status != EvidenceStatus.VALID:
             continue
-        if not _component_unchanged_across_epochs(
-            record.component, record.state_epoch_id, active_epoch, epochs_by_id
+        if not _component_unchanged_across_states(
+            item.component, item.asset_state_version_id, active_state, states_by_id
         ):
             continue
 
-        expected_digest = compute_canonical_sha256(record.payload)
-        if record.payload_sha256 != expected_digest:
+        if item.integrity_hash != item.expected_integrity_hash():
             raise EvidenceIntegrityError(
-                f"Evidence '{record.evidence_id}' failed SHA-256 integrity verification."
+                f"Evidence '{item.evidence_id}' failed integrity hash verification."
             )
-        matching_valid.append(record)
+        matching_valid.append(item)
+
+    observed_categories = {item.evidence_type for item in matching_valid}
+    missing_categories = tuple(
+        cat for cat in claim.required_evidence_categories if cat not in observed_categories
+    )
 
     if not matching_valid:
         asset_note = ""
         if excluded_other_assets:
             distinct_assets = ", ".join(sorted(set(excluded_other_assets)))
-            asset_note = (
-                f" Excluded observation(s) from unrelated asset(s): {distinct_assets}."
-            )
-        return VerificationRecord(
-            claim_id=claim.claim_id,
-            state_epoch_id=active_epoch.epoch_id,
-            verifier_name=verifier_name,
-            verifier_version=verifier_version,
-            outcome=VerificationOutcome.INDETERMINATE_MISSING_EVIDENCE,
-            checked_evidence_ids=(),
-            rationale=(
-                "No valid active evidence matching observation type "
-                f"'{claim.expected_observation_type}' for asset '{claim.asset_id}'; "
-                f"missing evidence does not prove absence.{asset_note}"
-            ),
-        )
-
-    observed_flags: list[bool] = []
-    checked_ids: list[str] = []
-    for record in matching_valid:
-        checked_ids.append(record.evidence_id)
-        flag = record.payload.get("finding_observed")
-        if not isinstance(flag, bool):
-            return VerificationRecord(
+            asset_note = f" Excluded observation(s) from unrelated asset(s): {distinct_assets}."
+        return (
+            VerificationResult(
                 claim_id=claim.claim_id,
-                state_epoch_id=active_epoch.epoch_id,
+                experiment_id=claim.experiment_id,
+                asset_id=claim.asset_id,
+                asset_state_version_id=active_state.state_version_id,
+                policy_version=claim.policy_version,
                 verifier_name=verifier_name,
                 verifier_version=verifier_version,
                 outcome=VerificationOutcome.INDETERMINATE_MISSING_EVIDENCE,
-                checked_evidence_ids=tuple(checked_ids),
+                missing_evidence_categories=missing_categories,
                 rationale=(
-                    f"Evidence '{record.evidence_id}' lacks a boolean 'finding_observed' field."
+                    f"No valid evidence matching required categories "
+                    f"{list(claim.required_evidence_categories)} for asset '{claim.asset_id}'; "
+                    f"missing evidence does not prove absence.{asset_note}"
                 ),
-            )
-        observed_flags.append(flag)
-
-    if all(observed_flags):
-        return VerificationRecord(
-            claim_id=claim.claim_id,
-            state_epoch_id=active_epoch.epoch_id,
-            verifier_name=verifier_name,
-            verifier_version=verifier_version,
-            outcome=VerificationOutcome.VERIFIED_PRESENT,
-            checked_evidence_ids=tuple(checked_ids),
-            rationale=(
-                f"Verified for asset '{claim.asset_id}' by {len(checked_ids)} valid "
-                "evidence record(s)."
             ),
+            (),
         )
 
-    if not any(observed_flags):
-        return VerificationRecord(
+    positive_ids: list[str] = []
+    negative_ids: list[str] = []
+    for item in matching_valid:
+        flag = item.payload.get("finding_observed")
+        if not isinstance(flag, bool):
+            return (
+                VerificationResult(
+                    claim_id=claim.claim_id,
+                    experiment_id=claim.experiment_id,
+                    asset_id=claim.asset_id,
+                    asset_state_version_id=active_state.state_version_id,
+                    policy_version=claim.policy_version,
+                    verifier_name=verifier_name,
+                    verifier_version=verifier_version,
+                    outcome=VerificationOutcome.INDETERMINATE_MISSING_EVIDENCE,
+                    missing_evidence_categories=missing_categories,
+                    rationale=(
+                        f"Evidence '{item.evidence_id}' lacks a boolean 'finding_observed' field."
+                    ),
+                ),
+                (),
+            )
+        if flag:
+            positive_ids.append(item.evidence_id)
+        else:
+            negative_ids.append(item.evidence_id)
+
+    if positive_ids and negative_ids:
+        anchor_pos = positive_ids[0]
+        contradictions = tuple(
+            ContradictoryEvidence(
+                claim_id=claim.claim_id,
+                evidence_id=neg_id,
+                conflicting_with_evidence_id=anchor_pos,
+                asset_id=claim.asset_id,
+                asset_state_version_id=active_state.state_version_id,
+                reason=(
+                    f"Negative evidence '{neg_id}' conflicts with positive evidence '{anchor_pos}'."
+                ),
+            )
+            for neg_id in negative_ids
+        )
+        return (
+            VerificationResult(
+                claim_id=claim.claim_id,
+                experiment_id=claim.experiment_id,
+                asset_id=claim.asset_id,
+                asset_state_version_id=active_state.state_version_id,
+                policy_version=claim.policy_version,
+                verifier_name=verifier_name,
+                verifier_version=verifier_version,
+                outcome=VerificationOutcome.INDETERMINATE_CONFLICTING_EVIDENCE,
+                supporting_evidence_ids=tuple(positive_ids),
+                contradictory_evidence_ids=tuple(negative_ids),
+                missing_evidence_categories=missing_categories,
+                rationale="Conflicting positive and negative observations recorded for this asset and state.",
+            ),
+            contradictions,
+        )
+
+    if missing_categories:
+        return (
+            VerificationResult(
+                claim_id=claim.claim_id,
+                experiment_id=claim.experiment_id,
+                asset_id=claim.asset_id,
+                asset_state_version_id=active_state.state_version_id,
+                policy_version=claim.policy_version,
+                verifier_name=verifier_name,
+                verifier_version=verifier_version,
+                outcome=VerificationOutcome.INDETERMINATE_MISSING_EVIDENCE,
+                supporting_evidence_ids=tuple(positive_ids),
+                contradictory_evidence_ids=tuple(negative_ids),
+                missing_evidence_categories=missing_categories,
+                rationale=(
+                    f"Missing required evidence categories {list(missing_categories)} for asset '{claim.asset_id}'."
+                ),
+            ),
+            (),
+        )
+
+    if positive_ids:
+        return (
+            VerificationResult(
+                claim_id=claim.claim_id,
+                experiment_id=claim.experiment_id,
+                asset_id=claim.asset_id,
+                asset_state_version_id=active_state.state_version_id,
+                policy_version=claim.policy_version,
+                verifier_name=verifier_name,
+                verifier_version=verifier_version,
+                outcome=VerificationOutcome.VERIFIED_PRESENT,
+                supporting_evidence_ids=tuple(positive_ids),
+                rationale=(
+                    f"Verified for asset '{claim.asset_id}' across required categories "
+                    f"by {len(positive_ids)} valid evidence item(s)."
+                ),
+            ),
+            (),
+        )
+
+    return (
+        VerificationResult(
             claim_id=claim.claim_id,
-            state_epoch_id=active_epoch.epoch_id,
+            experiment_id=claim.experiment_id,
+            asset_id=claim.asset_id,
+            asset_state_version_id=active_state.state_version_id,
+            policy_version=claim.policy_version,
             verifier_name=verifier_name,
             verifier_version=verifier_version,
             outcome=VerificationOutcome.REFUTED,
-            checked_evidence_ids=tuple(checked_ids),
+            contradictory_evidence_ids=tuple(negative_ids),
             rationale=(
-                f"Refuted for asset '{claim.asset_id}' within tested scope and epoch "
-                f"'{active_epoch.epoch_id}' by {len(checked_ids)} valid negative observation(s)."
+                f"Refuted for asset '{claim.asset_id}' within tested scope and state "
+                f"'{active_state.state_version_id}' by {len(negative_ids)} valid negative observation(s)."
             ),
-        )
-
-    return VerificationRecord(
-        claim_id=claim.claim_id,
-        state_epoch_id=active_epoch.epoch_id,
-        verifier_name=verifier_name,
-        verifier_version=verifier_version,
-        outcome=VerificationOutcome.INDETERMINATE_MISSING_EVIDENCE,
-        checked_evidence_ids=tuple(checked_ids),
-        rationale="Conflicting valid observations recorded for this asset and state.",
+        ),
+        (),
     )

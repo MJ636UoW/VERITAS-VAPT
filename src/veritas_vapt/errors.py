@@ -29,3 +29,11 @@ class StorageError(VeritasError):
 
 class NotFoundError(StorageError):
     """Raised when a referenced entity does not exist in storage."""
+
+
+class DuplicateIdentifierError(StorageError):
+    """Raised when attempting to insert a duplicate unique identifier."""
+
+
+class MigrationError(StorageError):
+    """Raised when database schema migration or version checks fail."""

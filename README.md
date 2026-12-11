@@ -25,7 +25,9 @@ VERITAS-VAPT investigates whether a machine-checkable evidence lifecycle, determ
   - [docs/THREAT_MODEL.md](docs/THREAT_MODEL.md) — Threat scenarios, security controls, and safety boundaries.
   - [docs/VERIFICATION_POLICY.md](docs/VERIFICATION_POLICY.md) — Epistemic rules, selective invalidation, and reproducibility contract.
   - [docs/ARCHITECTURE_DECISIONS.md](docs/ARCHITECTURE_DECISIONS.md) — Architecture Decision Records (ADRs).
-  - [docs/CODE_AUDIT.md](docs/CODE_AUDIT.md), [docs/KNOWN_LIMITATIONS.md](docs/KNOWN_LIMITATIONS.md), [docs/TEST_RESULTS.md](docs/TEST_RESULTS.md) — Milestone 1 audit artifacts.
+  - [docs/DATA_DICTIONARY.md](docs/DATA_DICTIONARY.md) — Pydantic data dictionary for all 14 domain entities.
+  - [docs/DATABASE_SCHEMA.md](docs/DATABASE_SCHEMA.md) — SQLite schema, ER diagram, immutability triggers, and migrations.
+  - [docs/CODE_AUDIT.md](docs/CODE_AUDIT.md), [docs/KNOWN_LIMITATIONS.md](docs/KNOWN_LIMITATIONS.md), [docs/TEST_RESULTS.md](docs/TEST_RESULTS.md) — Audit and test artifacts.
 
 ## Setup and Testing
 
@@ -37,5 +39,5 @@ python -m venv .venv
 
 ## Milestone Status
 
-- **Milestone 1 (Core Schemas, Deterministic Verification & SQLite Lifecycle):** Implemented, audited, and tested. See [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) and [docs/TEST_RESULTS.md](docs/TEST_RESULTS.md).
+- **Core Evidence Data Model & Lifecycle (`v0.1.0`):** Implemented, migrated (`schema_version = 1`), and tested. See [docs/DATA_DICTIONARY.md](docs/DATA_DICTIONARY.md) and [docs/TEST_RESULTS.md](docs/TEST_RESULTS.md).
 - **Upcoming:** FastAPI REST API, local Ollama adapter, bounded probe runners, and synthetic target harness.
