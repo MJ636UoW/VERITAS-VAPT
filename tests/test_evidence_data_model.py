@@ -33,6 +33,7 @@ from veritas_vapt.models import (
     ProvenanceRecord,
     TargetScope,
     VerificationOutcome,
+    VerificationReasonCode,
     VulnerabilityHypothesis,
 )
 from veritas_vapt.storage import VeritasStore
@@ -180,7 +181,12 @@ def test_deterministic_identifiers_and_full_valid_pipeline(tmp_path: Path) -> No
             tool_version="probe-v1.0.0",
             evidence_type="http_header_check",
             component="auth",
-            payload={"endpoint": "/login", "finding_observed": True},
+            payload={
+                "endpoint": "/login",
+                "status_code": 200,
+                "header_name": "X-Frame-Options",
+                "header_present": False,
+            },
             provenance=prov_with_exec,
         )
     )
@@ -212,11 +218,12 @@ def test_deterministic_identifiers_and_full_valid_pipeline(tmp_path: Path) -> No
         component="auth",
     )
     result = store.verify_claim(claim.claim_id)
-    assert result.outcome == VerificationOutcome.VERIFIED_PRESENT
+    assert result.outcome == VerificationOutcome.VERIFIED
+    assert result.reason_code == VerificationReasonCode.ALL_OBLIGATIONS_SATISFIED
     assert result.supporting_evidence_ids == ("ev_001",)
 
     loaded_claim = store.get_claim(claim.claim_id)
-    assert loaded_claim.verification_status == ClaimStatus.VERIFIED_PRESENT
+    assert loaded_claim.verification_status == ClaimStatus.VERIFIED
     assert loaded_claim.supporting_evidence_ids == ("ev_001",)
     assert not hasattr(loaded_claim, "model_confidence")
     assert len(store.list_executions(exp.experiment_id)) == 1
@@ -442,14 +449,14 @@ def test_contradictory_evidence_and_required_categories(tmp_path: Path) -> None:
     claim = store.promote_hypothesis_to_claim(
         hypothesis_id=hyp.hypothesis_id,
         claim_type="auth_bypass",
-        description="Endpoint accessible without token and omits header",
-        required_evidence_categories=("endpoint_probe", "http_header_check"),
+        description="Endpoint accessible without token",
+        required_evidence_categories=("endpoint_probe", "token_validation_check"),
         policy_version=policy.policy_version,
         provenance=prov,
         component="auth",
     )
 
-    # Only 1 of 2 required categories present -> stays INDETERMINATE_MISSING_EVIDENCE.
+    # Only 1 of 2 required categories present -> INCONCLUSIVE (MISSING_REQUIRED_CATEGORY).
     ev_pos = store.record_evidence(
         EvidenceItem(
             evidence_id="ev_ep_pos",
@@ -461,37 +468,39 @@ def test_contradictory_evidence_and_required_categories(tmp_path: Path) -> None:
             tool_version="probe-v1.0.0",
             evidence_type="endpoint_probe",
             component="auth",
-            payload={"finding_observed": True},
+            payload={"status_code": 200, "auth_required": False},
             provenance=prov,
         )
     )
     partial_ver = store.verify_claim(claim.claim_id)
-    assert partial_ver.outcome == VerificationOutcome.INDETERMINATE_MISSING_EVIDENCE
-    assert partial_ver.missing_evidence_categories == ("http_header_check",)
+    assert partial_ver.outcome == VerificationOutcome.INCONCLUSIVE
+    assert partial_ver.reason_code == VerificationReasonCode.MISSING_REQUIRED_CATEGORY
+    assert partial_ver.missing_evidence_categories == ("token_validation_check",)
 
-    # Second category arrives with negative finding -> ContradictoryEvidence created.
+    # Second category arrives with negative finding -> REJECTED + ContradictoryEvidence created.
     ev_neg = store.record_evidence(
         EvidenceItem(
-            evidence_id="ev_hdr_neg",
+            evidence_id="ev_tok_neg",
             experiment_id=exp.experiment_id,
             asset_id=asset_auth.asset_id,
             asset_state_version_id=state_auth.state_version_id,
             target_state_version=1,
             source="synthetic-http-probe",
             tool_version="probe-v1.0.0",
-            evidence_type="http_header_check",
+            evidence_type="token_validation_check",
             component="auth",
-            payload={"finding_observed": False},
+            payload={"token_accepted_without_auth": False},
             provenance=prov,
         )
     )
     conflict_ver = store.verify_claim(claim.claim_id)
-    assert conflict_ver.outcome == VerificationOutcome.INDETERMINATE_CONFLICTING_EVIDENCE
+    assert conflict_ver.outcome == VerificationOutcome.REJECTED
+    assert conflict_ver.reason_code == VerificationReasonCode.DIRECT_CONTRADICTION
     assert conflict_ver.supporting_evidence_ids == (ev_pos.evidence_id,)
     assert conflict_ver.contradictory_evidence_ids == (ev_neg.evidence_id,)
 
     loaded_claim = store.get_claim(claim.claim_id)
-    assert loaded_claim.verification_status == ClaimStatus.INDETERMINATE_CONFLICTING_EVIDENCE
+    assert loaded_claim.verification_status == ClaimStatus.REJECTED
     assert loaded_claim.supporting_evidence_ids == (ev_pos.evidence_id,)
     assert loaded_claim.contradictory_evidence_ids == (ev_neg.evidence_id,)
 
@@ -555,7 +564,7 @@ def test_cross_asset_and_cross_experiment_evidence_detection(tmp_path: Path) -> 
             tool_version="probe-v1.0.0",
             evidence_type="http_header_check",
             component="billing",
-            payload={"finding_observed": True},
+            payload={"status_code": 200, "header_name": "X-Frame-Options", "header_present": False},
             provenance=prov,
         )
     )
@@ -570,22 +579,29 @@ def test_cross_asset_and_cross_experiment_evidence_detection(tmp_path: Path) -> 
             tool_version="probe-v1.0.0",
             evidence_type="http_header_check",
             component="auth",
-            payload={"finding_observed": True},
+            payload={"status_code": 200, "header_name": "X-Frame-Options", "header_present": False},
             provenance=prov,
         )
     )
 
-    # Pool verification excludes billing.lab and exp_002 evidence.
+    # Pool verification excludes billing.lab and exp_002 evidence -> INCONCLUSIVE.
     pool_result = store.verify_claim(claim_auth.claim_id)
-    assert pool_result.outcome == VerificationOutcome.INDETERMINATE_MISSING_EVIDENCE
+    assert pool_result.outcome == VerificationOutcome.INCONCLUSIVE
+    assert pool_result.reason_code == VerificationReasonCode.MISSING_EVIDENCE
     assert asset_billing.asset_id in pool_result.rationale
 
-    # Explicit binding raises EvidenceIntegrityError.
-    with pytest.raises(EvidenceIntegrityError, match="Cross-asset mismatch"):
-        store.verify_claim(claim_auth.claim_id, candidate_evidence_ids=[ev_billing.evidence_id])
+    # Explicit binding returns REJECTED with exact identity reason codes.
+    cross_asset_res = store.verify_claim(
+        claim_auth.claim_id, candidate_evidence_ids=[ev_billing.evidence_id]
+    )
+    assert cross_asset_res.outcome == VerificationOutcome.REJECTED
+    assert cross_asset_res.reason_code == VerificationReasonCode.CROSS_ASSET_EVIDENCE
 
-    with pytest.raises(EvidenceIntegrityError, match="Cross-experiment mismatch"):
-        store.verify_claim(claim_auth.claim_id, candidate_evidence_ids=[ev_other_exp.evidence_id])
+    cross_exp_res = store.verify_claim(
+        claim_auth.claim_id, candidate_evidence_ids=[ev_other_exp.evidence_id]
+    )
+    assert cross_exp_res.outcome == VerificationOutcome.REJECTED
+    assert cross_exp_res.reason_code == VerificationReasonCode.CROSS_EXPERIMENT_EVIDENCE
 
 
 def test_legacy_unversioned_db_raises_migration_error(tmp_path: Path) -> None:

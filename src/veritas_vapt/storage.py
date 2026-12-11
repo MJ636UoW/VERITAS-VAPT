@@ -42,11 +42,13 @@ from veritas_vapt.models import (
     ProvenanceRecord,
     TargetScope,
     VerificationOutcome,
+    VerificationReasonCode,
     VerificationResult,
     VulnerabilityHypothesis,
     compute_canonical_sha256,
     utc_now,
 )
+from veritas_vapt.obligations import ProofObligationRegistry
 
 logger = logging.getLogger("veritas_vapt.storage")
 
@@ -454,13 +456,9 @@ class VeritasStore:
             claim_rows = conn.execute(
                 """
                 SELECT claim_id, component FROM claims
-                WHERE asset_id = ? AND verification_status IN (?, ?)
+                WHERE asset_id = ? AND verification_status = ?
                 """,
-                (
-                    asset_id,
-                    ClaimStatus.VERIFIED_PRESENT.value,
-                    ClaimStatus.REFUTED.value,
-                ),
+                (asset_id, ClaimStatus.VERIFIED.value),
             ).fetchall()
             downgraded_list: list[str] = []
             for claim_row in claim_rows:
@@ -483,7 +481,7 @@ class VeritasStore:
                     SET verification_status = ?, updated_at = ?
                     WHERE claim_id IN ({placeholders})
                     """,
-                    (ClaimStatus.INVALIDATED_STALE.value, now_iso, *downgraded_claim_ids),
+                    (ClaimStatus.STALE.value, now_iso, *downgraded_claim_ids),
                 )
 
             inv_event = InvalidationEvent(
@@ -731,19 +729,15 @@ class VeritasStore:
                 SELECT DISTINCT c.claim_id
                 FROM claims c
                 JOIN claim_evidence_links l ON c.claim_id = l.claim_id
-                WHERE l.evidence_id = ? AND c.verification_status IN (?, ?)
+                WHERE l.evidence_id = ? AND c.verification_status = ?
                 """,
-                (
-                    evidence_id,
-                    ClaimStatus.VERIFIED_PRESENT.value,
-                    ClaimStatus.REFUTED.value,
-                ),
+                (evidence_id, ClaimStatus.VERIFIED.value),
             ).fetchall()
             now_iso = utc_now().isoformat()
             for claim_row in claim_rows:
                 conn.execute(
                     "UPDATE claims SET verification_status = ?, updated_at = ? WHERE claim_id = ?",
-                    (ClaimStatus.INVALIDATED_STALE.value, now_iso, claim_row["claim_id"]),
+                    (ClaimStatus.STALE.value, now_iso, claim_row["claim_id"]),
                 )
                 downgraded.append(claim_row["claim_id"])
 
@@ -946,10 +940,44 @@ class VeritasStore:
         self,
         claim_id: str,
         candidate_evidence_ids: Sequence[str] | None = None,
+        obligation_registry: ProofObligationRegistry | None = None,
+        evaluation_time: datetime | None = None,
+        max_evidence_age_seconds: int | None = None,
     ) -> VerificationResult:
         """Atomically verify a Claim against active evidence and persist links/audit logs."""
         with self._connect() as conn:
             claim = self._load_claim(conn, claim_id)
+            policy_row = conn.execute(
+                "SELECT * FROM policy_versions WHERE policy_version = ?",
+                (claim.policy_version,),
+            ).fetchone()
+            policy_record = (
+                PolicyVersionRecord(
+                    policy_version=policy_row["policy_version"],
+                    description=policy_row["description"],
+                    rules=json.loads(policy_row["rules_json"]),
+                    rules_hash=policy_row["rules_hash"],
+                    created_at=datetime.fromisoformat(policy_row["created_at"]),
+                )
+                if policy_row is not None
+                else None
+            )
+
+            asset_rows = conn.execute("SELECT * FROM assets").fetchall()
+            assets_by_id = {
+                r["asset_id"]: Asset(
+                    asset_id=r["asset_id"],
+                    target_id=r["target_id"],
+                    name=r["name"],
+                    host=r["host"],
+                    port=r["port"],
+                    service_name=r["service_name"],
+                    asset_type=r["asset_type"],
+                    created_at=datetime.fromisoformat(r["created_at"]),
+                )
+                for r in asset_rows
+            }
+
             state_rows = conn.execute(
                 "SELECT * FROM asset_state_versions WHERE asset_id = ?", (claim.asset_id,)
             ).fetchall()
@@ -984,8 +1012,13 @@ class VeritasStore:
                 claim=claim,
                 active_state=active_state,
                 evidence_items=evidence_items,
+                policy_record=policy_record,
                 states_by_id=states_by_id,
+                assets_by_id=assets_by_id,
                 candidate_evidence_ids=candidate_evidence_ids,
+                obligation_registry=obligation_registry,
+                evaluation_time=evaluation_time,
+                max_evidence_age_seconds=max_evidence_age_seconds,
             )
             new_status = outcome_to_claim_status(verification.outcome)
 
@@ -1039,10 +1072,10 @@ class VeritasStore:
                 INSERT INTO verification_results (
                     verification_id, claim_id, experiment_id, asset_id,
                     asset_state_version_id, policy_version, verifier_name,
-                    verifier_version, outcome, supporting_evidence_ids_json,
-                    contradictory_evidence_ids_json, missing_evidence_categories_json,
-                    rationale, verified_at
-                ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+                    verifier_version, outcome, reason_code, obligations_checked_json,
+                    supporting_evidence_ids_json, contradictory_evidence_ids_json,
+                    missing_evidence_categories_json, rationale, verified_at
+                ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
                 """,
                 (
                     verification.verification_id,
@@ -1054,6 +1087,8 @@ class VeritasStore:
                     verification.verifier_name,
                     verification.verifier_version,
                     verification.outcome.value,
+                    verification.reason_code.value,
+                    json.dumps(list(verification.obligations_checked)),
                     json.dumps(list(verification.supporting_evidence_ids)),
                     json.dumps(list(verification.contradictory_evidence_ids)),
                     json.dumps(list(verification.missing_evidence_categories)),
@@ -1072,6 +1107,7 @@ class VeritasStore:
                     policy_version=claim.policy_version,
                     details={
                         "outcome": verification.outcome.value,
+                        "reason_code": verification.reason_code.value,
                         "supporting_count": len(verification.supporting_evidence_ids),
                         "contradictory_count": len(verification.contradictory_evidence_ids),
                     },
@@ -1211,6 +1247,10 @@ class VeritasStore:
                     verifier_name=row["verifier_name"],
                     verifier_version=row["verifier_version"],
                     outcome=VerificationOutcome(row["outcome"]),
+                    reason_code=VerificationReasonCode(row["reason_code"]),
+                    obligations_checked=tuple(
+                        json.loads(row["obligations_checked_json"])
+                    ),
                     supporting_evidence_ids=tuple(
                         json.loads(row["supporting_evidence_ids_json"])
                     ),

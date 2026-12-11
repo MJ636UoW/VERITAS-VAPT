@@ -9,7 +9,7 @@ The SQLite persistence layer is defined in [migrations.py](../src/veritas_vapt/m
 1. **Version Table (`schema_migrations`):** Records `(version, name, checksum, applied_at)` for every applied `MigrationStep`.
 2. **Checksum Verification:** Each migration computes a canonical SHA-256 checksum over `(version, name, sql)`. On startup, `apply_migrations` verifies that previously applied versions match their recorded checksums and fails fast with `MigrationError` if a migration was altered.
 3. **Legacy Unversioned Guard:** If an unversioned Milestone 1 database (`state_epochs` present without `schema_migrations`) is opened, `apply_migrations` raises `MigrationError` rather than silently overwriting or dropping legacy data.
-4. **Current Version:** `CURRENT_SCHEMA_VERSION = 1` (`001_initial_v2_evidence_model`).
+4. **Current Version:** `CURRENT_SCHEMA_VERSION = 2` (`001_initial_v2_evidence_model`, `002_verification_reason_codes`).
 
 ---
 

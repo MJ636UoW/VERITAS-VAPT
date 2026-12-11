@@ -185,7 +185,7 @@ All timestamps (`created_at`, `updated_at`, `started_at`, `completed_at`, `obser
 | `required_evidence_categories` | `tuple[str, ...]` | Deduplicated non-empty tuple of required `evidence_type` values. |
 | `supporting_evidence_ids` | `tuple[str, ...]` | Linked via `claim_evidence_links` (`SUPPORTING`). |
 | `contradictory_evidence_ids` | `tuple[str, ...]` | Linked via `claim_evidence_links` (`CONTRADICTORY`). |
-| `verification_status` | `ClaimStatus` | `UNVERIFIED`, `VERIFIED_PRESENT`, `REFUTED`, `INDETERMINATE_MISSING_EVIDENCE`, `INDETERMINATE_CONFLICTING_EVIDENCE`, `INVALIDATED_STALE`. |
+| `verification_status` | `ClaimStatus` | `UNVERIFIED`, `VERIFIED`, `REJECTED`, `INCONCLUSIVE`, `STALE`. |
 | `policy_version` | `str` | Verification policy version (`policy_versions.policy_version`). |
 | `provenance` | `ProvenanceRecord` | Claim provenance. |
 | `created_at` | `datetime` | UTC creation timestamp. |
@@ -214,7 +214,9 @@ All timestamps (`created_at`, `updated_at`, `started_at`, `completed_at`, `obser
 | `policy_version` | `str` | Policy version applied. |
 | `verifier_name` | `str` | Deterministic verifier identifier. |
 | `verifier_version` | `str` | Deterministic verifier version. |
-| `outcome` | `VerificationOutcome` | `VERIFIED_PRESENT`, `REFUTED`, `INDETERMINATE_MISSING_EVIDENCE`, `INDETERMINATE_CONFLICTING_EVIDENCE`. |
+| `outcome` | `VerificationOutcome` | `VERIFIED`, `REJECTED`, `INCONCLUSIVE`, `STALE`. |
+| `reason_code` | `VerificationReasonCode` | Machine-checkable reason code (`ALL_OBLIGATIONS_SATISFIED`, `DIRECT_CONTRADICTION`, `MISSING_EVIDENCE`, etc.). |
+| `obligations_checked` | `tuple[str, ...]` | Proof-obligation names evaluated for `claim_type`. |
 | `supporting_evidence_ids` | `tuple[str, ...]` | Verified positive evidence IDs. |
 | `contradictory_evidence_ids` | `tuple[str, ...]` | Negative/contradictory evidence IDs. |
 | `missing_evidence_categories` | `tuple[str, ...]` | Required categories lacking valid evidence. |

@@ -24,6 +24,7 @@ VERITAS-VAPT investigates whether a machine-checkable evidence lifecycle, determ
   - [docs/DATA_FLOW.md](docs/DATA_FLOW.md) — Trust boundaries, sequence diagrams, and state machines.
   - [docs/THREAT_MODEL.md](docs/THREAT_MODEL.md) — Threat scenarios, security controls, and safety boundaries.
   - [docs/VERIFICATION_POLICY.md](docs/VERIFICATION_POLICY.md) — Epistemic rules, selective invalidation, and reproducibility contract.
+  - [docs/VERIFICATION_ENGINE.md](docs/VERIFICATION_ENGINE.md) — Deterministic 9-check decision logic, proof obligations, and limitations.
   - [docs/ARCHITECTURE_DECISIONS.md](docs/ARCHITECTURE_DECISIONS.md) — Architecture Decision Records (ADRs).
   - [docs/DATA_DICTIONARY.md](docs/DATA_DICTIONARY.md) — Pydantic data dictionary for all 14 domain entities.
   - [docs/DATABASE_SCHEMA.md](docs/DATABASE_SCHEMA.md) — SQLite schema, ER diagram, immutability triggers, and migrations.
@@ -39,5 +40,5 @@ python -m venv .venv
 
 ## Milestone Status
 
-- **Core Evidence Data Model & Lifecycle (`v0.1.0`):** Implemented, migrated (`schema_version = 1`), and tested. See [docs/DATA_DICTIONARY.md](docs/DATA_DICTIONARY.md) and [docs/TEST_RESULTS.md](docs/TEST_RESULTS.md).
+- **Evidence Data Model & Deterministic Verification Engine (`v0.1.0`):** Implemented, migrated (`schema_version = 2`), and tested. See [docs/VERIFICATION_ENGINE.md](docs/VERIFICATION_ENGINE.md) and [docs/TEST_RESULTS.md](docs/TEST_RESULTS.md).
 - **Upcoming:** FastAPI REST API, local Ollama adapter, bounded probe runners, and synthetic target harness.

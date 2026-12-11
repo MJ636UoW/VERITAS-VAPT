@@ -8,7 +8,7 @@ from dataclasses import dataclass
 from veritas_vapt.errors import MigrationError
 from veritas_vapt.models import compute_canonical_sha256, utc_now
 
-CURRENT_SCHEMA_VERSION = 1
+CURRENT_SCHEMA_VERSION = 2
 
 
 @dataclass(frozen=True)
@@ -362,11 +362,24 @@ BEGIN
 END;
 """
 
+_V2_MIGRATION_SQL = """
+ALTER TABLE verification_results
+ADD COLUMN reason_code TEXT NOT NULL DEFAULT 'MISSING_EVIDENCE';
+
+ALTER TABLE verification_results
+ADD COLUMN obligations_checked_json TEXT NOT NULL DEFAULT '[]';
+"""
+
 MIGRATIONS: tuple[MigrationStep, ...] = (
     MigrationStep(
         version=1,
         name="001_initial_v2_evidence_model",
         sql=_V1_SCHEMA_SQL,
+    ),
+    MigrationStep(
+        version=2,
+        name="002_verification_reason_codes",
+        sql=_V2_MIGRATION_SQL,
     ),
 )
 

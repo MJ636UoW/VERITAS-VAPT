@@ -10,7 +10,7 @@ import pytest
 from pydantic import ValidationError
 
 from veritas_vapt.config import load_config
-from veritas_vapt.errors import ConfigError, EvidenceIntegrityError, StorageError
+from veritas_vapt.errors import ConfigError, StorageError
 from veritas_vapt.lifecycle import verify_claim_deterministically
 from veritas_vapt.logging_setup import JsonLogFormatter
 from veritas_vapt.models import (
@@ -25,6 +25,7 @@ from veritas_vapt.models import (
     ProvenanceRecord,
     TargetScope,
     VerificationOutcome,
+    VerificationReasonCode,
     VulnerabilityHypothesis,
 )
 from veritas_vapt.storage import VeritasStore
@@ -176,14 +177,14 @@ def test_target_scope_rejects_public_or_bypass_hosts(bad_host: str) -> None:
 def test_in_memory_sqlite_store_works_end_to_end() -> None:
     store = VeritasStore(":memory:")
     try:
-        assert store.schema_version() == 1
+        assert store.schema_version() == 2
         _policy, _cfg, _exp, _scope, asset, state, _prov = _setup_context(store)
         assert store.get_active_asset_state(asset.asset_id).state_version_id == state.state_version_id
     finally:
         store.close()
 
 
-def test_high_confidence_hypothesis_without_evidence_stays_indeterminate(
+def test_high_confidence_hypothesis_without_evidence_stays_inconclusive(
     tmp_path: Path,
 ) -> None:
     store = VeritasStore(tmp_path / "veritas.db")
@@ -207,7 +208,7 @@ def test_high_confidence_hypothesis_without_evidence_stays_indeterminate(
         hypothesis_id=hypothesis.hypothesis_id,
         claim_type="reflected_xss",
         description="GET /search?q=<probe> reflects unescaped marker",
-        required_evidence_categories=("http_reflection_check",),
+        required_evidence_categories=("http_reflection_check", "content_type_check"),
         policy_version=policy.policy_version,
         provenance=prov,
     )
@@ -218,17 +219,18 @@ def test_high_confidence_hypothesis_without_evidence_stays_indeterminate(
             hypothesis_id=hypothesis.hypothesis_id,
             claim_type="reflected_xss",
             description="Duplicate promotion",
-            required_evidence_categories=("http_reflection_check",),
+            required_evidence_categories=("http_reflection_check", "content_type_check"),
             policy_version=policy.policy_version,
             provenance=prov,
         )
 
     verification = store.verify_claim(claim.claim_id)
-    assert verification.outcome == VerificationOutcome.INDETERMINATE_MISSING_EVIDENCE
+    assert verification.outcome == VerificationOutcome.INCONCLUSIVE
+    assert verification.reason_code == VerificationReasonCode.MISSING_EVIDENCE
     assert verification.supporting_evidence_ids == ()
 
     updated_claim = store.get_claim(claim.claim_id)
-    assert updated_claim.verification_status == ClaimStatus.INDETERMINATE_MISSING_EVIDENCE
+    assert updated_claim.verification_status == ClaimStatus.INCONCLUSIVE
     assert updated_claim.supporting_evidence_ids == ()
 
 
@@ -248,7 +250,7 @@ def test_selective_state_invalidation_preserves_unrelated_claims(tmp_path: Path)
     )
     claim_auth = store.promote_hypothesis_to_claim(
         hypothesis_id=hyp_auth.hypothesis_id,
-        claim_type="debug_endpoint",
+        claim_type="exposed_debug_endpoint",
         description="/debug exposed on auth_service",
         required_evidence_categories=("endpoint_probe",),
         policy_version=policy.policy_version,
@@ -265,11 +267,16 @@ def test_selective_state_invalidation_preserves_unrelated_claims(tmp_path: Path)
             tool_version="tool-v0.1.0",
             evidence_type="endpoint_probe",
             component="auth_service",
-            payload={"path": "/debug", "finding_observed": True},
+            payload={
+                "path": "/debug",
+                "status_code": 200,
+                "auth_required": False,
+                "sensitive_body_observed": True,
+            },
             provenance=prov,
         )
     )
-    assert store.verify_claim(claim_auth.claim_id).outcome == VerificationOutcome.VERIFIED_PRESENT
+    assert store.verify_claim(claim_auth.claim_id).outcome == VerificationOutcome.VERIFIED
 
     hyp_billing = store.record_hypothesis(
         VulnerabilityHypothesis(
@@ -283,7 +290,7 @@ def test_selective_state_invalidation_preserves_unrelated_claims(tmp_path: Path)
     )
     claim_billing = store.promote_hypothesis_to_claim(
         hypothesis_id=hyp_billing.hypothesis_id,
-        claim_type="debug_endpoint",
+        claim_type="exposed_debug_endpoint",
         description="/debug exposed on billing_adapter",
         required_evidence_categories=("endpoint_probe",),
         policy_version=policy.policy_version,
@@ -300,11 +307,16 @@ def test_selective_state_invalidation_preserves_unrelated_claims(tmp_path: Path)
             tool_version="tool-v0.1.0",
             evidence_type="endpoint_probe",
             component="billing_adapter",
-            payload={"path": "/debug", "finding_observed": True},
+            payload={
+                "path": "/debug",
+                "status_code": 200,
+                "auth_required": False,
+                "sensitive_body_observed": True,
+            },
             provenance=prov,
         )
     )
-    assert store.verify_claim(claim_billing.claim_id).outcome == VerificationOutcome.VERIFIED_PRESENT
+    assert store.verify_claim(claim_billing.claim_id).outcome == VerificationOutcome.VERIFIED
 
     state2, event = store.advance_asset_state(
         asset_id=asset.asset_id,
@@ -316,13 +328,14 @@ def test_selective_state_invalidation_preserves_unrelated_claims(tmp_path: Path)
     assert event.invalidated_evidence_ids == (ev_billing.evidence_id,)
     assert event.downgraded_claim_ids == (claim_billing.claim_id,)
 
-    assert store.get_claim(claim_billing.claim_id).verification_status == ClaimStatus.INVALIDATED_STALE
-    assert store.get_claim(claim_auth.claim_id).verification_status == ClaimStatus.VERIFIED_PRESENT
+    assert store.get_claim(claim_billing.claim_id).verification_status == ClaimStatus.STALE
+    assert store.get_claim(claim_auth.claim_id).verification_status == ClaimStatus.VERIFIED
 
     evidence_by_id = {ev.evidence_id: ev for ev in store.list_evidence(asset.asset_id)}
     assert evidence_by_id[ev_billing.evidence_id].status == EvidenceStatus.STALE
     assert evidence_by_id[ev_auth.evidence_id].status == EvidenceStatus.VALID
-    assert store.verify_claim(claim_auth.claim_id).outcome == VerificationOutcome.VERIFIED_PRESENT
+    assert store.verify_claim(claim_auth.claim_id).outcome == VerificationOutcome.VERIFIED
+    assert store.verify_claim(claim_billing.claim_id).outcome == VerificationOutcome.STALE
 
 
 def test_explicit_evidence_invalidation_and_tamper_detection(tmp_path: Path) -> None:
@@ -358,28 +371,30 @@ def test_explicit_evidence_invalidation_and_tamper_detection(tmp_path: Path) -> 
             tool_version="tool-v0.1.0",
             evidence_type="cookie_flag_check",
             component="auth_service",
-            payload={"cookie": "sid", "finding_observed": True},
+            payload={"cookie_name": "sid", "http_only": False, "secure": True},
             provenance=prov,
         )
     )
     store.verify_claim(claim.claim_id)
     downgraded = store.invalidate_evidence(ev.evidence_id, "Probe misconfigured")
     assert downgraded == (claim.claim_id,)
-    assert store.get_claim(claim.claim_id).verification_status == ClaimStatus.INVALIDATED_STALE
+    assert store.get_claim(claim.claim_id).verification_status == ClaimStatus.STALE
 
     tampered = ev.model_copy(
         update={
             "status": EvidenceStatus.VALID,
             "invalidation_reason": None,
-            "payload": {"cookie": "sid", "finding_observed": False},
+            "payload": {"cookie_name": "sid", "http_only": True, "secure": True},
         }
     )
-    with pytest.raises(EvidenceIntegrityError):
-        verify_claim_deterministically(
-            claim=store.get_claim(claim.claim_id),
-            active_state=state,
-            evidence_items=[tampered],
-        )
+    tamper_result, _ = verify_claim_deterministically(
+        claim=store.get_claim(claim.claim_id),
+        active_state=state,
+        evidence_items=[tampered],
+        policy_record=policy,
+    )
+    assert tamper_result.outcome == VerificationOutcome.REJECTED
+    assert tamper_result.reason_code == VerificationReasonCode.INTEGRITY_HASH_MISMATCH
 
 
 def test_json_log_formatter_emits_valid_json() -> None:

@@ -127,20 +127,45 @@ class ClaimStatus(StrEnum):
     """Epistemic verification states for a Claim."""
 
     UNVERIFIED = "UNVERIFIED"
-    VERIFIED_PRESENT = "VERIFIED_PRESENT"
-    REFUTED = "REFUTED"
-    INDETERMINATE_MISSING_EVIDENCE = "INDETERMINATE_MISSING_EVIDENCE"
-    INDETERMINATE_CONFLICTING_EVIDENCE = "INDETERMINATE_CONFLICTING_EVIDENCE"
-    INVALIDATED_STALE = "INVALIDATED_STALE"
+    VERIFIED = "VERIFIED"
+    REJECTED = "REJECTED"
+    INCONCLUSIVE = "INCONCLUSIVE"
+    STALE = "STALE"
 
 
 class VerificationOutcome(StrEnum):
-    """Deterministic verifier outcomes; missing or conflicting evidence never proves absence."""
+    """Deterministic verifier outcomes; missing evidence never proves security."""
 
-    VERIFIED_PRESENT = "VERIFIED_PRESENT"
-    REFUTED = "REFUTED"
-    INDETERMINATE_MISSING_EVIDENCE = "INDETERMINATE_MISSING_EVIDENCE"
-    INDETERMINATE_CONFLICTING_EVIDENCE = "INDETERMINATE_CONFLICTING_EVIDENCE"
+    VERIFIED = "VERIFIED"
+    REJECTED = "REJECTED"
+    INCONCLUSIVE = "INCONCLUSIVE"
+    STALE = "STALE"
+
+
+class VerificationReasonCode(StrEnum):
+    """Machine-checkable reason codes emitted by the deterministic verifier."""
+
+    ALL_OBLIGATIONS_SATISFIED = "ALL_OBLIGATIONS_SATISFIED"
+    MISSING_EVIDENCE = "MISSING_EVIDENCE"
+    MISSING_REQUIRED_CATEGORY = "MISSING_REQUIRED_CATEGORY"
+    UNSUPPORTED_CLAIM_TYPE = "UNSUPPORTED_CLAIM_TYPE"
+    MALFORMED_EVIDENCE_PAYLOAD = "MALFORMED_EVIDENCE_PAYLOAD"
+    INCOMPLETE_PROOF_OBLIGATION = "INCOMPLETE_PROOF_OBLIGATION"
+    INTEGRITY_HASH_MISMATCH = "INTEGRITY_HASH_MISMATCH"
+    CROSS_TARGET_EVIDENCE = "CROSS_TARGET_EVIDENCE"
+    CROSS_ASSET_EVIDENCE = "CROSS_ASSET_EVIDENCE"
+    CROSS_EXPERIMENT_EVIDENCE = "CROSS_EXPERIMENT_EVIDENCE"
+    COMPONENT_MISMATCH = "COMPONENT_MISMATCH"
+    PROVENANCE_INVALID = "PROVENANCE_INVALID"
+    PROVENANCE_POLICY_MISMATCH = "PROVENANCE_POLICY_MISMATCH"
+    POLICY_NOT_APPLICABLE = "POLICY_NOT_APPLICABLE"
+    POLICY_VIOLATION = "POLICY_VIOLATION"
+    STATE_VERSION_INACTIVE = "STATE_VERSION_INACTIVE"
+    STATE_VERSION_CHANGED = "STATE_VERSION_CHANGED"
+    EVIDENCE_STALE_FOR_STATE = "EVIDENCE_STALE_FOR_STATE"
+    STALE_EVIDENCE_ONLY = "STALE_EVIDENCE_ONLY"
+    EVIDENCE_EXPIRED = "EVIDENCE_EXPIRED"
+    DIRECT_CONTRADICTION = "DIRECT_CONTRADICTION"
 
 
 class PolicyVersionRecord(BaseModel):
@@ -800,6 +825,8 @@ class VerificationResult(BaseModel):
     verifier_name: str = Field(min_length=1)
     verifier_version: str = Field(min_length=1)
     outcome: VerificationOutcome
+    reason_code: VerificationReasonCode
+    obligations_checked: tuple[str, ...] = ()
     supporting_evidence_ids: tuple[str, ...] = ()
     contradictory_evidence_ids: tuple[str, ...] = ()
     missing_evidence_categories: tuple[str, ...] = ()
