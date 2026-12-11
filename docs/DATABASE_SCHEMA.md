@@ -9,7 +9,7 @@ The SQLite persistence layer is defined in [migrations.py](../src/veritas_vapt/m
 1. **Version Table (`schema_migrations`):** Records `(version, name, checksum, applied_at)` for every applied `MigrationStep`.
 2. **Checksum Verification:** Each migration computes a canonical SHA-256 checksum over `(version, name, sql)`. On startup, `apply_migrations` verifies that previously applied versions match their recorded checksums and fails fast with `MigrationError` if a migration was altered.
 3. **Legacy Unversioned Guard:** If an unversioned Milestone 1 database (`state_epochs` present without `schema_migrations`) is opened, `apply_migrations` raises `MigrationError` rather than silently overwriting or dropping legacy data.
-4. **Current Version:** `CURRENT_SCHEMA_VERSION = 3` (`001_initial_v2_evidence_model`, `002_verification_reason_codes`, `003_state_reconciliation`).
+4. **Current Version:** `CURRENT_SCHEMA_VERSION = 4` (`001_initial_v2_evidence_model`, `002_verification_reason_codes`, `003_state_reconciliation`, `004_dependency_recovery`).
 
 ---
 
@@ -68,6 +68,10 @@ erDiagram
 | `claim_evidence_dependencies` | `(claim_id, evidence_id)` | Explicit evidence-to-claim dependency map; FKs to `claims`, `evidence_items`. |
 | `state_change_events` | `change_event_id` | FKs to `assets`, `previous_state_version_id`, `new_state_version_id`. Append-only. |
 | `reassessment_tasks` | `task_id` | FKs to `claims`, `assets`, `asset_state_versions`, `state_change_events`, `verification_results`. |
+| `assessment_tasks` | `task_id` | Task nodes for recovery DAG; FKs to `experiments`, `assets`, `asset_state_versions`, `claims`, `policy_versions`. |
+| `task_dependencies` | `(task_id, depends_on_task_id)` | Directed acyclic task dependency edges (`CHECK (task_id != depends_on_task_id)`). |
+| `recovery_events` | `recovery_event_id` | Recovery analysis and outcome records; FKs to `assessment_tasks`, `experiments`, `assets`, `asset_state_versions`, `claims`, `policy_versions`. Cannot be deleted. |
+| `recovery_attempts` | `attempt_id` | Immutable recovery attempt log; FK to `recovery_events`. Append-only. |
 
 ---
 
@@ -81,3 +85,5 @@ To guarantee that historical records are preserved and evidence cannot be silent
 * `trg_verification_results_append_only_update` / `trg_verification_results_append_only_delete`: Enforce append-only `verification_results`.
 * `trg_audit_events_append_only_update` / `trg_audit_events_append_only_delete`: Enforce append-only `audit_events`.
 * `trg_state_change_events_no_update` / `trg_state_change_events_no_delete`: Enforce append-only `state_change_events`.
+* `trg_recovery_events_no_delete`: Prevents deleting `recovery_events`.
+* `trg_recovery_attempts_no_update` / `trg_recovery_attempts_no_delete`: Enforce append-only `recovery_attempts`.

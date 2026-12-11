@@ -8,7 +8,7 @@ from dataclasses import dataclass
 from veritas_vapt.errors import MigrationError
 from veritas_vapt.models import compute_canonical_sha256, utc_now
 
-CURRENT_SCHEMA_VERSION = 3
+CURRENT_SCHEMA_VERSION = 4
 
 
 @dataclass(frozen=True)
@@ -440,6 +440,105 @@ CREATE TABLE IF NOT EXISTS reassessment_tasks (
 );
 """
 
+_V4_MIGRATION_SQL = """
+CREATE TABLE IF NOT EXISTS assessment_tasks (
+    task_id TEXT PRIMARY KEY,
+    experiment_id TEXT NOT NULL,
+    asset_id TEXT NOT NULL,
+    asset_state_version_id TEXT NOT NULL,
+    claim_id TEXT,
+    tool_name TEXT NOT NULL,
+    action_type TEXT NOT NULL,
+    target_host TEXT NOT NULL,
+    status TEXT NOT NULL CHECK (status IN (
+        'PENDING', 'RUNNING', 'SUCCEEDED', 'FAILED', 'BLOCKED_BY_DEPENDENCY', 'BLOCKED_BY_POLICY', 'RECOVERED'
+    )),
+    retry_count INTEGER NOT NULL DEFAULT 0,
+    max_retries INTEGER NOT NULL DEFAULT 2,
+    policy_version TEXT NOT NULL,
+    created_at TEXT NOT NULL,
+    updated_at TEXT NOT NULL,
+    FOREIGN KEY (experiment_id) REFERENCES experiments (experiment_id),
+    FOREIGN KEY (asset_id) REFERENCES assets (asset_id),
+    FOREIGN KEY (asset_state_version_id) REFERENCES asset_state_versions (state_version_id),
+    FOREIGN KEY (claim_id) REFERENCES claims (claim_id),
+    FOREIGN KEY (policy_version) REFERENCES policy_versions (policy_version)
+);
+
+CREATE TABLE IF NOT EXISTS task_dependencies (
+    task_id TEXT NOT NULL,
+    depends_on_task_id TEXT NOT NULL,
+    PRIMARY KEY (task_id, depends_on_task_id),
+    CHECK (task_id != depends_on_task_id),
+    FOREIGN KEY (task_id) REFERENCES assessment_tasks (task_id),
+    FOREIGN KEY (depends_on_task_id) REFERENCES assessment_tasks (task_id)
+);
+
+CREATE TABLE IF NOT EXISTS recovery_events (
+    recovery_event_id TEXT PRIMARY KEY,
+    task_id TEXT NOT NULL,
+    experiment_id TEXT NOT NULL,
+    asset_id TEXT NOT NULL,
+    asset_state_version_id TEXT NOT NULL,
+    claim_id TEXT,
+    policy_version TEXT NOT NULL,
+    failure_category TEXT NOT NULL,
+    failure_detail TEXT NOT NULL,
+    failed_precondition TEXT NOT NULL,
+    dependent_task_ids_json TEXT NOT NULL,
+    stale_evidence_ids_json TEXT NOT NULL,
+    eligibility TEXT NOT NULL,
+    reassessment_permitted INTEGER NOT NULL,
+    recommendation TEXT NOT NULL,
+    policy_passed INTEGER NOT NULL,
+    policy_rationale TEXT NOT NULL,
+    requires_human_approval INTEGER NOT NULL,
+    approval_status TEXT NOT NULL,
+    approved_by TEXT,
+    approval_notes TEXT,
+    outcome TEXT NOT NULL,
+    created_at TEXT NOT NULL,
+    updated_at TEXT NOT NULL,
+    FOREIGN KEY (task_id) REFERENCES assessment_tasks (task_id),
+    FOREIGN KEY (experiment_id) REFERENCES experiments (experiment_id),
+    FOREIGN KEY (asset_id) REFERENCES assets (asset_id),
+    FOREIGN KEY (asset_state_version_id) REFERENCES asset_state_versions (state_version_id),
+    FOREIGN KEY (claim_id) REFERENCES claims (claim_id),
+    FOREIGN KEY (policy_version) REFERENCES policy_versions (policy_version)
+);
+
+CREATE TRIGGER IF NOT EXISTS trg_recovery_events_no_delete
+BEFORE DELETE ON recovery_events
+BEGIN
+    SELECT RAISE(ABORT, 'recovery_events must be preserved and cannot be deleted');
+END;
+
+CREATE TABLE IF NOT EXISTS recovery_attempts (
+    attempt_id TEXT PRIMARY KEY,
+    recovery_event_id TEXT NOT NULL,
+    attempt_number INTEGER NOT NULL,
+    tool_name TEXT NOT NULL,
+    action_type TEXT NOT NULL,
+    target_host TEXT NOT NULL,
+    status TEXT NOT NULL CHECK (status IN ('SUCCEEDED', 'FAILED', 'BLOCKED_BY_POLICY')),
+    error_detail TEXT,
+    recorded_at TEXT NOT NULL,
+    FOREIGN KEY (recovery_event_id) REFERENCES recovery_events (recovery_event_id)
+);
+
+CREATE TRIGGER IF NOT EXISTS trg_recovery_attempts_no_update
+BEFORE UPDATE ON recovery_attempts
+BEGIN
+    SELECT RAISE(ABORT, 'recovery_attempts are immutable');
+END;
+
+CREATE TRIGGER IF NOT EXISTS trg_recovery_attempts_no_delete
+BEFORE DELETE ON recovery_attempts
+BEGIN
+    SELECT RAISE(ABORT, 'recovery_attempts cannot be deleted');
+END;
+"""
+
 MIGRATIONS: tuple[MigrationStep, ...] = (
     MigrationStep(
         version=1,
@@ -455,6 +554,11 @@ MIGRATIONS: tuple[MigrationStep, ...] = (
         version=3,
         name="003_state_reconciliation",
         sql=_V3_MIGRATION_SQL,
+    ),
+    MigrationStep(
+        version=4,
+        name="004_dependency_recovery",
+        sql=_V4_MIGRATION_SQL,
     ),
 )
 
