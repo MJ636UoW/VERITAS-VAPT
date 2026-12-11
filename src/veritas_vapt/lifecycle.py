@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 from collections.abc import Mapping, Sequence
+from collections.abc import Set as AbstractSet
 from datetime import datetime
 
 from veritas_vapt.models import (
@@ -118,6 +119,7 @@ def verify_claim_deterministically(
     obligation_registry: ProofObligationRegistry | None = None,
     evaluation_time: datetime | None = None,
     max_evidence_age_seconds: int | None = None,
+    unchanged_evidence_ids: AbstractSet[str] | None = None,
 ) -> tuple[VerificationResult, tuple[ContradictoryEvidence, ...]]:
     """Deterministically verify a Claim across all 9 mandatory epistemic checks.
 
@@ -405,8 +407,11 @@ def verify_claim_deterministically(
     saw_expired = False
 
     for item in scoped_items:
-        state_ok = _component_unchanged_across_states(
-            item.component, item.asset_state_version_id, active_state, states_by_id
+        state_ok = (
+            (unchanged_evidence_ids is not None and item.evidence_id in unchanged_evidence_ids)
+            or _component_unchanged_across_states(
+                item.component, item.asset_state_version_id, active_state, states_by_id
+            )
         )
         if (
             item.asset_state_version_id == active_state.state_version_id

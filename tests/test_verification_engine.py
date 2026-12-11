@@ -827,4 +827,4 @@ def test_v1_to_v2_schema_migration(tmp_path: Path) -> None:
     conn.close()
 
     store = VeritasStore(db_path)
-    assert store.schema_version() == 2
+    assert store.schema_version() == 3

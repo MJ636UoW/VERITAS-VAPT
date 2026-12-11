@@ -8,7 +8,7 @@ from dataclasses import dataclass
 from veritas_vapt.errors import MigrationError
 from veritas_vapt.models import compute_canonical_sha256, utc_now
 
-CURRENT_SCHEMA_VERSION = 2
+CURRENT_SCHEMA_VERSION = 3
 
 
 @dataclass(frozen=True)
@@ -370,6 +370,76 @@ ALTER TABLE verification_results
 ADD COLUMN obligations_checked_json TEXT NOT NULL DEFAULT '[]';
 """
 
+_V3_MIGRATION_SQL = """
+CREATE TABLE IF NOT EXISTS evidence_property_dependencies (
+    evidence_id TEXT NOT NULL,
+    property_pattern TEXT NOT NULL,
+    match_mode TEXT NOT NULL CHECK (match_mode IN ('EXACT', 'PREFIX', 'ASSET_IDENTITY')),
+    PRIMARY KEY (evidence_id, property_pattern, match_mode),
+    FOREIGN KEY (evidence_id) REFERENCES evidence_items (evidence_id)
+);
+
+CREATE TABLE IF NOT EXISTS claim_evidence_dependencies (
+    claim_id TEXT NOT NULL,
+    evidence_id TEXT NOT NULL,
+    dependency_role TEXT NOT NULL CHECK (dependency_role IN ('SUPPORTING', 'CONTRADICTORY', 'REQUIRED_OBSERVATION')),
+    property_patterns_json TEXT NOT NULL,
+    created_at TEXT NOT NULL,
+    PRIMARY KEY (claim_id, evidence_id),
+    FOREIGN KEY (claim_id) REFERENCES claims (claim_id),
+    FOREIGN KEY (evidence_id) REFERENCES evidence_items (evidence_id)
+);
+
+CREATE TABLE IF NOT EXISTS state_change_events (
+    change_event_id TEXT PRIMARY KEY,
+    asset_id TEXT NOT NULL,
+    previous_state_version_id TEXT NOT NULL,
+    new_state_version_id TEXT NOT NULL,
+    change_kind TEXT NOT NULL,
+    reason TEXT NOT NULL,
+    property_diffs_json TEXT NOT NULL,
+    affected_evidence_ids_json TEXT NOT NULL,
+    invalidated_claim_ids_json TEXT NOT NULL,
+    reassessment_task_ids_json TEXT NOT NULL,
+    occurred_at TEXT NOT NULL,
+    FOREIGN KEY (asset_id) REFERENCES assets (asset_id),
+    FOREIGN KEY (previous_state_version_id) REFERENCES asset_state_versions (state_version_id),
+    FOREIGN KEY (new_state_version_id) REFERENCES asset_state_versions (state_version_id)
+);
+
+CREATE TRIGGER IF NOT EXISTS trg_state_change_events_no_update
+BEFORE UPDATE ON state_change_events
+BEGIN
+    SELECT RAISE(ABORT, 'state_change_events are immutable');
+END;
+
+CREATE TRIGGER IF NOT EXISTS trg_state_change_events_no_delete
+BEFORE DELETE ON state_change_events
+BEGIN
+    SELECT RAISE(ABORT, 'state_change_events cannot be deleted');
+END;
+
+CREATE TABLE IF NOT EXISTS reassessment_tasks (
+    task_id TEXT PRIMARY KEY,
+    claim_id TEXT NOT NULL,
+    asset_id TEXT NOT NULL,
+    target_state_version_id TEXT NOT NULL,
+    state_change_event_id TEXT NOT NULL,
+    reason TEXT NOT NULL,
+    affected_property_keys_json TEXT NOT NULL,
+    required_evidence_categories_json TEXT NOT NULL,
+    status TEXT NOT NULL CHECK (status IN ('PENDING', 'IN_PROGRESS', 'COMPLETED', 'CANCELLED')),
+    resulting_verification_id TEXT,
+    created_at TEXT NOT NULL,
+    completed_at TEXT,
+    FOREIGN KEY (claim_id) REFERENCES claims (claim_id),
+    FOREIGN KEY (asset_id) REFERENCES assets (asset_id),
+    FOREIGN KEY (target_state_version_id) REFERENCES asset_state_versions (state_version_id),
+    FOREIGN KEY (state_change_event_id) REFERENCES state_change_events (change_event_id),
+    FOREIGN KEY (resulting_verification_id) REFERENCES verification_results (verification_id)
+);
+"""
+
 MIGRATIONS: tuple[MigrationStep, ...] = (
     MigrationStep(
         version=1,
@@ -380,6 +450,11 @@ MIGRATIONS: tuple[MigrationStep, ...] = (
         version=2,
         name="002_verification_reason_codes",
         sql=_V2_MIGRATION_SQL,
+    ),
+    MigrationStep(
+        version=3,
+        name="003_state_reconciliation",
+        sql=_V3_MIGRATION_SQL,
     ),
 )
 

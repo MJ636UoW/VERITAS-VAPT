@@ -6,6 +6,7 @@ import json
 import logging
 import sqlite3
 from collections.abc import Iterator, Sequence
+from collections.abc import Set as AbstractSet
 from contextlib import contextmanager
 from datetime import datetime
 from pathlib import Path
@@ -943,6 +944,7 @@ class VeritasStore:
         obligation_registry: ProofObligationRegistry | None = None,
         evaluation_time: datetime | None = None,
         max_evidence_age_seconds: int | None = None,
+        unchanged_evidence_ids: AbstractSet[str] | None = None,
     ) -> VerificationResult:
         """Atomically verify a Claim against active evidence and persist links/audit logs."""
         with self._connect() as conn:
@@ -1019,6 +1021,7 @@ class VeritasStore:
                 obligation_registry=obligation_registry,
                 evaluation_time=evaluation_time,
                 max_evidence_age_seconds=max_evidence_age_seconds,
+                unchanged_evidence_ids=unchanged_evidence_ids,
             )
             new_status = outcome_to_claim_status(verification.outcome)
 

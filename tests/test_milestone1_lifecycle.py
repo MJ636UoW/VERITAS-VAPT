@@ -177,7 +177,7 @@ def test_target_scope_rejects_public_or_bypass_hosts(bad_host: str) -> None:
 def test_in_memory_sqlite_store_works_end_to_end() -> None:
     store = VeritasStore(":memory:")
     try:
-        assert store.schema_version() == 2
+        assert store.schema_version() == 3
         _policy, _cfg, _exp, _scope, asset, state, _prov = _setup_context(store)
         assert store.get_active_asset_state(asset.asset_id).state_version_id == state.state_version_id
     finally:

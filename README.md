@@ -17,7 +17,8 @@ VERITAS-VAPT investigates whether a machine-checkable evidence lifecycle, determ
 ## Project Structure
 
 - `config/default.yaml` — External configuration and safety policy invariants.
-- `src/veritas_vapt/` — Core domain models, deterministic verification rules, structured logging, and SQLite persistence.
+- `src/veritas_vapt/` — Core domain models, deterministic verification engine, proof obligations, structured logging, and SQLite persistence.
+- `src/veritas/state/` — Property-level state reconciliation, dependency mapping, selective invalidation, and reassessment task engine.
 - `tests/` — Unit and integration test suite.
 - `docs/` — Formal architecture, threat model, verification policy, audit, and test results:
   - [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) — 10-component system architecture and present vs. proposed scope.
@@ -25,6 +26,7 @@ VERITAS-VAPT investigates whether a machine-checkable evidence lifecycle, determ
   - [docs/THREAT_MODEL.md](docs/THREAT_MODEL.md) — Threat scenarios, security controls, and safety boundaries.
   - [docs/VERIFICATION_POLICY.md](docs/VERIFICATION_POLICY.md) — Epistemic rules, selective invalidation, and reproducibility contract.
   - [docs/VERIFICATION_ENGINE.md](docs/VERIFICATION_ENGINE.md) — Deterministic 9-check decision logic, proof obligations, and limitations.
+  - [docs/STATE_RECONCILIATION.md](docs/STATE_RECONCILIATION.md) — Property-level state reconciliation, dependency mapping, and reassessment tasks.
   - [docs/ARCHITECTURE_DECISIONS.md](docs/ARCHITECTURE_DECISIONS.md) — Architecture Decision Records (ADRs).
   - [docs/DATA_DICTIONARY.md](docs/DATA_DICTIONARY.md) — Pydantic data dictionary for all 14 domain entities.
   - [docs/DATABASE_SCHEMA.md](docs/DATABASE_SCHEMA.md) — SQLite schema, ER diagram, immutability triggers, and migrations.
@@ -40,5 +42,5 @@ python -m venv .venv
 
 ## Milestone Status
 
-- **Evidence Data Model & Deterministic Verification Engine (`v0.1.0`):** Implemented, migrated (`schema_version = 2`), and tested. See [docs/VERIFICATION_ENGINE.md](docs/VERIFICATION_ENGINE.md) and [docs/TEST_RESULTS.md](docs/TEST_RESULTS.md).
+- **Evidence Data Model, Verification Engine & State Reconciliation (`v0.1.0`):** Implemented, migrated (`schema_version = 3`), and tested. See [docs/VERIFICATION_ENGINE.md](docs/VERIFICATION_ENGINE.md), [docs/STATE_RECONCILIATION.md](docs/STATE_RECONCILIATION.md), and [docs/TEST_RESULTS.md](docs/TEST_RESULTS.md).
 - **Upcoming:** FastAPI REST API, local Ollama adapter, bounded probe runners, and synthetic target harness.

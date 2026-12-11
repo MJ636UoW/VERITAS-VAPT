@@ -9,7 +9,7 @@ The SQLite persistence layer is defined in [migrations.py](../src/veritas_vapt/m
 1. **Version Table (`schema_migrations`):** Records `(version, name, checksum, applied_at)` for every applied `MigrationStep`.
 2. **Checksum Verification:** Each migration computes a canonical SHA-256 checksum over `(version, name, sql)`. On startup, `apply_migrations` verifies that previously applied versions match their recorded checksums and fails fast with `MigrationError` if a migration was altered.
 3. **Legacy Unversioned Guard:** If an unversioned Milestone 1 database (`state_epochs` present without `schema_migrations`) is opened, `apply_migrations` raises `MigrationError` rather than silently overwriting or dropping legacy data.
-4. **Current Version:** `CURRENT_SCHEMA_VERSION = 2` (`001_initial_v2_evidence_model`, `002_verification_reason_codes`).
+4. **Current Version:** `CURRENT_SCHEMA_VERSION = 3` (`001_initial_v2_evidence_model`, `002_verification_reason_codes`, `003_state_reconciliation`).
 
 ---
 
@@ -64,6 +64,10 @@ erDiagram
 | `verification_results` | `verification_id` | FKs to `claims`, `experiments`, `assets`, `asset_state_versions`, `policy_versions`. Append-only. |
 | `invalidation_events` | `event_id` | FKs to `assets`, `previous_state_version_id`, `new_state_version_id`. |
 | `audit_events` | `event_id` | FKs to `experiments`, `assets`, `policy_versions`. Append-only. |
+| `evidence_property_dependencies` | `(evidence_id, property_pattern, match_mode)` | `CHECK (match_mode IN ('EXACT', 'PREFIX', 'ASSET_IDENTITY'))`; FK to `evidence_items`. |
+| `claim_evidence_dependencies` | `(claim_id, evidence_id)` | Explicit evidence-to-claim dependency map; FKs to `claims`, `evidence_items`. |
+| `state_change_events` | `change_event_id` | FKs to `assets`, `previous_state_version_id`, `new_state_version_id`. Append-only. |
+| `reassessment_tasks` | `task_id` | FKs to `claims`, `assets`, `asset_state_versions`, `state_change_events`, `verification_results`. |
 
 ---
 
@@ -76,3 +80,4 @@ To guarantee that historical records are preserved and evidence cannot be silent
 * `trg_observations_append_only_update` / `trg_observations_append_only_delete`: Enforce append-only `observations`.
 * `trg_verification_results_append_only_update` / `trg_verification_results_append_only_delete`: Enforce append-only `verification_results`.
 * `trg_audit_events_append_only_update` / `trg_audit_events_append_only_delete`: Enforce append-only `audit_events`.
+* `trg_state_change_events_no_update` / `trg_state_change_events_no_delete`: Enforce append-only `state_change_events`.
