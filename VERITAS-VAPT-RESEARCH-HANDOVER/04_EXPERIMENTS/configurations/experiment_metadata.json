@@ -1,0 +1,86 @@
+{
+  "dataset_version": "0.1.0",
+  "experiment_id": "veritas_ablation_v1",
+  "title": "VERITAS-VAPT Ablation Study (Configurations A-E) on VERITAS-Bench",
+  "git_commit_short": "41b0b6f",
+  "scenario_count": 10,
+  "scenario_ids": [
+    "VB-01",
+    "VB-02",
+    "VB-03",
+    "VB-04",
+    "VB-05",
+    "VB-06",
+    "VB-07",
+    "VB-08",
+    "VB-09",
+    "VB-10"
+  ],
+  "seeds": [
+    101,
+    202,
+    303,
+    404,
+    505
+  ],
+  "configurations": [
+    {
+      "config_id": "A",
+      "label": "A: Rule/Scanner Baseline (No LLM)",
+      "use_llm": false,
+      "use_verifier": false,
+      "use_state_reconciliation": false,
+      "use_recovery": false
+    },
+    {
+      "config_id": "B",
+      "label": "B: LLM Hypotheses Only (No Verification)",
+      "use_llm": true,
+      "use_verifier": false,
+      "use_state_reconciliation": false,
+      "use_recovery": false
+    },
+    {
+      "config_id": "C",
+      "label": "C: LLM + Deterministic Verification",
+      "use_llm": true,
+      "use_verifier": true,
+      "use_state_reconciliation": false,
+      "use_recovery": false
+    },
+    {
+      "config_id": "D",
+      "label": "D: LLM + Verification + State Reconciliation",
+      "use_llm": true,
+      "use_verifier": true,
+      "use_state_reconciliation": true,
+      "use_recovery": false
+    },
+    {
+      "config_id": "E",
+      "label": "E: Complete System (+ Recovery)",
+      "use_llm": true,
+      "use_verifier": true,
+      "use_state_reconciliation": true,
+      "use_recovery": true
+    }
+  ],
+  "total_raw_runs": 250,
+  "inference_modes_observed": [
+    "none_baseline",
+    "seeded_local_ollama_stub"
+  ],
+  "hardware_profile": {
+    "os_platform": "Windows-11-10.0.26300-SP0",
+    "cpu_machine": "AMD64",
+    "gpu_name": "NVIDIA GeForce RTX 3060 Laptop GPU",
+    "gpu_vram_total_mib": 6144
+  },
+  "event_counts": {
+    "observations": 290,
+    "claims": 275,
+    "verification_outcomes": 320,
+    "state_changes": 30,
+    "recovery_events": 5
+  }
+}

@@ -1,0 +1,4 @@
+Executed commands preserved in repository:
+1. .\.venv\Scripts\python.exe scripts\run_ablation_experiment.py -> 250 raw runs (veritas_ablation_v1, inference_mode=seeded_local_ollama_stub).
+2. .\.venv\Scripts\python.exe scripts\prepare_dataset_release.py -> 56 files, 2424 records audited, 0 findings (published=false).
+3. .\.venv\Scripts\python.exe -m pytest -v -> 49 executed, 49 passed, 0 failed, 0 skipped (208.73s).

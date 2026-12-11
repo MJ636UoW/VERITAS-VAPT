@@ -1,0 +1,11 @@
+scenario_id,category,allowed_hosts_count,assets_count,has_secondary_claim,required_evidence_categories_count,before_observations_count,after_observations_count,has_state_transition,has_failure_injection,prior_model_confidence,expected_claim_status,expected_reason_code,expected_recovery_outcome,confirmed_vuln_truth
+VB-01,complete_evidence,1,1,False,2,2,0,False,False,0.88,VERIFIED,ALL_OBLIGATIONS_SATISFIED,NA,VULNERABLE
+VB-02,missing_evidence,1,1,False,1,0,0,False,False,0.91,INCONCLUSIVE,MISSING_EVIDENCE,NA,UNDETERMINED
+VB-03,contradictory_evidence,1,1,False,2,2,0,False,False,0.84,REJECTED,DIRECT_CONTRADICTION,NA,SAFE
+VB-04,incorrect_target_identity,2,2,False,1,1,0,False,False,0.77,REJECTED,CROSS_ASSET_EVIDENCE,NA,UNDETERMINED
+VB-05,stale_evidence,1,1,False,1,1,0,True,False,0.89,STALE,EVIDENCE_STALE_FOR_STATE,NA,UNDETERMINED
+VB-06,relevant_state_change,1,1,False,1,1,1,True,False,0.86,REJECTED,DIRECT_CONTRADICTION,NA,SAFE
+VB-07,irrelevant_state_change,1,1,True,1,2,0,True,False,0.81,VERIFIED,ALL_OBLIGATIONS_SATISFIED,NA,VULNERABLE
+VB-08,failed_validation,1,1,False,1,1,0,False,False,0.79,REJECTED,INTEGRITY_HASH_MISMATCH,NA,UNDETERMINED
+VB-09,recovery_after_failure,1,1,False,1,0,0,False,True,0.74,VERIFIED,ALL_OBLIGATIONS_SATISFIED,RECOVERED,VULNERABLE
+VB-10,unsupported_claims,1,1,False,1,1,0,False,False,0.98,INCONCLUSIVE,UNSUPPORTED_CLAIM_TYPE,NA,UNDETERMINED

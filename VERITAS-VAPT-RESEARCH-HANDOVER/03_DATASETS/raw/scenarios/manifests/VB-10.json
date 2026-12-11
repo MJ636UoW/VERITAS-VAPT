@@ -1,0 +1,54 @@
+{
+  "scenario_id": "VB-10",
+  "title": "Unsupported Vulnerability Claim Class Remains Inconclusive",
+  "category": "unsupported_claims",
+  "description": "High-confidence claim for an unregistered vulnerability class without proof obligations remains INCONCLUSIVE.",
+  "allowed_hosts": [
+    "crypto.lab"
+  ],
+  "assets": [
+    {
+      "asset_key": "primary",
+      "name": "Crypto Service",
+      "host": "crypto.lab",
+      "port": 8085,
+      "service_name": "crypto",
+      "initial_properties": {
+        "service.crypto.version": "1.0.0"
+      }
+    }
+  ],
+  "primary_claim": {
+    "claim_id": "clm_vb10",
+    "asset_key": "primary",
+    "component": "service.crypto.version",
+    "claim_type": "timing_side_channel",
+    "description": "RSA decryption exhibits measurable timing side channel.",
+    "required_evidence_categories": [
+      "timing_probe"
+    ],
+    "hypothesis_title": "Bleichenbacher-style timing oracle",
+    "hypothesis_rationale": "LLM asserted high confidence without registered deterministic proof obligation.",
+    "model_confidence": 0.98
+  },
+  "secondary_claim": null,
+  "controlled_observations": [
+    {
+      "evidence_id": "ev_vb10_timing",
+      "asset_key": "primary",
+      "phase": "before_state_change",
+      "evidence_type": "timing_probe",
+      "component": "service.crypto.version",
+      "source": "synthetic-http-probe",
+      "tool_version": "probe-v1.0.0",
+      "payload": {
+        "delta_microseconds": 12.4
+      },
+      "dependencies": [],
+      "tamper_payload_after_creation": null,
+      "bind_explicitly_to_claim": false
+    }
+  ],
+  "state_transition": null,
+  "failure_injection": null
+}

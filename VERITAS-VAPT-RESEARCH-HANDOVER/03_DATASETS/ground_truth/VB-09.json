@@ -1,0 +1,13 @@
+{
+  "scenario_id": "VB-09",
+  "expected_claim_status": "VERIFIED",
+  "expected_verifier_outcome": "VERIFIED",
+  "expected_reason_code": "ALL_OBLIGATIONS_SATISFIED",
+  "expected_secondary_claim_status": null,
+  "expected_state_change_kind": null,
+  "expected_invalidated_claim_ids": [],
+  "expected_preserved_claim_ids": [],
+  "expected_reassessment_task_count": 0,
+  "expected_recovery_outcome": "RECOVERED",
+  "ground_truth_notes": "Bounded same-tool recovery succeeds after transient failure, collects valid header check, and verifies claim."
+}

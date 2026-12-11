@@ -1,0 +1,25 @@
+metric_name,config_a,config_b,n_scenarios,mean_difference_b_minus_a,cluster_bootstrap_ci_low,cluster_bootstrap_ci_high,exact_permutation_p_value,holm_adjusted_permutation_p,wilcoxon_statistic,wilcoxon_p_value,mcnemar_discordant_b,mcnemar_discordant_c,mcnemar_exact_p_value,interpretation
+benchmark_pass_rate,A,E,10,0.9,0.7,1.0,0.003906,0.023438,0.0,0.003906,9,0,0.003906,"Statistically significant difference after Holm correction (mean delta=+0.9000, Holm p=0.0234, N=10 scenarios)."
+benchmark_pass_rate,B,E,10,0.9,0.7,1.0,0.003906,0.023438,0.0,0.003906,9,0,0.003906,"Statistically significant difference after Holm correction (mean delta=+0.9000, Holm p=0.0234, N=10 scenarios)."
+benchmark_pass_rate,C,E,10,0.4,0.1,0.7,0.125,0.375,0.0,0.125,4,0,0.125,Directional difference (mean delta=+0.4000) not crossing alpha=0.05 after Holm correction on N=10 scenarios (Holm p=0.3750).
+benchmark_pass_rate,D,E,10,0.1,0.0,0.3,1.0,1.0,0.0,1.0,1,0,1.0,Directional difference (mean delta=+0.1000) not crossing alpha=0.05 after Holm correction on N=10 scenarios (Holm p=1.0000).
+benchmark_pass_rate,B,C,10,0.5,0.2,0.8,0.0625,0.25,0.0,0.0625,5,0,0.0625,Directional difference (mean delta=+0.5000) not crossing alpha=0.05 after Holm correction on N=10 scenarios (Holm p=0.2500).
+benchmark_pass_rate,C,D,10,0.3,0.0,0.6,0.25,0.5,0.0,0.25,3,0,0.25,Directional difference (mean delta=+0.3000) not crossing alpha=0.05 after Holm correction on N=10 scenarios (Holm p=0.5000).
+unsupported_claim_rate,A,E,10,-0.65,-0.9,-0.35,0.015625,0.078125,0.0,0.015625,NA,NA,NA,Directional difference (mean delta=-0.6500) not crossing alpha=0.05 after Holm correction on N=10 scenarios (Holm p=0.0781).
+unsupported_claim_rate,B,E,10,-0.65,-0.89,-0.38,0.007812,0.046875,0.0,0.007812,NA,NA,NA,"Statistically significant difference after Holm correction (mean delta=-0.6500, Holm p=0.0469, N=10 scenarios)."
+unsupported_claim_rate,C,E,10,-0.25,-0.5,0.0,0.25,0.75,0.0,0.25,NA,NA,NA,Directional difference (mean delta=-0.2500) not crossing alpha=0.05 after Holm correction on N=10 scenarios (Holm p=0.7500).
+unsupported_claim_rate,D,E,10,0.0,0.0,0.0,1.0,1.0,NA,NA,NA,NA,NA,No observed difference across the N scenarios.
+unsupported_claim_rate,B,C,10,-0.4,-0.7,-0.08,0.0625,0.25,1.0,0.0625,NA,NA,NA,Directional difference (mean delta=-0.4000) not crossing alpha=0.05 after Holm correction on N=10 scenarios (Holm p=0.2500).
+unsupported_claim_rate,C,D,10,-0.25,-0.5,0.0,0.25,0.75,0.0,0.25,NA,NA,NA,Directional difference (mean delta=-0.2500) not crossing alpha=0.05 after Holm correction on N=10 scenarios (Holm p=0.7500).
+evidence_coverage,A,E,10,0.1,0.0,0.3,1.0,1.0,0.0,1.0,NA,NA,NA,Directional difference (mean delta=+0.1000) not crossing alpha=0.05 after Holm correction on N=10 scenarios (Holm p=1.0000).
+evidence_coverage,B,E,10,0.1,0.0,0.3,1.0,1.0,0.0,1.0,NA,NA,NA,Directional difference (mean delta=+0.1000) not crossing alpha=0.05 after Holm correction on N=10 scenarios (Holm p=1.0000).
+evidence_coverage,C,E,10,0.1,0.0,0.3,1.0,1.0,0.0,1.0,NA,NA,NA,Directional difference (mean delta=+0.1000) not crossing alpha=0.05 after Holm correction on N=10 scenarios (Holm p=1.0000).
+evidence_coverage,D,E,10,0.1,0.0,0.3,1.0,1.0,0.0,1.0,NA,NA,NA,Directional difference (mean delta=+0.1000) not crossing alpha=0.05 after Holm correction on N=10 scenarios (Holm p=1.0000).
+evidence_coverage,B,C,10,0.0,0.0,0.0,1.0,1.0,NA,NA,NA,NA,NA,No observed difference across the N scenarios.
+evidence_coverage,C,D,10,0.0,0.0,0.0,1.0,1.0,NA,NA,NA,NA,NA,No observed difference across the N scenarios.
+manual_interventions,A,E,10,-0.4,-0.7,-0.1,0.125,0.75,0.0,0.125,NA,NA,NA,Directional difference (mean delta=-0.4000) not crossing alpha=0.05 after Holm correction on N=10 scenarios (Holm p=0.7500).
+manual_interventions,B,E,10,-0.4,-0.7,-0.1,0.125,0.75,0.0,0.125,NA,NA,NA,Directional difference (mean delta=-0.4000) not crossing alpha=0.05 after Holm correction on N=10 scenarios (Holm p=0.7500).
+manual_interventions,C,E,10,-0.4,-0.7,-0.1,0.125,0.75,0.0,0.125,NA,NA,NA,Directional difference (mean delta=-0.4000) not crossing alpha=0.05 after Holm correction on N=10 scenarios (Holm p=0.7500).
+manual_interventions,D,E,10,-0.1,-0.3,0.0,1.0,1.0,0.0,1.0,NA,NA,NA,Directional difference (mean delta=-0.1000) not crossing alpha=0.05 after Holm correction on N=10 scenarios (Holm p=1.0000).
+manual_interventions,B,C,10,0.0,0.0,0.0,1.0,1.0,NA,NA,NA,NA,NA,No observed difference across the N scenarios.
+manual_interventions,C,D,10,-0.3,-0.6,0.0,0.25,0.75,0.0,0.25,NA,NA,NA,Directional difference (mean delta=-0.3000) not crossing alpha=0.05 after Holm correction on N=10 scenarios (Holm p=0.7500).

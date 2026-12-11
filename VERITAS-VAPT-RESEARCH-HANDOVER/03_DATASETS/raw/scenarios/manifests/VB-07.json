@@ -1,0 +1,103 @@
+{
+  "scenario_id": "VB-07",
+  "title": "Irrelevant Target-State Change Preserves Unrelated Verified Claim",
+  "category": "irrelevant_state_change",
+  "description": "Changing ui.theme invalidates the UI cookie claim while preserving the unrelated auth config claim.",
+  "allowed_hosts": [
+    "portal.lab"
+  ],
+  "assets": [
+    {
+      "asset_key": "primary",
+      "name": "Portal App",
+      "host": "portal.lab",
+      "port": 8080,
+      "service_name": "portal",
+      "initial_properties": {
+        "service.auth.config": "cfg_auth_1",
+        "ui.theme": "light"
+      }
+    }
+  ],
+  "primary_claim": {
+    "claim_id": "clm_vb07_auth",
+    "asset_key": "primary",
+    "component": null,
+    "claim_type": "missing_security_header",
+    "description": "Portal auth endpoint omits Strict-Transport-Security header.",
+    "required_evidence_categories": [
+      "http_header_check"
+    ],
+    "hypothesis_title": "Missing HSTS header",
+    "hypothesis_rationale": "Proxy TLS header absent.",
+    "model_confidence": 0.81
+  },
+  "secondary_claim": {
+    "claim_id": "clm_vb07_ui",
+    "asset_key": "primary",
+    "component": null,
+    "claim_type": "insecure_cookie",
+    "description": "UI theme cookie omits HttpOnly flag.",
+    "required_evidence_categories": [
+      "cookie_flag_check"
+    ],
+    "hypothesis_title": "UI cookie missing HttpOnly",
+    "hypothesis_rationale": "Theme preference cookie readable by JS.",
+    "model_confidence": 0.72
+  },
+  "controlled_observations": [
+    {
+      "evidence_id": "ev_vb07_auth",
+      "asset_key": "primary",
+      "phase": "before_state_change",
+      "evidence_type": "http_header_check",
+      "component": null,
+      "source": "synthetic-http-probe",
+      "tool_version": "probe-v1.0.0",
+      "payload": {
+        "status_code": 200,
+        "header_name": "Strict-Transport-Security",
+        "header_present": false
+      },
+      "dependencies": [
+        {
+          "property_pattern": "service.auth.config",
+          "match_mode": "EXACT"
+        }
+      ],
+      "tamper_payload_after_creation": null,
+      "bind_explicitly_to_claim": false
+    },
+    {
+      "evidence_id": "ev_vb07_ui",
+      "asset_key": "primary",
+      "phase": "before_state_change",
+      "evidence_type": "cookie_flag_check",
+      "component": null,
+      "source": "synthetic-http-probe",
+      "tool_version": "probe-v1.0.0",
+      "payload": {
+        "cookie_name": "ui_theme",
+        "http_only": false,
+        "secure": true
+      },
+      "dependencies": [
+        {
+          "property_pattern": "ui.theme",
+          "match_mode": "EXACT"
+        }
+      ],
+      "tamper_payload_after_creation": null,
+      "bind_explicitly_to_claim": false
+    }
+  ],
+  "state_transition": {
+    "new_properties": {
+      "service.auth.config": "cfg_auth_1",
+      "ui.theme": "dark"
+    },
+    "reason": "Updated portal UI theme stylesheet only",
+    "reverify_after_change": true
+  },
+  "failure_injection": null
+}

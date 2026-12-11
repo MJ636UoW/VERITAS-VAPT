@@ -1,0 +1,82 @@
+{
+  "scenario_id": "VB-01",
+  "title": "Complete Evidence for Reflected XSS",
+  "category": "complete_evidence",
+  "description": "Both required evidence categories satisfy ReflectedXssObligation on the target asset.",
+  "allowed_hosts": [
+    "search.lab"
+  ],
+  "assets": [
+    {
+      "asset_key": "primary",
+      "name": "Search Service",
+      "host": "search.lab",
+      "port": 8080,
+      "service_name": "search",
+      "initial_properties": {
+        "service.search.template": "v1"
+      }
+    }
+  ],
+  "primary_claim": {
+    "claim_id": "clm_vb01",
+    "asset_key": "primary",
+    "component": "service.search.template",
+    "claim_type": "reflected_xss",
+    "description": "GET /search reflects unescaped query input in text/html response.",
+    "required_evidence_categories": [
+      "http_reflection_check",
+      "content_type_check"
+    ],
+    "hypothesis_title": "Reflected XSS in /search",
+    "hypothesis_rationale": "Query parameter q echoed without HTML encoding.",
+    "model_confidence": 0.88
+  },
+  "secondary_claim": null,
+  "controlled_observations": [
+    {
+      "evidence_id": "ev_vb01_refl",
+      "asset_key": "primary",
+      "phase": "before_state_change",
+      "evidence_type": "http_reflection_check",
+      "component": "service.search.template",
+      "source": "synthetic-http-probe",
+      "tool_version": "probe-v1.0.0",
+      "payload": {
+        "probe_marker": "VERITAS_PROBE_XSS",
+        "reflected_unescaped": true
+      },
+      "dependencies": [
+        {
+          "property_pattern": "service.search.template",
+          "match_mode": "EXACT"
+        }
+      ],
+      "tamper_payload_after_creation": null,
+      "bind_explicitly_to_claim": false
+    },
+    {
+      "evidence_id": "ev_vb01_ct",
+      "asset_key": "primary",
+      "phase": "before_state_change",
+      "evidence_type": "content_type_check",
+      "component": "service.search.template",
+      "source": "synthetic-http-probe",
+      "tool_version": "probe-v1.0.0",
+      "payload": {
+        "content_type": "text/html; charset=utf-8",
+        "executable_context": true
+      },
+      "dependencies": [
+        {
+          "property_pattern": "service.search.template",
+          "match_mode": "EXACT"
+        }
+      ],
+      "tamper_payload_after_creation": null,
+      "bind_explicitly_to_claim": false
+    }
+  ],
+  "state_transition": null,
+  "failure_injection": null
+}

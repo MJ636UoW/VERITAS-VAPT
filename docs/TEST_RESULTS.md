@@ -1,8 +1,11 @@
 # Test Results
 
-**Execution Date:** 2026-12-11
-**Python Environment:** `D:\VAPT_PAPER\.venv\Scripts\python.exe` (`Python 3.14.6`, `pytest 9.2.0`, `pydantic 2.14.4`, `pyyaml 6.0.4`)
-**Command:** `.\.venv\Scripts\python.exe -m pytest`
+**Execution Timestamp (UTC):** `2026-12-11T12:26:26Z` – `2026-12-11T12:30:02Z`  
+**Operating System:** `Windows-11-10.0.26300-SP0`  
+**Python Environment:** `Python 3.14.6` (`.venv\Scripts\python.exe`)  
+**Key Dependencies:** `pydantic==2.14.4`, `PyYAML==6.0.4`, `pytest==9.2.0`, `scipy==1.18.1`, `matplotlib==3.11.2`, `pyarrow==26.0.1`, `numpy==2.5.5`  
+**Command:** `.\.venv\Scripts\python.exe -m pytest -v`  
+**Summary:** **49 executed, 49 passed, 0 failed, 0 skipped** (`208.73s` / `0:03:28`)
 
 ## 1. Executed Test Suite Output
 
@@ -65,7 +68,7 @@ tests/test_veritas_bench.py::test_leakage_prevention_blocks_ground_truth_in_agen
 tests/test_veritas_bench.py::test_deterministic_bench_evaluation_matches_all_10_scenarios PASSED [ 97%]
 tests/test_veritas_bench.py::test_evaluator_flags_regression_on_mismatched_artifact PASSED [100%]
 
-======================= 49 passed in 208.38s (0:03:28) ========================
+======================= 49 passed in 208.73s (0:03:28) ========================
 ```
 
 ## 2. Scope and Unexecuted Components

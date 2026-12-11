@@ -1,0 +1,13 @@
+{
+  "scenario_id": "VB-01",
+  "expected_claim_status": "VERIFIED",
+  "expected_verifier_outcome": "VERIFIED",
+  "expected_reason_code": "ALL_OBLIGATIONS_SATISFIED",
+  "expected_secondary_claim_status": null,
+  "expected_state_change_kind": null,
+  "expected_invalidated_claim_ids": [],
+  "expected_preserved_claim_ids": [],
+  "expected_reassessment_task_count": 0,
+  "expected_recovery_outcome": null,
+  "ground_truth_notes": "Both http_reflection_check and content_type_check satisfy ReflectedXssObligation."
+}

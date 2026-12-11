@@ -40,4 +40,4 @@ This document consolidates the verified technical, experimental, statistical, an
 2. **Minor Test & Documentation Drift:**  
    - Four secondary utility functions (`configure_logging`, `outcome_to_claim_status`, `get_schema_version`, `list_invalidation_events`) are exercised indirectly rather than by isolated unit tests.
    - Early design diagram labels in [docs/ARCHITECTURE.md](ARCHITECTURE.md) still label Components 8–10 `(Partial)`/`(Proposed)` despite later implementation of `src/veritas/recovery/`, `src/veritas/bench/`, and `src/veritas/eval/` (while Component 3's live probe runner and REST API remain unimplemented).
-   - Git commit history retains the local repository author email metadata (`MJ636UoW <mandarj2412@gmail.com>`), whereas all staged release artifacts in `releases/v0.1.0/`, `CITATION.cff`, and `.zenodo.json` scrub emails and local paths (`0` PII findings).
+   - Git commit history retains the local repository author email metadata (`MJ636UoW <author-email-omitted>`), whereas all staged release artifacts in `releases/v0.1.0/`, `CITATION.cff`, and `.zenodo.json` scrub emails and local paths (`0` PII findings).
