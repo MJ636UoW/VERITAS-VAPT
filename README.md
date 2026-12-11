@@ -22,7 +22,9 @@ VERITAS-VAPT investigates whether a machine-checkable evidence lifecycle, determ
 - `src/veritas/recovery/` — Dependency-aware, policy-preserving recovery engine and eligibility-scoped metrics.
 - `src/veritas/llm/` — Local-only Ollama integration (`qwen2.5:3b`), structured JSON validation, grounding guards, and CPU/GPU telemetry.
 - `src/veritas/bench/` — VERITAS-Bench schemas, leakage-safe loaders, deterministic benchmark runner, and evaluator.
+- `src/veritas/eval/` — Reproducible A–E ablation runner, metrics separator (verification vs. detection), scenario-clustered statistical analyzer, and plot generator.
 - `benchmarks/veritas_bench/` — Controlled synthetic benchmark scenario manifests (`VB-01`–`VB-10`) and separated ground-truth labels.
+- `experiments/` & `scripts/run_ablation_experiment.py` — External ablation configs, raw JSONL/CSV/JSON outputs, and generated figures.
 - `tests/` — Unit and integration test suite.
 - `docs/` — Formal architecture, threat model, verification policy, audit, and test results:
   - [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) — 10-component system architecture and present vs. proposed scope.
@@ -35,6 +37,7 @@ VERITAS-VAPT investigates whether a machine-checkable evidence lifecycle, determ
   - [docs/OLLAMA_INTEGRATION.md](docs/OLLAMA_INTEGRATION.md) — Local Ollama (`qwen2.5:3b`) integration, safety guards, and host hardware/telemetry documentation.
   - [docs/VERITAS_BENCH.md](docs/VERITAS_BENCH.md) — VERITAS-Bench design, literature comparison (AutoPenBench, PentestEval), and scenario specifications.
   - [docs/BENCHMARK_DATA_DICTIONARY.md](docs/BENCHMARK_DATA_DICTIONARY.md) — Data dictionary for VERITAS-Bench manifests, ground truth, and evaluation metrics.
+  - [docs/REPRODUCIBILITY_REPORT.md](docs/REPRODUCIBILITY_REPORT.md) — Reproducible A–E ablation evaluation, scenario-clustered statistical tests, and runtime disclosures.
   - [docs/ARCHITECTURE_DECISIONS.md](docs/ARCHITECTURE_DECISIONS.md) — Architecture Decision Records (ADRs).
   - [docs/DATA_DICTIONARY.md](docs/DATA_DICTIONARY.md) — Pydantic data dictionary for all 14 domain entities.
   - [docs/DATABASE_SCHEMA.md](docs/DATABASE_SCHEMA.md) — SQLite schema, ER diagram, immutability triggers, and migrations.
@@ -44,11 +47,12 @@ VERITAS-VAPT investigates whether a machine-checkable evidence lifecycle, determ
 
 ```powershell
 python -m venv .venv
-.\.venv\Scripts\python.exe -m pip install -e ".[dev]"
+.\.venv\Scripts\python.exe -m pip install -e ".[dev,eval]"
 .\.venv\Scripts\python.exe -m pytest
+.\.venv\Scripts\python.exe scripts\run_ablation_experiment.py
 ```
 
 ## Milestone Status
 
-- **Evidence Data Model, Verification, State Reconciliation, Recovery & Local Ollama (`v0.1.0`):** Implemented, migrated (`schema_version = 4`), and tested. See [docs/VERIFICATION_ENGINE.md](docs/VERIFICATION_ENGINE.md), [docs/STATE_RECONCILIATION.md](docs/STATE_RECONCILIATION.md), [docs/RECOVERY_ENGINE.md](docs/RECOVERY_ENGINE.md), [docs/OLLAMA_INTEGRATION.md](docs/OLLAMA_INTEGRATION.md), and [docs/TEST_RESULTS.md](docs/TEST_RESULTS.md).
-- **Upcoming:** FastAPI REST API, bounded probe runners, and synthetic target harness.
+- **Core Lifecycle, Verification, State Reconciliation, Recovery, Local Ollama, VERITAS-Bench & Ablation Evaluation (`v0.1.0`):** Implemented, migrated (`schema_version = 4`), benchmarked (`VB-01`–`VB-10`), and evaluated across Configurations A–E (`46 passed`). See [docs/VERITAS_BENCH.md](docs/VERITAS_BENCH.md), [docs/REPRODUCIBILITY_REPORT.md](docs/REPRODUCIBILITY_REPORT.md), and [docs/TEST_RESULTS.md](docs/TEST_RESULTS.md).
+- **Upcoming:** FastAPI REST API and containerized live-lab target harness.

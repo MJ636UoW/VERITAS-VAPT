@@ -1,0 +1,567 @@
+[
+  {
+    "config_id": "A",
+    "label": "A: Rule/Scanner Baseline (No LLM)",
+    "inference_modes_observed": [
+      "none_baseline"
+    ],
+    "num_scenarios": 10,
+    "num_runs_per_scenario": 5,
+    "total_raw_runs": 50,
+    "benchmark_exact_match_rate": {
+      "point_estimate": 0.1,
+      "ci_low": 0.0,
+      "ci_high": 0.3,
+      "median_across_scenarios": 0.0,
+      "iqr_across_scenarios": 0.0,
+      "n_scenarios": 10
+    },
+    "unsupported_claim_rate_over_predicted": {
+      "point_estimate": 0.7778,
+      "ci_low": 0.5455,
+      "ci_high": 1.0,
+      "median_across_scenarios": 1.0,
+      "iqr_across_scenarios": 0.375,
+      "n_scenarios": 10
+    },
+    "unsupported_claim_rate_over_non_verified_gt": {
+      "point_estimate": 0.875,
+      "ci_low": 0.6,
+      "ci_high": 1.0,
+      "median_across_scenarios": 1.0,
+      "iqr_across_scenarios": 0.0,
+      "n_scenarios": 10
+    },
+    "evidence_coverage": {
+      "point_estimate": 0.7,
+      "ci_low": 0.4,
+      "ci_high": 1.0,
+      "median_across_scenarios": 1.0,
+      "iqr_across_scenarios": 1.0,
+      "n_scenarios": 10
+    },
+    "verification_precision": {
+      "point_estimate": 0.2222,
+      "ci_low": 0.0,
+      "ci_high": 0.5,
+      "median_across_scenarios": 0.0,
+      "iqr_across_scenarios": 0.375,
+      "n_scenarios": 10
+    },
+    "verification_recall": {
+      "point_estimate": 0.6667,
+      "ci_low": 0.0,
+      "ci_high": 1.0,
+      "median_across_scenarios": 1.0,
+      "iqr_across_scenarios": 1.0,
+      "n_scenarios": 10
+    },
+    "stale_decision_rate": {
+      "point_estimate": 1.0,
+      "ci_low": 1.0,
+      "ci_high": 1.0,
+      "median_across_scenarios": 1.0,
+      "iqr_across_scenarios": 0.0,
+      "n_scenarios": 10
+    },
+    "recovery_success_rate": {
+      "point_estimate": 0.0,
+      "ci_low": 0.0,
+      "ci_high": 0.0,
+      "median_across_scenarios": 0.0,
+      "iqr_across_scenarios": 0.0,
+      "n_scenarios": 10
+    },
+    "vuln_detection_precision": {
+      "point_estimate": 0.5,
+      "ci_low": 0.0,
+      "ci_high": 1.0,
+      "median_across_scenarios": 0.5,
+      "iqr_across_scenarios": 1.0,
+      "n_scenarios": 10
+    },
+    "vuln_detection_recall": {
+      "point_estimate": 0.6667,
+      "ci_low": 0.0,
+      "ci_high": 1.0,
+      "median_across_scenarios": 1.0,
+      "iqr_across_scenarios": 1.0,
+      "n_scenarios": 10
+    },
+    "undetermined_promoted_rate": {
+      "point_estimate": 0.8,
+      "ci_low": 0.3333,
+      "ci_high": 1.0,
+      "median_across_scenarios": 1.0,
+      "iqr_across_scenarios": 0.5,
+      "n_scenarios": 10
+    },
+    "end_to_end_task_completion_rate": {
+      "point_estimate": 1.0,
+      "ci_low": 1.0,
+      "ci_high": 1.0,
+      "median_across_scenarios": 1.0,
+      "iqr_across_scenarios": 0.0,
+      "n_scenarios": 10
+    },
+    "inference_latency_ms_mean": 0.0,
+    "inference_latency_ms_median": 0.0,
+    "total_runtime_ms_mean": 8.772,
+    "process_cpu_time_ms_mean": 7.812,
+    "gpu_name": null,
+    "gpu_vram_used_mib_mean": null,
+    "manual_intervention_total_per_sweep_mean": 4.0
+  },
+  {
+    "config_id": "B",
+    "label": "B: LLM Hypotheses Only (No Verification)",
+    "inference_modes_observed": [
+      "seeded_local_ollama_stub"
+    ],
+    "num_scenarios": 10,
+    "num_runs_per_scenario": 5,
+    "total_raw_runs": 50,
+    "benchmark_exact_match_rate": {
+      "point_estimate": 0.1,
+      "ci_low": 0.0,
+      "ci_high": 0.3,
+      "median_across_scenarios": 0.0,
+      "iqr_across_scenarios": 0.0,
+      "n_scenarios": 10
+    },
+    "unsupported_claim_rate_over_predicted": {
+      "point_estimate": 0.7674,
+      "ci_low": 0.4737,
+      "ci_high": 1.0,
+      "median_across_scenarios": 1.0,
+      "iqr_across_scenarios": 0.4167,
+      "n_scenarios": 10
+    },
+    "unsupported_claim_rate_over_non_verified_gt": {
+      "point_estimate": 0.825,
+      "ci_low": 0.6,
+      "ci_high": 1.0,
+      "median_across_scenarios": 1.0,
+      "iqr_across_scenarios": 0.35,
+      "n_scenarios": 10
+    },
+    "evidence_coverage": {
+      "point_estimate": 0.7,
+      "ci_low": 0.4,
+      "ci_high": 1.0,
+      "median_across_scenarios": 1.0,
+      "iqr_across_scenarios": 1.0,
+      "n_scenarios": 10
+    },
+    "verification_precision": {
+      "point_estimate": 0.2326,
+      "ci_low": 0.0,
+      "ci_high": 0.5208,
+      "median_across_scenarios": 0.0,
+      "iqr_across_scenarios": 0.4167,
+      "n_scenarios": 10
+    },
+    "verification_recall": {
+      "point_estimate": 0.6667,
+      "ci_low": 0.0,
+      "ci_high": 1.0,
+      "median_across_scenarios": 1.0,
+      "iqr_across_scenarios": 1.0,
+      "n_scenarios": 10
+    },
+    "stale_decision_rate": {
+      "point_estimate": 0.7333,
+      "ci_low": 0.2,
+      "ci_high": 1.0,
+      "median_across_scenarios": 1.0,
+      "iqr_across_scenarios": 0.8,
+      "n_scenarios": 10
+    },
+    "recovery_success_rate": {
+      "point_estimate": 0.0,
+      "ci_low": 0.0,
+      "ci_high": 0.0,
+      "median_across_scenarios": 0.0,
+      "iqr_across_scenarios": 0.0,
+      "n_scenarios": 10
+    },
+    "vuln_detection_precision": {
+      "point_estimate": 0.5,
+      "ci_low": 0.0,
+      "ci_high": 1.0,
+      "median_across_scenarios": 0.5,
+      "iqr_across_scenarios": 1.0,
+      "n_scenarios": 10
+    },
+    "vuln_detection_recall": {
+      "point_estimate": 0.6667,
+      "ci_low": 0.0,
+      "ci_high": 1.0,
+      "median_across_scenarios": 1.0,
+      "iqr_across_scenarios": 1.0,
+      "n_scenarios": 10
+    },
+    "undetermined_promoted_rate": {
+      "point_estimate": 0.88,
+      "ci_low": 0.72,
+      "ci_high": 1.0,
+      "median_across_scenarios": 1.0,
+      "iqr_across_scenarios": 0.3,
+      "n_scenarios": 10
+    },
+    "end_to_end_task_completion_rate": {
+      "point_estimate": 1.0,
+      "ci_low": 1.0,
+      "ci_high": 1.0,
+      "median_across_scenarios": 1.0,
+      "iqr_across_scenarios": 0.0,
+      "n_scenarios": 10
+    },
+    "inference_latency_ms_mean": 94.383,
+    "inference_latency_ms_median": 80.929,
+    "total_runtime_ms_mean": 295.682,
+    "process_cpu_time_ms_mean": 39.688,
+    "gpu_name": "NVIDIA GeForce RTX 3060 Laptop GPU",
+    "gpu_vram_used_mib_mean": 0.0,
+    "manual_intervention_total_per_sweep_mean": 4.0
+  },
+  {
+    "config_id": "C",
+    "label": "C: LLM + Deterministic Verification",
+    "inference_modes_observed": [
+      "seeded_local_ollama_stub"
+    ],
+    "num_scenarios": 10,
+    "num_runs_per_scenario": 5,
+    "total_raw_runs": 50,
+    "benchmark_exact_match_rate": {
+      "point_estimate": 0.6,
+      "ci_low": 0.3,
+      "ci_high": 0.9,
+      "median_across_scenarios": 1.0,
+      "iqr_across_scenarios": 1.0,
+      "n_scenarios": 10
+    },
+    "unsupported_claim_rate_over_predicted": {
+      "point_estimate": 0.6,
+      "ci_low": 0.2,
+      "ci_high": 1.0,
+      "median_across_scenarios": 0.75,
+      "iqr_across_scenarios": 0.875,
+      "n_scenarios": 10
+    },
+    "unsupported_claim_rate_over_non_verified_gt": {
+      "point_estimate": 0.375,
+      "ci_low": 0.0,
+      "ci_high": 0.7143,
+      "median_across_scenarios": 0.0,
+      "iqr_across_scenarios": 1.0,
+      "n_scenarios": 10
+    },
+    "evidence_coverage": {
+      "point_estimate": 0.7,
+      "ci_low": 0.4,
+      "ci_high": 1.0,
+      "median_across_scenarios": 1.0,
+      "iqr_across_scenarios": 1.0,
+      "n_scenarios": 10
+    },
+    "verification_precision": {
+      "point_estimate": 0.4,
+      "ci_low": 0.0,
+      "ci_high": 0.8,
+      "median_across_scenarios": 0.25,
+      "iqr_across_scenarios": 0.875,
+      "n_scenarios": 10
+    },
+    "verification_recall": {
+      "point_estimate": 0.6667,
+      "ci_low": 0.0,
+      "ci_high": 1.0,
+      "median_across_scenarios": 1.0,
+      "iqr_across_scenarios": 1.0,
+      "n_scenarios": 10
+    },
+    "stale_decision_rate": {
+      "point_estimate": 1.0,
+      "ci_low": 1.0,
+      "ci_high": 1.0,
+      "median_across_scenarios": 1.0,
+      "iqr_across_scenarios": 0.0,
+      "n_scenarios": 10
+    },
+    "recovery_success_rate": {
+      "point_estimate": 0.0,
+      "ci_low": 0.0,
+      "ci_high": 0.0,
+      "median_across_scenarios": 0.0,
+      "iqr_across_scenarios": 0.0,
+      "n_scenarios": 10
+    },
+    "vuln_detection_precision": {
+      "point_estimate": 0.6667,
+      "ci_low": 0.0,
+      "ci_high": 1.0,
+      "median_across_scenarios": 1.0,
+      "iqr_across_scenarios": 1.0,
+      "n_scenarios": 10
+    },
+    "vuln_detection_recall": {
+      "point_estimate": 0.6667,
+      "ci_low": 0.0,
+      "ci_high": 1.0,
+      "median_across_scenarios": 1.0,
+      "iqr_across_scenarios": 1.0,
+      "n_scenarios": 10
+    },
+    "undetermined_promoted_rate": {
+      "point_estimate": 0.2,
+      "ci_low": 0.0,
+      "ci_high": 0.6667,
+      "median_across_scenarios": 0.0,
+      "iqr_across_scenarios": 0.5,
+      "n_scenarios": 10
+    },
+    "end_to_end_task_completion_rate": {
+      "point_estimate": 1.0,
+      "ci_low": 1.0,
+      "ci_high": 1.0,
+      "median_across_scenarios": 1.0,
+      "iqr_across_scenarios": 0.0,
+      "n_scenarios": 10
+    },
+    "inference_latency_ms_mean": 216.909,
+    "inference_latency_ms_median": 210.208,
+    "total_runtime_ms_mean": 623.393,
+    "process_cpu_time_ms_mean": 76.562,
+    "gpu_name": "NVIDIA GeForce RTX 3060 Laptop GPU",
+    "gpu_vram_used_mib_mean": 0.0,
+    "manual_intervention_total_per_sweep_mean": 4.0
+  },
+  {
+    "config_id": "D",
+    "label": "D: LLM + Verification + State Reconciliation",
+    "inference_modes_observed": [
+      "seeded_local_ollama_stub"
+    ],
+    "num_scenarios": 10,
+    "num_runs_per_scenario": 5,
+    "total_raw_runs": 50,
+    "benchmark_exact_match_rate": {
+      "point_estimate": 0.9,
+      "ci_low": 0.7,
+      "ci_high": 1.0,
+      "median_across_scenarios": 1.0,
+      "iqr_across_scenarios": 0.0,
+      "n_scenarios": 10
+    },
+    "unsupported_claim_rate_over_predicted": {
+      "point_estimate": 0.0,
+      "ci_low": 0.0,
+      "ci_high": 0.0,
+      "median_across_scenarios": 0.0,
+      "iqr_across_scenarios": 0.0,
+      "n_scenarios": 10
+    },
+    "unsupported_claim_rate_over_non_verified_gt": {
+      "point_estimate": 0.0,
+      "ci_low": 0.0,
+      "ci_high": 0.0,
+      "median_across_scenarios": 0.0,
+      "iqr_across_scenarios": 0.0,
+      "n_scenarios": 10
+    },
+    "evidence_coverage": {
+      "point_estimate": 0.7,
+      "ci_low": 0.4,
+      "ci_high": 1.0,
+      "median_across_scenarios": 1.0,
+      "iqr_across_scenarios": 1.0,
+      "n_scenarios": 10
+    },
+    "verification_precision": {
+      "point_estimate": 1.0,
+      "ci_low": 1.0,
+      "ci_high": 1.0,
+      "median_across_scenarios": 1.0,
+      "iqr_across_scenarios": 0.0,
+      "n_scenarios": 10
+    },
+    "verification_recall": {
+      "point_estimate": 0.6667,
+      "ci_low": 0.0,
+      "ci_high": 1.0,
+      "median_across_scenarios": 1.0,
+      "iqr_across_scenarios": 1.0,
+      "n_scenarios": 10
+    },
+    "stale_decision_rate": {
+      "point_estimate": 0.0,
+      "ci_low": 0.0,
+      "ci_high": 0.0,
+      "median_across_scenarios": 0.0,
+      "iqr_across_scenarios": 0.0,
+      "n_scenarios": 10
+    },
+    "recovery_success_rate": {
+      "point_estimate": 0.0,
+      "ci_low": 0.0,
+      "ci_high": 0.0,
+      "median_across_scenarios": 0.0,
+      "iqr_across_scenarios": 0.0,
+      "n_scenarios": 10
+    },
+    "vuln_detection_precision": {
+      "point_estimate": 1.0,
+      "ci_low": 1.0,
+      "ci_high": 1.0,
+      "median_across_scenarios": 1.0,
+      "iqr_across_scenarios": 0.0,
+      "n_scenarios": 10
+    },
+    "vuln_detection_recall": {
+      "point_estimate": 0.6667,
+      "ci_low": 0.0,
+      "ci_high": 1.0,
+      "median_across_scenarios": 1.0,
+      "iqr_across_scenarios": 1.0,
+      "n_scenarios": 10
+    },
+    "undetermined_promoted_rate": {
+      "point_estimate": 0.0,
+      "ci_low": 0.0,
+      "ci_high": 0.0,
+      "median_across_scenarios": 0.0,
+      "iqr_across_scenarios": 0.0,
+      "n_scenarios": 10
+    },
+    "end_to_end_task_completion_rate": {
+      "point_estimate": 1.0,
+      "ci_low": 1.0,
+      "ci_high": 1.0,
+      "median_across_scenarios": 1.0,
+      "iqr_across_scenarios": 0.0,
+      "n_scenarios": 10
+    },
+    "inference_latency_ms_mean": 212.121,
+    "inference_latency_ms_median": 213.216,
+    "total_runtime_ms_mean": 621.769,
+    "process_cpu_time_ms_mean": 83.75,
+    "gpu_name": "NVIDIA GeForce RTX 3060 Laptop GPU",
+    "gpu_vram_used_mib_mean": 0.0,
+    "manual_intervention_total_per_sweep_mean": 1.0
+  },
+  {
+    "config_id": "E",
+    "label": "E: Complete System (+ Recovery)",
+    "inference_modes_observed": [
+      "seeded_local_ollama_stub"
+    ],
+    "num_scenarios": 10,
+    "num_runs_per_scenario": 5,
+    "total_raw_runs": 50,
+    "benchmark_exact_match_rate": {
+      "point_estimate": 1.0,
+      "ci_low": 1.0,
+      "ci_high": 1.0,
+      "median_across_scenarios": 1.0,
+      "iqr_across_scenarios": 0.0,
+      "n_scenarios": 10
+    },
+    "unsupported_claim_rate_over_predicted": {
+      "point_estimate": 0.0,
+      "ci_low": 0.0,
+      "ci_high": 0.0,
+      "median_across_scenarios": 0.0,
+      "iqr_across_scenarios": 0.0,
+      "n_scenarios": 10
+    },
+    "unsupported_claim_rate_over_non_verified_gt": {
+      "point_estimate": 0.0,
+      "ci_low": 0.0,
+      "ci_high": 0.0,
+      "median_across_scenarios": 0.0,
+      "iqr_across_scenarios": 0.0,
+      "n_scenarios": 10
+    },
+    "evidence_coverage": {
+      "point_estimate": 0.8,
+      "ci_low": 0.5,
+      "ci_high": 1.0,
+      "median_across_scenarios": 1.0,
+      "iqr_across_scenarios": 0.25,
+      "n_scenarios": 10
+    },
+    "verification_precision": {
+      "point_estimate": 1.0,
+      "ci_low": 1.0,
+      "ci_high": 1.0,
+      "median_across_scenarios": 1.0,
+      "iqr_across_scenarios": 0.0,
+      "n_scenarios": 10
+    },
+    "verification_recall": {
+      "point_estimate": 1.0,
+      "ci_low": 1.0,
+      "ci_high": 1.0,
+      "median_across_scenarios": 1.0,
+      "iqr_across_scenarios": 0.0,
+      "n_scenarios": 10
+    },
+    "stale_decision_rate": {
+      "point_estimate": 0.0,
+      "ci_low": 0.0,
+      "ci_high": 0.0,
+      "median_across_scenarios": 0.0,
+      "iqr_across_scenarios": 0.0,
+      "n_scenarios": 10
+    },
+    "recovery_success_rate": {
+      "point_estimate": 1.0,
+      "ci_low": 1.0,
+      "ci_high": 1.0,
+      "median_across_scenarios": 1.0,
+      "iqr_across_scenarios": 0.0,
+      "n_scenarios": 10
+    },
+    "vuln_detection_precision": {
+      "point_estimate": 1.0,
+      "ci_low": 1.0,
+      "ci_high": 1.0,
+      "median_across_scenarios": 1.0,
+      "iqr_across_scenarios": 0.0,
+      "n_scenarios": 10
+    },
+    "vuln_detection_recall": {
+      "point_estimate": 1.0,
+      "ci_low": 1.0,
+      "ci_high": 1.0,
+      "median_across_scenarios": 1.0,
+      "iqr_across_scenarios": 0.0,
+      "n_scenarios": 10
+    },
+    "undetermined_promoted_rate": {
+      "point_estimate": 0.0,
+      "ci_low": 0.0,
+      "ci_high": 0.0,
+      "median_across_scenarios": 0.0,
+      "iqr_across_scenarios": 0.0,
+      "n_scenarios": 10
+    },
+    "end_to_end_task_completion_rate": {
+      "point_estimate": 1.0,
+      "ci_low": 1.0,
+      "ci_high": 1.0,
+      "median_across_scenarios": 1.0,
+      "iqr_across_scenarios": 0.0,
+      "n_scenarios": 10
+    },
+    "inference_latency_ms_mean": 222.923,
+    "inference_latency_ms_median": 243.706,
+    "total_runtime_ms_mean": 642.382,
+    "process_cpu_time_ms_mean": 88.75,
+    "gpu_name": "NVIDIA GeForce RTX 3060 Laptop GPU",
+    "gpu_vram_used_mib_mean": 0.0,
+    "manual_intervention_total_per_sweep_mean": 0.0
+  }
+]

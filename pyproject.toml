@@ -17,6 +17,10 @@ dependencies = [
 dev = [
     "pytest>=8.0",
 ]
+eval = [
+    "matplotlib>=3.8",
+    "scipy>=1.11",
+]
 
 [tool.setuptools.packages.find]
 where = ["src"]
