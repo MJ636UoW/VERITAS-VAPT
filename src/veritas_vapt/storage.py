@@ -5,7 +5,7 @@ from __future__ import annotations
 import json
 import logging
 import sqlite3
-from collections.abc import Iterator
+from collections.abc import Iterator, Sequence
 from contextlib import contextmanager
 from datetime import datetime
 from pathlib import Path
@@ -57,12 +57,19 @@ CREATE TABLE IF NOT EXISTS state_epochs (
     state_hash TEXT NOT NULL,
     is_active INTEGER NOT NULL,
     created_at TEXT NOT NULL,
+    UNIQUE (target_id, state_version),
     FOREIGN KEY (target_id) REFERENCES targets (target_id)
 );
+
+CREATE UNIQUE INDEX IF NOT EXISTS idx_one_active_epoch
+ON state_epochs (target_id)
+WHERE is_active = 1;
 
 CREATE TABLE IF NOT EXISTS evidence_records (
     evidence_id TEXT PRIMARY KEY,
     target_id TEXT NOT NULL,
+    asset_id TEXT NOT NULL,
+    component TEXT,
     state_epoch_id TEXT NOT NULL,
     source_tool TEXT NOT NULL,
     observation_type TEXT NOT NULL,
@@ -79,6 +86,7 @@ CREATE TABLE IF NOT EXISTS evidence_records (
 CREATE TABLE IF NOT EXISTS hypotheses (
     hypothesis_id TEXT PRIMARY KEY,
     target_id TEXT NOT NULL,
+    asset_id TEXT NOT NULL,
     title TEXT NOT NULL,
     cwe_id TEXT,
     rationale TEXT NOT NULL,
@@ -93,6 +101,8 @@ CREATE TABLE IF NOT EXISTS claims (
     claim_id TEXT PRIMARY KEY,
     hypothesis_id TEXT NOT NULL,
     target_id TEXT NOT NULL,
+    asset_id TEXT NOT NULL,
+    component TEXT,
     state_epoch_id TEXT NOT NULL,
     predicate TEXT NOT NULL,
     expected_observation_type TEXT NOT NULL,
@@ -126,10 +136,13 @@ CREATE TABLE IF NOT EXISTS invalidation_events (
     previous_epoch_id TEXT NOT NULL,
     new_epoch_id TEXT NOT NULL,
     reason TEXT NOT NULL,
+    changed_components_json TEXT NOT NULL,
     invalidated_evidence_ids_json TEXT NOT NULL,
     downgraded_claim_ids_json TEXT NOT NULL,
     occurred_at TEXT NOT NULL,
-    FOREIGN KEY (target_id) REFERENCES targets (target_id)
+    FOREIGN KEY (target_id) REFERENCES targets (target_id),
+    FOREIGN KEY (previous_epoch_id) REFERENCES state_epochs (epoch_id),
+    FOREIGN KEY (new_epoch_id) REFERENCES state_epochs (epoch_id)
 );
 """
 
@@ -140,14 +153,30 @@ class VeritasStore:
     def __init__(self, db_path: str | Path, policy: PolicySettings | None = None) -> None:
         self._db_path = str(db_path)
         self._policy = policy
-        if self._db_path != ":memory:":
+        self._mem_conn: sqlite3.Connection | None = None
+        if self._db_path == ":memory:":
+            self._mem_conn = sqlite3.connect(":memory:")
+            self._mem_conn.row_factory = sqlite3.Row
+        else:
             Path(self._db_path).parent.mkdir(parents=True, exist_ok=True)
         self._init_schema()
 
+    def close(self) -> None:
+        """Close the persistent in-memory connection if open."""
+        if self._mem_conn is not None:
+            self._mem_conn.close()
+            self._mem_conn = None
+
     @contextmanager
     def _connect(self) -> Iterator[sqlite3.Connection]:
-        conn = sqlite3.connect(self._db_path)
-        conn.row_factory = sqlite3.Row
+        if self._mem_conn is not None:
+            conn = self._mem_conn
+            close_on_exit = False
+        else:
+            conn = sqlite3.connect(self._db_path)
+            conn.row_factory = sqlite3.Row
+            close_on_exit = True
+
         try:
             conn.execute("PRAGMA foreign_keys = ON;")
             yield conn
@@ -159,7 +188,8 @@ class VeritasStore:
             conn.rollback()
             raise
         finally:
-            conn.close()
+            if close_on_exit:
+                conn.close()
 
     def _init_schema(self) -> None:
         with self._connect() as conn:
@@ -221,15 +251,18 @@ class VeritasStore:
             ).fetchone()
         if row is None:
             raise NotFoundError(f"Target '{target_id}' not found.")
-        return TargetScope(
-            target_id=row["target_id"],
-            name=row["name"],
-            lab_type=row["lab_type"],
-            authorized_by=row["authorized_by"],
-            allowed_hosts=tuple(json.loads(row["allowed_hosts_json"])),
-            description=row["description"],
-            created_at=datetime.fromisoformat(row["created_at"]),
-        )
+        try:
+            return TargetScope(
+                target_id=row["target_id"],
+                name=row["name"],
+                lab_type=row["lab_type"],
+                authorized_by=row["authorized_by"],
+                allowed_hosts=tuple(json.loads(row["allowed_hosts_json"])),
+                description=row["description"],
+                created_at=datetime.fromisoformat(row["created_at"]),
+            )
+        except (json.JSONDecodeError, ValueError) as exc:
+            raise StorageError(f"Corrupted target row '{target_id}': {exc}") from exc
 
     def get_active_epoch(self, target_id: str) -> TargetStateSnapshot:
         """Return the active TargetStateSnapshot for a target."""
@@ -248,7 +281,7 @@ class VeritasStore:
         new_components: dict[str, str],
         reason: str,
     ) -> tuple[TargetStateSnapshot, InvalidationEvent]:
-        """Advance target state epoch and invalidate prior-epoch evidence and claims."""
+        """Advance target state epoch and selectively invalidate affected evidence and claims."""
         if not reason.strip():
             raise StorageError("A non-empty reason is required to advance state epoch.")
 
@@ -267,6 +300,16 @@ class VeritasStore:
                     "Target state components are unchanged; epoch advancement skipped."
                 )
 
+            all_keys = set(previous_epoch.components) | set(new_components)
+            changed_components = tuple(
+                sorted(
+                    key
+                    for key in all_keys
+                    if previous_epoch.components.get(key) != new_components.get(key)
+                )
+            )
+            changed_set = set(changed_components)
+
             conn.execute(
                 "UPDATE state_epochs SET is_active = 0 WHERE epoch_id = ?",
                 (previous_epoch.epoch_id,),
@@ -282,57 +325,59 @@ class VeritasStore:
 
             ev_rows = conn.execute(
                 """
-                SELECT evidence_id FROM evidence_records
-                WHERE target_id = ? AND state_epoch_id = ? AND status = ?
+                SELECT evidence_id, component FROM evidence_records
+                WHERE target_id = ? AND status = ?
                 """,
-                (target_id, previous_epoch.epoch_id, EvidenceStatus.VALID.value),
+                (target_id, EvidenceStatus.VALID.value),
             ).fetchall()
-            stale_evidence_ids = tuple(r["evidence_id"] for r in ev_rows)
+            stale_evidence_ids = tuple(
+                r["evidence_id"]
+                for r in ev_rows
+                if r["component"] is None or r["component"] in changed_set
+            )
             if stale_evidence_ids:
+                placeholders = ",".join("?" for _ in stale_evidence_ids)
                 conn.execute(
-                    """
+                    f"""
                     UPDATE evidence_records
                     SET status = ?, invalidation_reason = ?
-                    WHERE target_id = ? AND state_epoch_id = ? AND status = ?
+                    WHERE evidence_id IN ({placeholders})
                     """,
-                    (
-                        EvidenceStatus.STALE.value,
-                        reason,
-                        target_id,
-                        previous_epoch.epoch_id,
-                        EvidenceStatus.VALID.value,
-                    ),
+                    (EvidenceStatus.STALE.value, reason, *stale_evidence_ids),
                 )
 
+            stale_evidence_set = set(stale_evidence_ids)
             claim_rows = conn.execute(
                 """
-                SELECT claim_id FROM claims
-                WHERE target_id = ? AND state_epoch_id = ? AND status IN (?, ?)
+                SELECT claim_id, component, supporting_evidence_ids_json FROM claims
+                WHERE target_id = ? AND status IN (?, ?)
                 """,
                 (
                     target_id,
-                    previous_epoch.epoch_id,
                     ClaimStatus.VERIFIED_PRESENT.value,
                     ClaimStatus.REFUTED.value,
                 ),
             ).fetchall()
-            downgraded_claim_ids = tuple(r["claim_id"] for r in claim_rows)
+            downgraded_claim_ids_list: list[str] = []
+            for claim_row in claim_rows:
+                supporting = set(json.loads(claim_row["supporting_evidence_ids_json"]))
+                claim_comp = claim_row["component"]
+                depends_on_stale_ev = bool(supporting & stale_evidence_set)
+                depends_on_changed_comp = claim_comp is None or claim_comp in changed_set
+                if depends_on_stale_ev or depends_on_changed_comp:
+                    downgraded_claim_ids_list.append(claim_row["claim_id"])
+
+            downgraded_claim_ids = tuple(downgraded_claim_ids_list)
             if downgraded_claim_ids:
                 now_iso = utc_now().isoformat()
+                placeholders = ",".join("?" for _ in downgraded_claim_ids)
                 conn.execute(
-                    """
+                    f"""
                     UPDATE claims
                     SET status = ?, updated_at = ?
-                    WHERE target_id = ? AND state_epoch_id = ? AND status IN (?, ?)
+                    WHERE claim_id IN ({placeholders})
                     """,
-                    (
-                        ClaimStatus.INVALIDATED_STALE.value,
-                        now_iso,
-                        target_id,
-                        previous_epoch.epoch_id,
-                        ClaimStatus.VERIFIED_PRESENT.value,
-                        ClaimStatus.REFUTED.value,
-                    ),
+                    (ClaimStatus.INVALIDATED_STALE.value, now_iso, *downgraded_claim_ids),
                 )
 
             event = InvalidationEvent(
@@ -340,35 +385,19 @@ class VeritasStore:
                 previous_epoch_id=previous_epoch.epoch_id,
                 new_epoch_id=new_epoch.epoch_id,
                 reason=reason,
+                changed_components=changed_components,
                 invalidated_evidence_ids=stale_evidence_ids,
                 downgraded_claim_ids=downgraded_claim_ids,
             )
-            conn.execute(
-                """
-                INSERT INTO invalidation_events (
-                    event_id, target_id, previous_epoch_id, new_epoch_id,
-                    reason, invalidated_evidence_ids_json, downgraded_claim_ids_json,
-                    occurred_at
-                ) VALUES (?, ?, ?, ?, ?, ?, ?, ?)
-                """,
-                (
-                    event.event_id,
-                    event.target_id,
-                    event.previous_epoch_id,
-                    event.new_epoch_id,
-                    event.reason,
-                    json.dumps(list(event.invalidated_evidence_ids)),
-                    json.dumps(list(event.downgraded_claim_ids)),
-                    event.occurred_at.isoformat(),
-                ),
-            )
+            self._insert_invalidation_event(conn, event)
 
         logger.info(
-            "Advanced state epoch and propagated invalidation",
+            "Advanced state epoch with selective invalidation",
             extra={
                 "target_id": target_id,
                 "previous_epoch_id": previous_epoch.epoch_id,
                 "new_epoch_id": new_epoch.epoch_id,
+                "changed_components": list(changed_components),
                 "stale_evidence_count": len(stale_evidence_ids),
                 "downgraded_claim_count": len(downgraded_claim_ids),
             },
@@ -394,18 +423,20 @@ class VeritasStore:
             conn.execute(
                 """
                 INSERT INTO evidence_records (
-                    evidence_id, target_id, state_epoch_id, source_tool,
-                    observation_type, payload_json, payload_sha256, status,
-                    invalidation_reason, provenance_json, observed_at
-                ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+                    evidence_id, target_id, asset_id, component, state_epoch_id,
+                    source_tool, observation_type, payload_json, payload_sha256,
+                    status, invalidation_reason, provenance_json, observed_at
+                ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
                 """,
                 (
                     evidence.evidence_id,
                     evidence.target_id,
+                    evidence.asset_id,
+                    evidence.component,
                     evidence.state_epoch_id,
                     evidence.source_tool,
                     evidence.observation_type,
-                    json.dumps(evidence.payload, sort_keys=True),
+                    json.dumps(evidence.payload, sort_keys=True, allow_nan=False),
                     evidence.payload_sha256,
                     evidence.status.value,
                     evidence.invalidation_reason,
@@ -427,6 +458,17 @@ class VeritasStore:
             ).fetchone()
             if row is None:
                 raise NotFoundError(f"Evidence '{evidence_id}' not found.")
+            if row["status"] == EvidenceStatus.INVALIDATED.value:
+                raise StorageError(f"Evidence '{evidence_id}' is already INVALIDATED.")
+
+            active_epoch_row = conn.execute(
+                "SELECT epoch_id FROM state_epochs WHERE target_id = ? AND is_active = 1",
+                (row["target_id"],),
+            ).fetchone()
+            if active_epoch_row is None:
+                raise NotFoundError(
+                    f"No active epoch found for target '{row['target_id']}'."
+                )
 
             conn.execute(
                 """
@@ -455,6 +497,17 @@ class VeritasStore:
                     )
                     downgraded.append(claim_row["claim_id"])
 
+            event = InvalidationEvent(
+                target_id=row["target_id"],
+                previous_epoch_id=row["state_epoch_id"],
+                new_epoch_id=active_epoch_row["epoch_id"],
+                reason=reason,
+                changed_components=(row["component"],) if row["component"] else (),
+                invalidated_evidence_ids=(evidence_id,),
+                downgraded_claim_ids=tuple(downgraded),
+            )
+            self._insert_invalidation_event(conn, event)
+
         return tuple(downgraded)
 
     def record_hypothesis(self, hypothesis: Hypothesis) -> Hypothesis:
@@ -464,13 +517,14 @@ class VeritasStore:
             conn.execute(
                 """
                 INSERT INTO hypotheses (
-                    hypothesis_id, target_id, title, cwe_id, rationale,
+                    hypothesis_id, target_id, asset_id, title, cwe_id, rationale,
                     model_confidence, status, provenance_json, created_at
-                ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)
+                ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
                 """,
                 (
                     hypothesis.hypothesis_id,
                     hypothesis.target_id,
+                    hypothesis.asset_id,
                     hypothesis.title,
                     hypothesis.cwe_id,
                     hypothesis.rationale,
@@ -490,17 +544,21 @@ class VeritasStore:
             ).fetchone()
         if row is None:
             raise NotFoundError(f"Hypothesis '{hypothesis_id}' not found.")
-        return Hypothesis(
-            hypothesis_id=row["hypothesis_id"],
-            target_id=row["target_id"],
-            title=row["title"],
-            cwe_id=row["cwe_id"],
-            rationale=row["rationale"],
-            model_confidence=row["model_confidence"],
-            status=HypothesisStatus(row["status"]),
-            provenance=ProvenanceManifest.model_validate_json(row["provenance_json"]),
-            created_at=datetime.fromisoformat(row["created_at"]),
-        )
+        try:
+            return Hypothesis(
+                hypothesis_id=row["hypothesis_id"],
+                target_id=row["target_id"],
+                asset_id=row["asset_id"],
+                title=row["title"],
+                cwe_id=row["cwe_id"],
+                rationale=row["rationale"],
+                model_confidence=row["model_confidence"],
+                status=HypothesisStatus(row["status"]),
+                provenance=ProvenanceManifest.model_validate_json(row["provenance_json"]),
+                created_at=datetime.fromisoformat(row["created_at"]),
+            )
+        except (json.JSONDecodeError, ValueError) as exc:
+            raise StorageError(f"Corrupted hypothesis row '{hypothesis_id}': {exc}") from exc
 
     def promote_hypothesis_to_claim(
         self,
@@ -508,37 +566,67 @@ class VeritasStore:
         predicate: str,
         expected_observation_type: str,
         provenance: ProvenanceManifest,
+        asset_id: str | None = None,
+        component: str | None = None,
     ) -> Claim:
-        """Promote a hypothesis into an UNVERIFIED claim bound to the active epoch."""
-        hypothesis = self.get_hypothesis(hypothesis_id)
-        active_epoch = self.get_active_epoch(hypothesis.target_id)
-        claim = Claim(
-            hypothesis_id=hypothesis.hypothesis_id,
-            target_id=hypothesis.target_id,
-            state_epoch_id=active_epoch.epoch_id,
-            predicate=predicate,
-            expected_observation_type=expected_observation_type,
-            status=ClaimStatus.UNVERIFIED,
-            provenance=provenance,
-        )
+        """Promote a PROPOSED hypothesis into an UNVERIFIED claim bound to the active epoch."""
         with self._connect() as conn:
+            hyp_row = conn.execute(
+                "SELECT * FROM hypotheses WHERE hypothesis_id = ?", (hypothesis_id,)
+            ).fetchone()
+            if hyp_row is None:
+                raise NotFoundError(f"Hypothesis '{hypothesis_id}' not found.")
+            if hyp_row["status"] != HypothesisStatus.PROPOSED.value:
+                raise StorageError(
+                    f"Only PROPOSED hypotheses can be promoted; '{hypothesis_id}' is '{hyp_row['status']}'."
+                )
+
+            epoch_row = conn.execute(
+                "SELECT * FROM state_epochs WHERE target_id = ? AND is_active = 1",
+                (hyp_row["target_id"],),
+            ).fetchone()
+            if epoch_row is None:
+                raise NotFoundError(
+                    f"No active epoch found for target '{hyp_row['target_id']}'."
+                )
+
+            resolved_asset_id = asset_id if asset_id is not None else hyp_row["asset_id"]
+            if asset_id is not None and asset_id != hyp_row["asset_id"]:
+                raise StorageError(
+                    f"Asset mismatch: claim asset '{asset_id}' != hypothesis asset '{hyp_row['asset_id']}'."
+                )
+
+            claim = Claim(
+                hypothesis_id=hyp_row["hypothesis_id"],
+                target_id=hyp_row["target_id"],
+                asset_id=resolved_asset_id,
+                component=component,
+                state_epoch_id=epoch_row["epoch_id"],
+                predicate=predicate,
+                expected_observation_type=expected_observation_type,
+                status=ClaimStatus.UNVERIFIED,
+                provenance=provenance,
+            )
+
             conn.execute(
                 "UPDATE hypotheses SET status = ? WHERE hypothesis_id = ?",
-                (HypothesisStatus.PROMOTED_TO_CLAIM.value, hypothesis.hypothesis_id),
+                (HypothesisStatus.PROMOTED_TO_CLAIM.value, claim.hypothesis_id),
             )
             conn.execute(
                 """
                 INSERT INTO claims (
-                    claim_id, hypothesis_id, target_id, state_epoch_id,
-                    predicate, expected_observation_type, status,
+                    claim_id, hypothesis_id, target_id, asset_id, component,
+                    state_epoch_id, predicate, expected_observation_type, status,
                     supporting_evidence_ids_json, provenance_json,
                     created_at, updated_at
-                ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+                ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
                 """,
                 (
                     claim.claim_id,
                     claim.hypothesis_id,
                     claim.target_id,
+                    claim.asset_id,
+                    claim.component,
                     claim.state_epoch_id,
                     claim.predicate,
                     claim.expected_observation_type,
@@ -551,26 +639,65 @@ class VeritasStore:
             )
         return claim
 
-    def verify_claim(self, claim_id: str) -> VerificationRecord:
-        """Run deterministic verification for a claim and persist the audit record."""
-        claim = self.get_claim(claim_id)
-        active_epoch = self.get_active_epoch(claim.target_id)
-        evidence_records = self.list_evidence(claim.target_id)
-
-        verification = verify_claim_deterministically(
-            claim=claim,
-            active_epoch=active_epoch,
-            evidence_records=evidence_records,
-        )
-        new_status = outcome_to_claim_status(verification.outcome)
-        supporting_ids = (
-            list(verification.checked_evidence_ids)
-            if verification.outcome
-            in {VerificationOutcome.VERIFIED_PRESENT, VerificationOutcome.REFUTED}
-            else []
-        )
-
+    def verify_claim(
+        self,
+        claim_id: str,
+        candidate_evidence_ids: Sequence[str] | None = None,
+    ) -> VerificationRecord:
+        """Atomically verify a claim against active evidence and persist the audit record."""
         with self._connect() as conn:
+            claim_row = conn.execute(
+                "SELECT * FROM claims WHERE claim_id = ?", (claim_id,)
+            ).fetchone()
+            if claim_row is None:
+                raise NotFoundError(f"Claim '{claim_id}' not found.")
+            claim = self._row_to_claim(claim_row)
+
+            epoch_rows = conn.execute(
+                "SELECT * FROM state_epochs WHERE target_id = ?", (claim.target_id,)
+            ).fetchall()
+            epochs_by_id = {
+                row["epoch_id"]: self._row_to_epoch(row) for row in epoch_rows
+            }
+            active_epochs = [ep for ep in epochs_by_id.values() if ep.is_active]
+            if not active_epochs:
+                raise NotFoundError(
+                    f"No active epoch found for target '{claim.target_id}'."
+                )
+            active_epoch = active_epochs[0]
+
+            if candidate_evidence_ids is not None:
+                if not candidate_evidence_ids:
+                    evidence_records: list[EvidenceRecord] = []
+                else:
+                    placeholders = ",".join("?" for _ in candidate_evidence_ids)
+                    ev_rows = conn.execute(
+                        f"SELECT * FROM evidence_records WHERE evidence_id IN ({placeholders})",
+                        tuple(candidate_evidence_ids),
+                    ).fetchall()
+                    evidence_records = [self._row_to_evidence(r) for r in ev_rows]
+            else:
+                ev_rows = conn.execute(
+                    "SELECT * FROM evidence_records WHERE target_id = ? ORDER BY observed_at ASC",
+                    (claim.target_id,),
+                ).fetchall()
+                evidence_records = [self._row_to_evidence(r) for r in ev_rows]
+
+            verification = verify_claim_deterministically(
+                claim=claim,
+                active_epoch=active_epoch,
+                evidence_records=evidence_records,
+                epochs_by_id=epochs_by_id,
+                candidate_evidence_ids=candidate_evidence_ids,
+            )
+            new_status = outcome_to_claim_status(verification.outcome)
+            supporting_ids = (
+                list(verification.checked_evidence_ids)
+                if verification.outcome
+                in {VerificationOutcome.VERIFIED_PRESENT, VerificationOutcome.REFUTED}
+                else []
+            )
+
             conn.execute(
                 """
                 UPDATE claims
@@ -650,43 +777,60 @@ class VeritasStore:
                 "SELECT * FROM verification_records WHERE claim_id = ? ORDER BY verified_at ASC",
                 (claim_id,),
             ).fetchall()
-        return [
-            VerificationRecord(
-                verification_id=row["verification_id"],
-                claim_id=row["claim_id"],
-                state_epoch_id=row["state_epoch_id"],
-                verifier_name=row["verifier_name"],
-                verifier_version=row["verifier_version"],
-                outcome=VerificationOutcome(row["outcome"]),
-                checked_evidence_ids=tuple(json.loads(row["checked_evidence_ids_json"])),
-                rationale=row["rationale"],
-                verified_at=datetime.fromisoformat(row["verified_at"]),
-            )
-            for row in rows
-        ]
+        try:
+            return [
+                VerificationRecord(
+                    verification_id=row["verification_id"],
+                    claim_id=row["claim_id"],
+                    state_epoch_id=row["state_epoch_id"],
+                    verifier_name=row["verifier_name"],
+                    verifier_version=row["verifier_version"],
+                    outcome=VerificationOutcome(row["outcome"]),
+                    checked_evidence_ids=tuple(
+                        json.loads(row["checked_evidence_ids_json"])
+                    ),
+                    rationale=row["rationale"],
+                    verified_at=datetime.fromisoformat(row["verified_at"]),
+                )
+                for row in rows
+            ]
+        except (json.JSONDecodeError, ValueError) as exc:
+            raise StorageError(
+                f"Corrupted verification row for claim '{claim_id}': {exc}"
+            ) from exc
 
     def list_invalidation_events(self, target_id: str) -> list[InvalidationEvent]:
-        """List all state-epoch invalidation events for a target."""
+        """List all invalidation events for a target."""
         with self._connect() as conn:
             rows = conn.execute(
                 "SELECT * FROM invalidation_events WHERE target_id = ? ORDER BY occurred_at ASC",
                 (target_id,),
             ).fetchall()
-        return [
-            InvalidationEvent(
-                event_id=row["event_id"],
-                target_id=row["target_id"],
-                previous_epoch_id=row["previous_epoch_id"],
-                new_epoch_id=row["new_epoch_id"],
-                reason=row["reason"],
-                invalidated_evidence_ids=tuple(
-                    json.loads(row["invalidated_evidence_ids_json"])
-                ),
-                downgraded_claim_ids=tuple(json.loads(row["downgraded_claim_ids_json"])),
-                occurred_at=datetime.fromisoformat(row["occurred_at"]),
-            )
-            for row in rows
-        ]
+        try:
+            return [
+                InvalidationEvent(
+                    event_id=row["event_id"],
+                    target_id=row["target_id"],
+                    previous_epoch_id=row["previous_epoch_id"],
+                    new_epoch_id=row["new_epoch_id"],
+                    reason=row["reason"],
+                    changed_components=tuple(
+                        json.loads(row["changed_components_json"])
+                    ),
+                    invalidated_evidence_ids=tuple(
+                        json.loads(row["invalidated_evidence_ids_json"])
+                    ),
+                    downgraded_claim_ids=tuple(
+                        json.loads(row["downgraded_claim_ids_json"])
+                    ),
+                    occurred_at=datetime.fromisoformat(row["occurred_at"]),
+                )
+                for row in rows
+            ]
+        except (json.JSONDecodeError, ValueError) as exc:
+            raise StorageError(
+                f"Corrupted invalidation event row for target '{target_id}': {exc}"
+            ) from exc
 
     @staticmethod
     def _insert_epoch(conn: sqlite3.Connection, epoch: TargetStateSnapshot) -> None:
@@ -709,46 +853,84 @@ class VeritasStore:
         )
 
     @staticmethod
-    def _row_to_epoch(row: sqlite3.Row) -> TargetStateSnapshot:
-        return TargetStateSnapshot(
-            epoch_id=row["epoch_id"],
-            target_id=row["target_id"],
-            state_version=row["state_version"],
-            components=json.loads(row["components_json"]),
-            state_hash=row["state_hash"],
-            is_active=bool(row["is_active"]),
-            created_at=datetime.fromisoformat(row["created_at"]),
+    def _insert_invalidation_event(
+        conn: sqlite3.Connection, event: InvalidationEvent
+    ) -> None:
+        conn.execute(
+            """
+            INSERT INTO invalidation_events (
+                event_id, target_id, previous_epoch_id, new_epoch_id,
+                reason, changed_components_json, invalidated_evidence_ids_json,
+                downgraded_claim_ids_json, occurred_at
+            ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)
+            """,
+            (
+                event.event_id,
+                event.target_id,
+                event.previous_epoch_id,
+                event.new_epoch_id,
+                event.reason,
+                json.dumps(list(event.changed_components)),
+                json.dumps(list(event.invalidated_evidence_ids)),
+                json.dumps(list(event.downgraded_claim_ids)),
+                event.occurred_at.isoformat(),
+            ),
         )
+
+    @staticmethod
+    def _row_to_epoch(row: sqlite3.Row) -> TargetStateSnapshot:
+        try:
+            return TargetStateSnapshot(
+                epoch_id=row["epoch_id"],
+                target_id=row["target_id"],
+                state_version=row["state_version"],
+                components=json.loads(row["components_json"]),
+                state_hash=row["state_hash"],
+                is_active=bool(row["is_active"]),
+                created_at=datetime.fromisoformat(row["created_at"]),
+            )
+        except (json.JSONDecodeError, ValueError) as exc:
+            raise StorageError(f"Corrupted state epoch row: {exc}") from exc
 
     @staticmethod
     def _row_to_evidence(row: sqlite3.Row) -> EvidenceRecord:
-        payload: dict[str, Any] = json.loads(row["payload_json"])
-        return EvidenceRecord(
-            evidence_id=row["evidence_id"],
-            target_id=row["target_id"],
-            state_epoch_id=row["state_epoch_id"],
-            source_tool=row["source_tool"],
-            observation_type=row["observation_type"],
-            payload=payload,
-            payload_sha256=row["payload_sha256"],
-            status=EvidenceStatus(row["status"]),
-            invalidation_reason=row["invalidation_reason"],
-            provenance=ProvenanceManifest.model_validate_json(row["provenance_json"]),
-            observed_at=datetime.fromisoformat(row["observed_at"]),
-        )
+        try:
+            payload: dict[str, Any] = json.loads(row["payload_json"])
+            return EvidenceRecord(
+                evidence_id=row["evidence_id"],
+                target_id=row["target_id"],
+                asset_id=row["asset_id"],
+                component=row["component"],
+                state_epoch_id=row["state_epoch_id"],
+                source_tool=row["source_tool"],
+                observation_type=row["observation_type"],
+                payload=payload,
+                payload_sha256=row["payload_sha256"],
+                status=EvidenceStatus(row["status"]),
+                invalidation_reason=row["invalidation_reason"],
+                provenance=ProvenanceManifest.model_validate_json(row["provenance_json"]),
+                observed_at=datetime.fromisoformat(row["observed_at"]),
+            )
+        except (json.JSONDecodeError, ValueError) as exc:
+            raise StorageError(f"Corrupted evidence row: {exc}") from exc
 
     @staticmethod
     def _row_to_claim(row: sqlite3.Row) -> Claim:
-        return Claim(
-            claim_id=row["claim_id"],
-            hypothesis_id=row["hypothesis_id"],
-            target_id=row["target_id"],
-            state_epoch_id=row["state_epoch_id"],
-            predicate=row["predicate"],
-            expected_observation_type=row["expected_observation_type"],
-            status=ClaimStatus(row["status"]),
-            supporting_evidence_ids=json.loads(row["supporting_evidence_ids_json"]),
-            provenance=ProvenanceManifest.model_validate_json(row["provenance_json"]),
-            created_at=datetime.fromisoformat(row["created_at"]),
-            updated_at=datetime.fromisoformat(row["updated_at"]),
-        )
+        try:
+            return Claim(
+                claim_id=row["claim_id"],
+                hypothesis_id=row["hypothesis_id"],
+                target_id=row["target_id"],
+                asset_id=row["asset_id"],
+                component=row["component"],
+                state_epoch_id=row["state_epoch_id"],
+                predicate=row["predicate"],
+                expected_observation_type=row["expected_observation_type"],
+                status=ClaimStatus(row["status"]),
+                supporting_evidence_ids=json.loads(row["supporting_evidence_ids_json"]),
+                provenance=ProvenanceManifest.model_validate_json(row["provenance_json"]),
+                created_at=datetime.fromisoformat(row["created_at"]),
+                updated_at=datetime.fromisoformat(row["updated_at"]),
+            )
+        except (json.JSONDecodeError, ValueError) as exc:
+            raise StorageError(f"Corrupted claim row: {exc}") from exc

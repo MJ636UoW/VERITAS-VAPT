@@ -25,22 +25,25 @@ Our design enforces four structural separations in code and storage:
 - [errors.py](../src/veritas_vapt/errors.py): Explicit domain exceptions (`ConfigError`, `ScopePolicyError`, `EvidenceIntegrityError`, `ClaimVerificationError`, `StorageError`, `NotFoundError`).
 - [logging_setup.py](../src/veritas_vapt/logging_setup.py): Single-line structured JSON log formatter (`JsonLogFormatter`).
 - [models.py](../src/veritas_vapt/models.py): Pydantic models for `ProvenanceManifest`, `TargetScope`, `TargetStateSnapshot`, `EvidenceRecord`, `Hypothesis`, `Claim`, `VerificationRecord`, and `InvalidationEvent`, with SHA-256 integrity digests and isolated/synthetic host enforcement.
-- [lifecycle.py](../src/veritas_vapt/lifecycle.py): Deterministic claim verification (`verify_claim_deterministically`) checking target alignment, active state epoch, evidence status (`VALID`), observation type, and SHA-256 payload integrity.
-- [storage.py](../src/veritas_vapt/storage.py): SQLite persistence (`VeritasStore`) with foreign-key enforcement, transaction handling, and `advance_state_epoch`, which marks prior-epoch `VALID` evidence as `STALE` and downgrades dependent `VERIFIED_PRESENT` or `REFUTED` claims to `INVALIDATED_STALE`.
+- [lifecycle.py](../src/veritas_vapt/lifecycle.py): Deterministic claim verification (`verify_claim_deterministically`) checking target, asset, component, and state-epoch alignment, evidence status (`VALID`), observation type, and SHA-256 payload integrity.
+- [storage.py](../src/veritas_vapt/storage.py): SQLite persistence (`VeritasStore`) with foreign-key enforcement, atomic verification transactions, and `advance_state_epoch`, which computes changed components and selectively marks affected `VALID` evidence as `STALE` and downgrades dependent `VERIFIED_PRESENT` or `REFUTED` claims to `INVALIDATED_STALE`.
 
 ## 4. State-Aware Evidence Invalidation Flow
 
 ```text
 [Target Registered] -> Epoch v1 (active)
         |
-        +--> Record EvidenceRecord (status = VALID, bound to Epoch v1)
-        +--> Promote Hypothesis -> Claim (UNVERIFIED, bound to Epoch v1)
+        +--> Record EvidenceRecord (status = VALID, bound to asset_id, component, Epoch v1)
+        +--> Promote Hypothesis -> Claim (UNVERIFIED, bound to asset_id, component, Epoch v1)
         +--> Deterministic Verifier -> Claim (VERIFIED_PRESENT or REFUTED)
         |
 [advance_state_epoch(new_components, reason)]
         |
+        +--> Compute changed_components = keys modified/added/removed vs previous epoch
         +--> Epoch v1 marked inactive; Epoch v2 created (active)
-        +--> Epoch v1 VALID evidence -> STALE
-        +--> Epoch v1 VERIFIED_PRESENT / REFUTED claims -> INVALIDATED_STALE
+        +--> Affected VALID evidence (component in changed_components or unscoped) -> STALE
+        +--> Unaffected component evidence -> remains VALID
+        +--> Dependent VERIFIED_PRESENT / REFUTED claims -> INVALIDATED_STALE
+        +--> Unrelated claims on unchanged components -> remain VERIFIED_PRESENT / REFUTED
         +--> InvalidationEvent appended to audit log
 ```

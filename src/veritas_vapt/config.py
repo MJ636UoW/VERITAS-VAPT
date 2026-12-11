@@ -4,11 +4,13 @@ from __future__ import annotations
 
 from pathlib import Path
 from typing import Literal
+from urllib.parse import urlparse
 
 import yaml
 from pydantic import BaseModel, ConfigDict, Field, ValidationError, field_validator
 
 from veritas_vapt.errors import ConfigError
+from veritas_vapt.models import is_isolated_or_synthetic_host
 
 
 class AppSettings(BaseModel):
@@ -62,6 +64,27 @@ class LlmSettings(BaseModel):
     default_model: str = Field(min_length=1)
     prompt_version: str = Field(min_length=1)
     timeout_seconds: int = Field(gt=0, le=600)
+
+    @field_validator("base_url")
+    @classmethod
+    def _validate_local_ollama_url(cls, value: str) -> str:
+        cleaned = value.strip()
+        parsed = urlparse(cleaned)
+        if parsed.scheme not in {"http", "https"} or not parsed.hostname:
+            raise ValueError("llm.base_url must be a valid http(s) URL with a hostname.")
+        if not is_isolated_or_synthetic_host(parsed.hostname):
+            raise ValueError(
+                f"llm.base_url host '{parsed.hostname}' must be local or isolated (no external APIs)."
+            )
+        return cleaned
+
+    @field_validator("default_model", "prompt_version")
+    @classmethod
+    def _strip_non_blank(cls, value: str) -> str:
+        stripped = value.strip()
+        if not stripped:
+            raise ValueError("LLM configuration string fields must not be blank.")
+        return stripped
 
 
 class VeritasConfig(BaseModel):
