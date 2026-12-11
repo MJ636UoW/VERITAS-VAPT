@@ -1,0 +1,25 @@
+app:
+  name: "veritas-vapt"
+  environment: "research-lab"
+  log_level: "INFO"
+  log_format: "json"
+
+storage:
+  sqlite_path: "data/veritas_vapt.db"
+
+policy:
+  policy_version: "policy-v0.1.0"
+  allowed_lab_types:
+    - "synthetic"
+    - "isolated_authorized_lab"
+  allow_public_targets: false
+  allow_llm_shell_execution: false
+  require_evidence_for_verification: true
+  treat_missing_evidence_as_absent: false
+
+llm:
+  provider: "ollama"
+  base_url: "http://127.0.0.1:11434"
+  default_model: "llama3.1:8b"
+  prompt_version: "prompt-v0.1.0"
+  timeout_seconds: 60
