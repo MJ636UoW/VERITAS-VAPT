@@ -1,0 +1,26 @@
+Creative Commons Attribution 4.0 International (CC BY 4.0) Dataset License
+
+Copyright (c) 2026 MJ636UoW (VERITAS-VAPT Dataset Release)
+
+The VERITAS-VAPT research dataset artifacts—including scenario manifests,
+observation event logs, claim lifecycle records, verification outcomes,
+state-change records, recovery records, tabular Parquet exports, figures,
+and ground-truth evaluation labels—are made available under the Creative
+Commons Attribution 4.0 International Public License (CC BY 4.0).
+
+Full legal code: https://creativecommons.org/licenses/by/4.0/legalcode
+
+Summary of Terms:
+- Share: Copy and redistribute the material in any medium or format.
+- Adapt: Remix, transform, and build upon the material for any purpose,
+  even commercially.
+- Attribution: You must give appropriate credit, provide a link to the
+  license, and indicate if changes were made.
+- No additional restrictions: You may not apply legal terms or
+  technological measures that legally restrict others from doing anything
+  the license permits.
+
+Scope & Ethical Restriction Notice (Research Governance):
+All targets in this dataset are synthetic *.lab hosts. Dataset consumers
+must not misuse VERITAS-VAPT prompts, schemas, or workflows against
+unauthorized public or third-party systems.

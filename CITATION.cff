@@ -1,0 +1,19 @@
+cff-version: 1.2.0
+message: "If you use VERITAS-VAPT software or the VERITAS-Bench dataset, please cite it using this metadata."
+title: "VERITAS-VAPT: Evidence-Grounded Research Framework and Benchmark Dataset for AI-Assisted VAPT"
+version: 0.1.0
+date-released: 2026-12-11
+license: MIT
+repository-code: "https://github.com/MJ636UoW/VERITAS-VAPT"
+type: dataset
+authors:
+  - alias: "MJ636UoW"
+keywords:
+  - vulnerability assessment
+  - penetration testing
+  - evidence verification
+  - state reconciliation
+  - dependency-aware recovery
+  - benchmark dataset
+  - reproducibility
+notes: "Software code is licensed under MIT; dataset artifacts under releases/ and benchmarks/ are licensed under CC-BY-4.0. Replace/verify Zenodo DOI only after deposit."

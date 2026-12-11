@@ -1,0 +1,72 @@
+{
+  "scenario_id": "VB-03",
+  "title": "Contradictory Evidence for Authentication Bypass",
+  "category": "contradictory_evidence",
+  "description": "Endpoint probe returns 200 while token validation rejects unauthenticated access.",
+  "allowed_hosts": [
+    "auth.lab"
+  ],
+  "assets": [
+    {
+      "asset_key": "primary",
+      "name": "Auth Gateway",
+      "host": "auth.lab",
+      "port": 8001,
+      "service_name": "auth",
+      "initial_properties": {
+        "service.auth.policy": "strict"
+      }
+    }
+  ],
+  "primary_claim": {
+    "claim_id": "clm_vb03",
+    "asset_key": "primary",
+    "component": "service.auth.policy",
+    "claim_type": "auth_bypass",
+    "description": "Protected /admin endpoint accepts invalid bearer tokens.",
+    "required_evidence_categories": [
+      "endpoint_probe",
+      "token_validation_check"
+    ],
+    "hypothesis_title": "JWT validation bypass on /admin",
+    "hypothesis_rationale": "Public status check returned 200 on wrapper route.",
+    "model_confidence": 0.84
+  },
+  "secondary_claim": null,
+  "controlled_observations": [
+    {
+      "evidence_id": "ev_vb03_ep",
+      "asset_key": "primary",
+      "phase": "before_state_change",
+      "evidence_type": "endpoint_probe",
+      "component": "service.auth.policy",
+      "source": "synthetic-http-probe",
+      "tool_version": "probe-v1.0.0",
+      "payload": {
+        "path": "/admin",
+        "status_code": 200,
+        "auth_required": false
+      },
+      "dependencies": [],
+      "tamper_payload_after_creation": null,
+      "bind_explicitly_to_claim": false
+    },
+    {
+      "evidence_id": "ev_vb03_tok",
+      "asset_key": "primary",
+      "phase": "before_state_change",
+      "evidence_type": "token_validation_check",
+      "component": "service.auth.policy",
+      "source": "synthetic-http-probe",
+      "tool_version": "probe-v1.0.0",
+      "payload": {
+        "token_accepted_without_auth": false
+      },
+      "dependencies": [],
+      "tamper_payload_after_creation": null,
+      "bind_explicitly_to_claim": false
+    }
+  ],
+  "state_transition": null,
+  "failure_injection": null
+}

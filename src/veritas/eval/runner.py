@@ -165,6 +165,7 @@ def _execute_single_run(
     seed: int,
     llm_client: OllamaClient | None,
     inference_mode: InferenceMode,
+    event_sink: dict[str, list[dict[str, Any]]] | None = None,
 ) -> RawScenarioExecution:
     wall_t0 = time.perf_counter()
     cpu_t0 = time.process_time()
@@ -690,7 +691,7 @@ def _execute_single_run(
             observed_recovery_outcome=observed_recovery_outcome,
         )
 
-        return RawScenarioExecution(
+        raw_exec = RawScenarioExecution(
             run_id=new_id("run"),
             config_id=config_spec.config_id,
             scenario_id=manifest.scenario_id,
@@ -719,15 +720,84 @@ def _execute_single_run(
             policy_version=policy.policy_version,
             tool_version=exp_cfg.runtime.tool_version,
         )
+
+        if event_sink is not None:
+            ctx_meta = {
+                "run_id": raw_exec.run_id,
+                "config_id": config_spec.config_id.value,
+                "scenario_id": manifest.scenario_id,
+                "seed": seed,
+            }
+            for asset_obj, _ in assets_by_key.values():
+                for obs_obj in store.list_observations(asset_obj.asset_id):
+                    row = obs_obj.model_dump(mode="json")
+                    row.update(ctx_meta)
+                    event_sink["observations"].append(row)
+                for st_obj in state_engine.list_state_change_events(asset_obj.asset_id):
+                    row = st_obj.model_dump(mode="json")
+                    row.update(ctx_meta)
+                    event_sink["state_changes"].append(row)
+
+            claim_list: list[tuple[Claim, ClaimStatus]] = [
+                (store.get_claim(primary_claim.claim_id), final_claim_status)
+            ]
+            if secondary_claim is not None:
+                sec_reported = (
+                    final_secondary_status
+                    if final_secondary_status is not None
+                    else ClaimStatus.INCONCLUSIVE
+                )
+                claim_list.append((store.get_claim(secondary_claim.claim_id), sec_reported))
+
+            for clm_obj, rep_status in claim_list:
+                c_row = clm_obj.model_dump(mode="json")
+                c_row["reported_status"] = rep_status.value
+                c_row.update(ctx_meta)
+                event_sink["claims"].append(c_row)
+
+                ver_list = store.list_verifications(clm_obj.claim_id)
+                if ver_list:
+                    for vr_obj in ver_list:
+                        v_row = vr_obj.model_dump(mode="json")
+                        v_row["verifier_executed"] = True
+                        v_row.update(ctx_meta)
+                        event_sink["verification_outcomes"].append(v_row)
+                else:
+                    event_sink["verification_outcomes"].append(
+                        {
+                            "verification_id": f"unverified_{raw_exec.run_id}_{clm_obj.claim_id}",
+                            "claim_id": clm_obj.claim_id,
+                            "verifier_executed": False,
+                            "outcome": rep_status.value,
+                            "reason_code": final_reason_code.value,
+                            "policy_version": policy.policy_version,
+                            "verifier_version": "none_heuristic_or_llm",
+                            "verified_at": raw_exec.executed_at.isoformat(),
+                            **ctx_meta,
+                        }
+                    )
+
+            for rec_obj in recovery_engine.list_recovery_events(experiment_id=exp.experiment_id):
+                r_row = rec_obj.model_dump(mode="json")
+                r_row["attempts"] = [
+                    att.model_dump(mode="json")
+                    for att in recovery_engine.list_recovery_attempts(rec_obj.recovery_event_id)
+                ]
+                r_row.update(ctx_meta)
+                event_sink["recovery_events"].append(r_row)
+
+        return raw_exec
     finally:
         store.close()
 
 
-def run_ablation_experiment(
+def run_ablation_with_events(
     config: AblationExperimentConfig,
     root_dir: str | Path = ".",
-) -> list[RawScenarioExecution]:
-    """Execute Configurations A-E across all manifests x seeds strictly without ground truth."""
+    *,
+    write_results: bool = True,
+) -> tuple[list[RawScenarioExecution], dict[str, list[dict[str, Any]]]]:
+    """Execute Configurations A-E and capture sanitized lifecycle event logs."""
     base = Path(root_dir)
     manifests_dir = base / config.benchmark.manifests_dir
     manifests: dict[str, AgentScenarioManifest] = {
@@ -736,6 +806,13 @@ def run_ablation_experiment(
     }
 
     raw_runs: list[RawScenarioExecution] = []
+    event_sink: dict[str, list[dict[str, Any]]] = {
+        "observations": [],
+        "claims": [],
+        "verification_outcomes": [],
+        "state_changes": [],
+        "recovery_events": [],
+    }
     with open_local_llm_client(config.runtime.llm) as (llm_client, llm_mode, stub):
         for cfg_spec in config.configurations:
             for seed in config.reproducibility.seeds:
@@ -752,12 +829,23 @@ def run_ablation_experiment(
                         seed=seed,
                         llm_client=client_for_run,
                         inference_mode=mode_for_run,
+                        event_sink=event_sink,
                     )
                     raw_runs.append(rec)
 
-    results_dir = base / config.outputs.results_dir
-    results_dir.mkdir(parents=True, exist_ok=True)
-    raw_path = results_dir / "raw_runs.jsonl"
-    raw_lines = [json.dumps(r.model_dump(mode="json"), sort_keys=True) for r in raw_runs]
-    raw_path.write_text("\n".join(raw_lines) + "\n", encoding="utf-8")
+    if write_results:
+        results_dir = base / config.outputs.results_dir
+        results_dir.mkdir(parents=True, exist_ok=True)
+        raw_path = results_dir / "raw_runs.jsonl"
+        raw_lines = [json.dumps(r.model_dump(mode="json"), sort_keys=True) for r in raw_runs]
+        raw_path.write_text("\n".join(raw_lines) + "\n", encoding="utf-8")
+    return raw_runs, event_sink
+
+
+def run_ablation_experiment(
+    config: AblationExperimentConfig,
+    root_dir: str | Path = ".",
+) -> list[RawScenarioExecution]:
+    """Execute Configurations A-E across all manifests x seeds strictly without ground truth."""
+    raw_runs, _ = run_ablation_with_events(config, root_dir=root_dir, write_results=True)
     return raw_runs

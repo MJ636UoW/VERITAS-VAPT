@@ -1,0 +1,2 @@
+36c180ce1f92d16e01b2e118338d1d83270534d37316ac5e1dedeb73b5c50e3e  veritas-vapt-dataset-v0.1.0.zip
+82314abe7fe35f1fd5c8d51d6ea1fb72cefcf6fe3e9971d05a678bc93ca5bb1b  veritas-vapt-eval-v0.1.0.zip

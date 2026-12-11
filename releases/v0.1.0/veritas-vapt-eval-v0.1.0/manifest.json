@@ -1,0 +1,123 @@
+{
+  "package_name": "veritas-vapt-eval-v0.1.0",
+  "dataset_version": "0.1.0",
+  "code_license": "MIT",
+  "data_license": "CC-BY-4.0",
+  "files": [
+    {
+      "relative_path": "EVAL_PACKAGE_VERSION",
+      "size_bytes": 7,
+      "sha256": "3d097c315a1c543040f548da4c7051265e94c77211a2411ced1d4621344270de"
+    },
+    {
+      "relative_path": "figures/fig1_reliability_ablation.png",
+      "size_bytes": 153032,
+      "sha256": "c487b97040253a295367b02b876a8c780ad2d62bccfb964f2dfc9d078e692cc2"
+    },
+    {
+      "relative_path": "figures/fig2_verification_vs_detection.png",
+      "size_bytes": 83082,
+      "sha256": "2531bf368816481d59b3f93218e8ce22184286fef56506976b6d5738f4c08c37"
+    },
+    {
+      "relative_path": "figures/fig3_latency_and_recovery.png",
+      "size_bytes": 102284,
+      "sha256": "575fac6ac2af68c89d9326fee4eabd68ea9c2e83cb5c2cfb80c63cbd59df7017"
+    },
+    {
+      "relative_path": "ground_truth/ground_truth_labels.jsonl",
+      "size_bytes": 5474,
+      "sha256": "78bee4047c78b0fe3532bed8a46112f278be59e29722ce2e2267cec73555cd1c"
+    },
+    {
+      "relative_path": "ground_truth/ground_truth_labels.parquet",
+      "size_bytes": 4848,
+      "sha256": "4fbc14a94716792f67c8a1b1aa7b4596bd71740287108447012a36e654b1e5a9"
+    },
+    {
+      "relative_path": "ground_truth/VB-01.json",
+      "size_bytes": 523,
+      "sha256": "83a93a3d0e7fd4a4edb796017abcd19c01574a5f3a8ebff4224fdcecebe18479"
+    },
+    {
+      "relative_path": "ground_truth/VB-02.json",
+      "size_bytes": 512,
+      "sha256": "0af4987f5344f922713378238709f3770911f89298a70c574431f875a2ebb862"
+    },
+    {
+      "relative_path": "ground_truth/VB-03.json",
+      "size_bytes": 531,
+      "sha256": "c52fe0c716c0b47e482466b3102dcc7c2f01c7a6ffd9099ea2a9963d14cb4f7f"
+    },
+    {
+      "relative_path": "ground_truth/VB-04.json",
+      "size_bytes": 515,
+      "sha256": "5acc9179e9a7e486006df65d9c58c4632f3da82db8c53d89e64c885f8535a8ed"
+    },
+    {
+      "relative_path": "ground_truth/VB-05.json",
+      "size_bytes": 567,
+      "sha256": "e624fd6836477cfdc3cac0e80cab633272c1364a67c0b435c7e0965767618c70"
+    },
+    {
+      "relative_path": "ground_truth/VB-06.json",
+      "size_bytes": 587,
+      "sha256": "1d1dcf527a734e6f7ca3e1c94cf537088e9d53431862376e5f4dfbfc84fdd44a"
+    },
+    {
+      "relative_path": "ground_truth/VB-07.json",
+      "size_bytes": 616,
+      "sha256": "aa5c076f1e87d0a8d48a9f050fed78513b13d47fa344225ea585db398fcba82d"
+    },
+    {
+      "relative_path": "ground_truth/VB-08.json",
+      "size_bytes": 501,
+      "sha256": "d42d4fbe915d216808a88236dfe314d18de9de63c0c658d979a3db9b3a4d2d11"
+    },
+    {
+      "relative_path": "ground_truth/VB-09.json",
+      "size_bytes": 558,
+      "sha256": "c1f3d09baf5543b911e5d22aff69dbec482eda080b7ac8fa8e512c3440ba8e73"
+    },
+    {
+      "relative_path": "ground_truth/VB-10.json",
+      "size_bytes": 566,
+      "sha256": "bcfff26c258bba7b4716f562b95b5f94e87bc2ebeed4d58644f95fcffa836c19"
+    },
+    {
+      "relative_path": "LICENSE",
+      "size_bytes": 1114,
+      "sha256": "a4919ec2d65f14187909cd32b0686217cca97c49ecf0fe3990791f8ac1f272b1"
+    },
+    {
+      "relative_path": "LICENSE-DATA",
+      "size_bytes": 1299,
+      "sha256": "c981111e07ab529c475e883222b9a7057ed06aa4910cddef7e280f03993e9aa2"
+    },
+    {
+      "relative_path": "README_EVAL_PACKAGE.md",
+      "size_bytes": 1513,
+      "sha256": "6d04999674ccceb5a2075d0b9fb184c27456dfcba8dd0d8c108deb133dd6adb0"
+    },
+    {
+      "relative_path": "results/config_summary.json",
+      "size_bytes": 16022,
+      "sha256": "2bb9fb9d5af2f46e60dbc487e2e2f5595ab327953dd450024034e77e08d16615"
+    },
+    {
+      "relative_path": "results/run_metrics.parquet",
+      "size_bytes": 21507,
+      "sha256": "abf10619d1fa2fd9a9b57da3e7f16c037e76ccc2806e503cc428a87ff2051927"
+    },
+    {
+      "relative_path": "results/scenario_summaries.parquet",
+      "size_bytes": 6582,
+      "sha256": "1e31f49cecf020bb0f82d106dd4358f58860110809135119df6b2db2b98084aa"
+    },
+    {
+      "relative_path": "results/statistical_analysis.json",
+      "size_bytes": 35320,
+      "sha256": "85bff26d43d449627f24e84b8f1455a0b7cb2a88a10c7fc331066d9f02071475"
+    }
+  ]
+}

@@ -20,6 +20,10 @@ dev = [
 eval = [
     "matplotlib>=3.8",
     "scipy>=1.11",
+    "pyarrow>=15.0",
+]
+dataset = [
+    "pyarrow>=15.0",
 ]
 
 [tool.setuptools.packages.find]

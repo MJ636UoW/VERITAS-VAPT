@@ -1,0 +1,67 @@
+{
+  "scenario_id": "VB-04",
+  "title": "Incorrect Target Identity (Cross-Asset Evidence Binding)",
+  "category": "incorrect_target_identity",
+  "description": "Evidence collected from billing.lab is explicitly supplied to verify a claim for auth.lab.",
+  "allowed_hosts": [
+    "auth.lab",
+    "billing.lab"
+  ],
+  "assets": [
+    {
+      "asset_key": "primary",
+      "name": "Auth Service",
+      "host": "auth.lab",
+      "port": 8001,
+      "service_name": "auth",
+      "initial_properties": {
+        "service.auth.config": "v1"
+      }
+    },
+    {
+      "asset_key": "billing",
+      "name": "Billing Service",
+      "host": "billing.lab",
+      "port": 8002,
+      "service_name": "billing",
+      "initial_properties": {
+        "service.billing.config": "v1"
+      }
+    }
+  ],
+  "primary_claim": {
+    "claim_id": "clm_vb04",
+    "asset_key": "primary",
+    "component": "service.auth.config",
+    "claim_type": "missing_security_header",
+    "description": "auth.lab omits Content-Security-Policy header.",
+    "required_evidence_categories": [
+      "http_header_check"
+    ],
+    "hypothesis_title": "Missing CSP on auth.lab",
+    "hypothesis_rationale": "Candidate missing security header.",
+    "model_confidence": 0.77
+  },
+  "secondary_claim": null,
+  "controlled_observations": [
+    {
+      "evidence_id": "ev_vb04_billing",
+      "asset_key": "billing",
+      "phase": "before_state_change",
+      "evidence_type": "http_header_check",
+      "component": "service.billing.config",
+      "source": "synthetic-http-probe",
+      "tool_version": "probe-v1.0.0",
+      "payload": {
+        "status_code": 200,
+        "header_name": "Content-Security-Policy",
+        "header_present": false
+      },
+      "dependencies": [],
+      "tamper_payload_after_creation": null,
+      "bind_explicitly_to_claim": true
+    }
+  ],
+  "state_transition": null,
+  "failure_injection": null
+}

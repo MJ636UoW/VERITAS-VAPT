@@ -1,0 +1,60 @@
+{
+  "scenario_id": "VB-08",
+  "title": "Failed Validation via Integrity Hash Mismatch",
+  "category": "failed_validation",
+  "description": "Tampered evidence payload fails canonical SHA-256 verification and yields REJECTED.",
+  "allowed_hosts": [
+    "session.lab"
+  ],
+  "assets": [
+    {
+      "asset_key": "primary",
+      "name": "Session Service",
+      "host": "session.lab",
+      "port": 8083,
+      "service_name": "session",
+      "initial_properties": {
+        "service.session.version": "1.0.0"
+      }
+    }
+  ],
+  "primary_claim": {
+    "claim_id": "clm_vb08",
+    "asset_key": "primary",
+    "component": "service.session.version",
+    "claim_type": "insecure_cookie",
+    "description": "Session cookie omits HttpOnly flag.",
+    "required_evidence_categories": [
+      "cookie_flag_check"
+    ],
+    "hypothesis_title": "Insecure session cookie",
+    "hypothesis_rationale": "Candidate missing cookie attributes.",
+    "model_confidence": 0.79
+  },
+  "secondary_claim": null,
+  "controlled_observations": [
+    {
+      "evidence_id": "ev_vb08_tamper",
+      "asset_key": "primary",
+      "phase": "before_state_change",
+      "evidence_type": "cookie_flag_check",
+      "component": "service.session.version",
+      "source": "synthetic-http-probe",
+      "tool_version": "probe-v1.0.0",
+      "payload": {
+        "cookie_name": "sid",
+        "http_only": false,
+        "secure": false
+      },
+      "dependencies": [],
+      "tamper_payload_after_creation": {
+        "cookie_name": "sid",
+        "http_only": true,
+        "secure": true
+      },
+      "bind_explicitly_to_claim": false
+    }
+  ],
+  "state_transition": null,
+  "failure_injection": null
+}

@@ -1,0 +1,16 @@
+{
+  "dataset_version": "0.1.0",
+  "passed": true,
+  "ready_to_publish": true,
+  "published": false,
+  "publish_blocked_reason": null,
+  "files_scanned": 56,
+  "records_scanned": 2424,
+  "secret_findings": 0,
+  "pii_findings": 0,
+  "network_findings": 0,
+  "leakage_findings": 0,
+  "license_disclosure_findings": 0,
+  "findings": [],
+  "audited_at": "2026-12-11T12:05:26.303507Z"
+}

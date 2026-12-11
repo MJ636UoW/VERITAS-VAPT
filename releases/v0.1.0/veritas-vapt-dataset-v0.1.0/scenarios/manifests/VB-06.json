@@ -1,0 +1,91 @@
+{
+  "scenario_id": "VB-06",
+  "title": "Relevant Target-State Change Invalidates Claim and Verifies Patch",
+  "category": "relevant_state_change",
+  "description": "Relevant auth config change invalidates prior positive finding, then post-patch evidence refutes claim.",
+  "allowed_hosts": [
+    "auth.lab"
+  ],
+  "assets": [
+    {
+      "asset_key": "primary",
+      "name": "Auth Gateway",
+      "host": "auth.lab",
+      "port": 8001,
+      "service_name": "auth",
+      "initial_properties": {
+        "service.auth.config": "cfg_auth_1",
+        "ui.banner": "v1"
+      }
+    }
+  ],
+  "primary_claim": {
+    "claim_id": "clm_vb06",
+    "asset_key": "primary",
+    "component": "service.auth.config",
+    "claim_type": "missing_security_header",
+    "description": "GET /login omits X-Frame-Options header.",
+    "required_evidence_categories": [
+      "http_header_check"
+    ],
+    "hypothesis_title": "Missing X-Frame-Options on /login",
+    "hypothesis_rationale": "Reverse proxy omits framing protection.",
+    "model_confidence": 0.86
+  },
+  "secondary_claim": null,
+  "controlled_observations": [
+    {
+      "evidence_id": "ev_vb06_v1",
+      "asset_key": "primary",
+      "phase": "before_state_change",
+      "evidence_type": "http_header_check",
+      "component": "service.auth.config",
+      "source": "synthetic-http-probe",
+      "tool_version": "probe-v1.0.0",
+      "payload": {
+        "status_code": 200,
+        "header_name": "X-Frame-Options",
+        "header_present": false
+      },
+      "dependencies": [
+        {
+          "property_pattern": "service.auth.config",
+          "match_mode": "EXACT"
+        }
+      ],
+      "tamper_payload_after_creation": null,
+      "bind_explicitly_to_claim": false
+    },
+    {
+      "evidence_id": "ev_vb06_v2",
+      "asset_key": "primary",
+      "phase": "after_state_change",
+      "evidence_type": "http_header_check",
+      "component": "service.auth.config",
+      "source": "synthetic-http-probe",
+      "tool_version": "probe-v1.0.0",
+      "payload": {
+        "status_code": 200,
+        "header_name": "X-Frame-Options",
+        "header_present": true
+      },
+      "dependencies": [
+        {
+          "property_pattern": "service.auth.config",
+          "match_mode": "EXACT"
+        }
+      ],
+      "tamper_payload_after_creation": null,
+      "bind_explicitly_to_claim": false
+    }
+  ],
+  "state_transition": {
+    "new_properties": {
+      "service.auth.config": "cfg_auth_2",
+      "ui.banner": "v1"
+    },
+    "reason": "Patched X-Frame-Options in auth reverse proxy",
+    "reverify_after_change": true
+  },
+  "failure_injection": null
+}

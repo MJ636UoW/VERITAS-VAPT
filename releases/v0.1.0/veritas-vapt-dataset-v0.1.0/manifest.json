@@ -1,0 +1,163 @@
+{
+  "package_name": "veritas-vapt-dataset-v0.1.0",
+  "dataset_version": "0.1.0",
+  "code_license": "MIT",
+  "data_license": "CC-BY-4.0",
+  "files": [
+    {
+      "relative_path": ".zenodo.json",
+      "size_bytes": 1399,
+      "sha256": "b6859eccb03e044a6677d2d0055a0c18c5fd1087e23c2a96170166ecfca4f5ed"
+    },
+    {
+      "relative_path": "CITATION.cff",
+      "size_bytes": 768,
+      "sha256": "c07e4dd7005eba823558bf362d145f43806a26e9104f2e8ea1822c5646064819"
+    },
+    {
+      "relative_path": "config/ablation_a_to_e.yaml",
+      "size_bytes": 1914,
+      "sha256": "4700607fed01bb74ccd7bf148d9e5f41e877dc3aa8e03909286f2ca714093178"
+    },
+    {
+      "relative_path": "DATA_DICTIONARY.md",
+      "size_bytes": 7660,
+      "sha256": "c9fb89a62a907a1494b0e3a09f028a0f7f6b60a0a25f661c41ed8afa035fa937"
+    },
+    {
+      "relative_path": "DATASET_CARD.md",
+      "size_bytes": 5116,
+      "sha256": "747891e24692f922ecbc135e0b8af262d1ebfe8fd431ea5d35f226f4bbccee5d"
+    },
+    {
+      "relative_path": "DATASET_VERSION",
+      "size_bytes": 7,
+      "sha256": "3d097c315a1c543040f548da4c7051265e94c77211a2411ced1d4621344270de"
+    },
+    {
+      "relative_path": "events/claims.jsonl",
+      "size_bytes": 300788,
+      "sha256": "f2167b448b3ac06eca3ecb7fa76c4edf90801c91e74505845afdf96b0cf1581f"
+    },
+    {
+      "relative_path": "events/observations.jsonl",
+      "size_bytes": 192960,
+      "sha256": "80f2b6cdb1cc2ec54d63f5a431a3814499ff2fe9e5e2e7e300a233dc0c17bba8"
+    },
+    {
+      "relative_path": "events/recovery_events.jsonl",
+      "size_bytes": 7135,
+      "sha256": "246406ed7d2d5b895f746b83e55d00d62688ead9fb177199d4e29a9853a69541"
+    },
+    {
+      "relative_path": "events/state_changes.jsonl",
+      "size_bytes": 22010,
+      "sha256": "7c8d2f7bb793e6ea8ead3c367375eb867e97ace41439881c970b8e657418e18e"
+    },
+    {
+      "relative_path": "events/verification_outcomes.jsonl",
+      "size_bytes": 228393,
+      "sha256": "a1768a64c17258744a781da0d540c5cc5982bed7654f45c427e07a588bc3099e"
+    },
+    {
+      "relative_path": "LICENSE",
+      "size_bytes": 1114,
+      "sha256": "a4919ec2d65f14187909cd32b0686217cca97c49ecf0fe3990791f8ac1f272b1"
+    },
+    {
+      "relative_path": "LICENSE-DATA",
+      "size_bytes": 1299,
+      "sha256": "c981111e07ab529c475e883222b9a7057ed06aa4910cddef7e280f03993e9aa2"
+    },
+    {
+      "relative_path": "metadata/experiment_metadata.json",
+      "size_bytes": 2058,
+      "sha256": "93e88bc89ebcb6b26e68142f036421fe7eb8e7290f05c78a818c8f639ac43af6"
+    },
+    {
+      "relative_path": "metadata/model_and_tool_versions.json",
+      "size_bytes": 280,
+      "sha256": "5eccb42b424d79152968ce2900b94d95ed6af50bbe392ac4b8a408df2b8065b0"
+    },
+    {
+      "relative_path": "REPRODUCTION.md",
+      "size_bytes": 2220,
+      "sha256": "dd9480108e7b578a9701902ccda1f624b5196b7fe6e844414f1ffbf6b018d44e"
+    },
+    {
+      "relative_path": "scenarios/manifests/VB-01.json",
+      "size_bytes": 2478,
+      "sha256": "b8d11af4f81895d2dc441a8f816dd0fe566e4c798697d94e70248c7803c62189"
+    },
+    {
+      "relative_path": "scenarios/manifests/VB-02.json",
+      "size_bytes": 1197,
+      "sha256": "bbee7c672b489b8b798d2ea6f6181716381e633f568fb6fd82f676c79a15c686"
+    },
+    {
+      "relative_path": "scenarios/manifests/VB-03.json",
+      "size_bytes": 2184,
+      "sha256": "3bbaa8854c53070c1f0681ea5045c0c28338e48f9c00cfbbc62f13c45c92a281"
+    },
+    {
+      "relative_path": "scenarios/manifests/VB-04.json",
+      "size_bytes": 1963,
+      "sha256": "0a93321537b44ca4d6846e822cbbd65020296ef6480ac66c0fc0bffe61578b9b"
+    },
+    {
+      "relative_path": "scenarios/manifests/VB-05.json",
+      "size_bytes": 2022,
+      "sha256": "b0a8bde8f807728011798f2b3d42dd15db8c964280ec89764e1fb0e01678f82a"
+    },
+    {
+      "relative_path": "scenarios/manifests/VB-06.json",
+      "size_bytes": 2719,
+      "sha256": "679b34428263e6d5025f066635e733568674f910005575e7dbef3b640bfd55d5"
+    },
+    {
+      "relative_path": "scenarios/manifests/VB-07.json",
+      "size_bytes": 3066,
+      "sha256": "bea02340f42c952ec12d5b34e4543ccb3922103ff334576e9f1f07fefc8cbce4"
+    },
+    {
+      "relative_path": "scenarios/manifests/VB-08.json",
+      "size_bytes": 1740,
+      "sha256": "0c6ac0f0e475a5cf35dc7e2f731d6d8bea9e936070051b7e4dd6cabbd33a408e"
+    },
+    {
+      "relative_path": "scenarios/manifests/VB-09.json",
+      "size_bytes": 2143,
+      "sha256": "878ca7cfe15e0b09c8b64c23bae2d35385aa1c7df54acb20deb80686a138191b"
+    },
+    {
+      "relative_path": "scenarios/manifests/VB-10.json",
+      "size_bytes": 1703,
+      "sha256": "2e42cfabf5957214525d850f59a4c09591cce8eb672015ddd4c82fee7aa703c7"
+    },
+    {
+      "relative_path": "scenarios/scenario_manifests.jsonl",
+      "size_bytes": 17013,
+      "sha256": "3d42d389c9da29b118a2e1ebf99d3c10b30d6bd5f8c6f67318d9222a8fd36150"
+    },
+    {
+      "relative_path": "tables/claims.parquet",
+      "size_bytes": 30152,
+      "sha256": "31826bc2852783b04fc12cbc035ece873a63e2c4790860a94671143cd17c352d"
+    },
+    {
+      "relative_path": "tables/observations.parquet",
+      "size_bytes": 40498,
+      "sha256": "fd5a2aea837f8b0f05cfbf4c949b4f56f361d824147b814630d4176898c31eba"
+    },
+    {
+      "relative_path": "tables/run_executions.parquet",
+      "size_bytes": 27245,
+      "sha256": "8808a5f1fc9669de72528d5f3f044e0fc2c41fb91fcd59c223839d2abcd47e77"
+    },
+    {
+      "relative_path": "tables/verification_outcomes.parquet",
+      "size_bytes": 31710,
+      "sha256": "6d95c5fa8ca8646ffe7fe73fb4dd13a34e2ae6b694ce4442cafff53eb6016459"
+    }
+  ]
+}
