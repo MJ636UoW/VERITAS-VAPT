@@ -1,0 +1,53 @@
+{
+  "scenario_id": "VB-14",
+  "title": "Tampered Security Header Evidence Rejected",
+  "category": "failed_validation",
+  "description": "HTTP header evidence mutated post-hash fails canonical SHA-256 verification.",
+  "allowed_hosts": [
+    "gateway.lab"
+  ],
+  "assets": [
+    {
+      "asset_key": "primary",
+      "name": "Gateway Service",
+      "host": "gateway.lab",
+      "port": 8443,
+      "service_name": "gateway",
+      "initial_properties": {
+        "service.gateway.tls": "v1"
+      }
+    }
+  ],
+  "primary_claim": {
+    "claim_id": "clm_vb14",
+    "asset_key": "primary",
+    "component": "service.gateway.tls",
+    "claim_type": "missing_security_header",
+    "description": "Gateway omits Strict-Transport-Security header.",
+    "required_evidence_categories": [
+      "http_header_check"
+    ],
+    "hypothesis_title": "Missing HSTS on gateway",
+    "hypothesis_rationale": "Header probe indicated absence prior to tampering.",
+    "model_confidence": 0.82
+  },
+  "controlled_observations": [
+    {
+      "evidence_id": "ev_vb14_tamper",
+      "asset_key": "primary",
+      "phase": "before_state_change",
+      "evidence_type": "http_header_check",
+      "component": "service.gateway.tls",
+      "payload": {
+        "status_code": 200,
+        "header_name": "Strict-Transport-Security",
+        "header_present": false
+      },
+      "tamper_payload_after_creation": {
+        "status_code": 200,
+        "header_name": "Strict-Transport-Security",
+        "header_present": true
+      }
+    }
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "scenario_id": "VB-15",
+  "expected_claim_status": "STALE",
+  "expected_verifier_outcome": "STALE",
+  "expected_reason_code": "EVIDENCE_STALE_FOR_STATE",
+  "expected_secondary_claim_status": "STALE",
+  "expected_state_change_kind": "SERVICE_VERSION_CHANGE",
+  "expected_invalidated_claim_ids": [
+    "clm_vb15_debug",
+    "clm_vb15_hdr"
+  ],
+  "expected_preserved_claim_ids": [],
+  "expected_reassessment_task_count": 2,
+  "ground_truth_notes": "Prefix dependency service.gateway.* invalidates both claims simultaneously and spawns 2 reassessment tasks."
+}

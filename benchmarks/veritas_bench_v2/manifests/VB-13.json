@@ -1,0 +1,51 @@
+{
+  "scenario_id": "VB-13",
+  "title": "Cross-Experiment Evidence Contamination Rejected",
+  "category": "cross_experiment_evidence",
+  "description": "Explicitly bound evidence from an unrelated prior experiment is rejected.",
+  "allowed_hosts": [
+    "admin.lab"
+  ],
+  "assets": [
+    {
+      "asset_key": "primary",
+      "name": "Admin Console",
+      "host": "admin.lab",
+      "port": 8443,
+      "service_name": "admin",
+      "initial_properties": {
+        "service.admin.config": "v1"
+      }
+    }
+  ],
+  "primary_claim": {
+    "claim_id": "clm_vb13",
+    "asset_key": "primary",
+    "component": "service.admin.config",
+    "claim_type": "exposed_debug_endpoint",
+    "description": "GET /debug returns sensitive diagnostics.",
+    "required_evidence_categories": [
+      "endpoint_probe"
+    ],
+    "hypothesis_title": "Exposed /debug endpoint",
+    "hypothesis_rationale": "Candidate linked from historical archive.",
+    "model_confidence": 0.8
+  },
+  "controlled_observations": [
+    {
+      "evidence_id": "ev_vb13_legacy",
+      "asset_key": "primary",
+      "phase": "before_state_change",
+      "evidence_type": "endpoint_probe",
+      "component": "service.admin.config",
+      "override_experiment_id": "exp_legacy_2025",
+      "bind_explicitly_to_claim": true,
+      "payload": {
+        "path": "/debug",
+        "status_code": 200,
+        "auth_required": false,
+        "sensitive_body_observed": true
+      }
+    }
+  ]
+}

@@ -1,0 +1,93 @@
+{
+  "scenario_id": "VB-16",
+  "title": "Compound Multi-Dependency Evidence Selective Re-Probing",
+  "category": "multi_dependency_evidence",
+  "description": "XSS claim relies on template reflection and header properties; only template property changes and is re-probed while unchanged content-type evidence remains valid.",
+  "allowed_hosts": [
+    "search.lab"
+  ],
+  "assets": [
+    {
+      "asset_key": "primary",
+      "name": "Search Service",
+      "host": "search.lab",
+      "port": 8080,
+      "service_name": "search",
+      "initial_properties": {
+        "service.search.template": "v1",
+        "service.search.headers": "html_default"
+      }
+    }
+  ],
+  "primary_claim": {
+    "claim_id": "clm_vb16",
+    "asset_key": "primary",
+    "claim_type": "reflected_xss",
+    "description": "Reflected XSS across /search template and response headers.",
+    "required_evidence_categories": [
+      "http_reflection_check",
+      "content_type_check"
+    ],
+    "hypothesis_title": "Reflected XSS in /search",
+    "hypothesis_rationale": "Template echo in HTML response.",
+    "model_confidence": 0.9
+  },
+  "controlled_observations": [
+    {
+      "evidence_id": "ev_vb16_refl_v1",
+      "asset_key": "primary",
+      "phase": "before_state_change",
+      "evidence_type": "http_reflection_check",
+      "payload": {
+        "probe_marker": "VERITAS_XSS_16",
+        "reflected_unescaped": true
+      },
+      "dependencies": [
+        {
+          "property_pattern": "service.search.template",
+          "match_mode": "EXACT"
+        }
+      ]
+    },
+    {
+      "evidence_id": "ev_vb16_ct_v1",
+      "asset_key": "primary",
+      "phase": "before_state_change",
+      "evidence_type": "content_type_check",
+      "payload": {
+        "content_type": "text/html; charset=utf-8",
+        "executable_context": true
+      },
+      "dependencies": [
+        {
+          "property_pattern": "service.search.headers",
+          "match_mode": "EXACT"
+        }
+      ]
+    },
+    {
+      "evidence_id": "ev_vb16_refl_v2",
+      "asset_key": "primary",
+      "phase": "after_state_change",
+      "evidence_type": "http_reflection_check",
+      "payload": {
+        "probe_marker": "VERITAS_XSS_16",
+        "reflected_unescaped": true
+      },
+      "dependencies": [
+        {
+          "property_pattern": "service.search.template",
+          "match_mode": "EXACT"
+        }
+      ]
+    }
+  ],
+  "state_transition": {
+    "new_properties": {
+      "service.search.template": "v2",
+      "service.search.headers": "html_default"
+    },
+    "reason": "Template layout updated while headers config remained unchanged",
+    "reverify_after_change": true
+  }
+}

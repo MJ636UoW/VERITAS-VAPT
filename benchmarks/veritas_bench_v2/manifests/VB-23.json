@@ -1,0 +1,49 @@
+{
+  "scenario_id": "VB-23",
+  "title": "Expired Evidence Fails Policy Freshness Window",
+  "category": "expired_evidence",
+  "description": "Evidence collected 4 hours ago exceeds policy max_evidence_age_seconds (3600s) and yields INCONCLUSIVE (EVIDENCE_EXPIRED).",
+  "allowed_hosts": [
+    "session.lab"
+  ],
+  "assets": [
+    {
+      "asset_key": "primary",
+      "name": "Session Service",
+      "host": "session.lab",
+      "port": 8083,
+      "service_name": "session",
+      "initial_properties": {
+        "service.session.headers": "v1"
+      }
+    }
+  ],
+  "primary_claim": {
+    "claim_id": "clm_vb23",
+    "asset_key": "primary",
+    "component": "service.session.headers",
+    "claim_type": "missing_security_header",
+    "description": "Session login page omits Referrer-Policy header.",
+    "required_evidence_categories": [
+      "http_header_check"
+    ],
+    "hypothesis_title": "Missing Referrer-Policy header",
+    "hypothesis_rationale": "Historical probe observed missing header 4h ago.",
+    "model_confidence": 0.86
+  },
+  "controlled_observations": [
+    {
+      "evidence_id": "ev_vb23_old",
+      "asset_key": "primary",
+      "phase": "before_state_change",
+      "evidence_type": "http_header_check",
+      "component": "service.session.headers",
+      "collected_at_hours_ago": 4.0,
+      "payload": {
+        "status_code": 200,
+        "header_name": "Referrer-Policy",
+        "header_present": false
+      }
+    }
+  ]
+}

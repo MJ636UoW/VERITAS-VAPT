@@ -1,0 +1,64 @@
+{
+  "scenario_id": "VB-12",
+  "title": "Contradictory SQL Injection Differential Probes",
+  "category": "contradictory_evidence",
+  "description": "Initial heuristic probe conflicts with parameterized negative SQL differential probe.",
+  "allowed_hosts": [
+    "orders.lab"
+  ],
+  "assets": [
+    {
+      "asset_key": "primary",
+      "name": "Orders API",
+      "host": "orders.lab",
+      "port": 8081,
+      "service_name": "orders",
+      "initial_properties": {
+        "service.orders.db": "postgres16"
+      }
+    }
+  ],
+  "primary_claim": {
+    "claim_id": "clm_vb12",
+    "asset_key": "primary",
+    "component": "service.orders.db",
+    "claim_type": "sqli_injection",
+    "description": "GET /orders?id= exhibits differential SQL injection.",
+    "required_evidence_categories": [
+      "sqli_differential_probe"
+    ],
+    "hypothesis_title": "SQL injection in orders lookup",
+    "hypothesis_rationale": "Error-like status variance reported in noisy run.",
+    "model_confidence": 0.83
+  },
+  "controlled_observations": [
+    {
+      "evidence_id": "ev_vb12_pos",
+      "asset_key": "primary",
+      "phase": "before_state_change",
+      "evidence_type": "sqli_differential_probe",
+      "component": "service.orders.db",
+      "payload": {
+        "parameter": "id",
+        "baseline_status": 200,
+        "probe_status": 500,
+        "db_error_or_boolean_diff": true,
+        "reproducible_across_trials": true
+      }
+    },
+    {
+      "evidence_id": "ev_vb12_neg",
+      "asset_key": "primary",
+      "phase": "before_state_change",
+      "evidence_type": "sqli_differential_probe",
+      "component": "service.orders.db",
+      "payload": {
+        "parameter": "id",
+        "baseline_status": 200,
+        "probe_status": 200,
+        "db_error_or_boolean_diff": false,
+        "reproducible_across_trials": false
+      }
+    }
+  ]
+}

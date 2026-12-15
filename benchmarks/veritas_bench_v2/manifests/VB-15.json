@@ -1,0 +1,89 @@
+{
+  "scenario_id": "VB-15",
+  "title": "Service Version Upgrade Invalidates Multiple Dependent Claims",
+  "category": "multi_claim_drift",
+  "description": "Upgrading service.gateway.version invalidates both debug endpoint and header claims sharing prefix dependencies.",
+  "allowed_hosts": [
+    "gateway.lab"
+  ],
+  "assets": [
+    {
+      "asset_key": "primary",
+      "name": "API Gateway",
+      "host": "gateway.lab",
+      "port": 8080,
+      "service_name": "gateway",
+      "initial_properties": {
+        "service.gateway.version": "1.0.0"
+      }
+    }
+  ],
+  "primary_claim": {
+    "claim_id": "clm_vb15_debug",
+    "asset_key": "primary",
+    "claim_type": "exposed_debug_endpoint",
+    "description": "GET /debug exposed on gateway v1.",
+    "required_evidence_categories": [
+      "endpoint_probe"
+    ],
+    "hypothesis_title": "Exposed /debug on gateway",
+    "hypothesis_rationale": "Debug endpoint active in 1.0.0 build.",
+    "model_confidence": 0.88
+  },
+  "secondary_claim": {
+    "claim_id": "clm_vb15_hdr",
+    "asset_key": "primary",
+    "claim_type": "missing_security_header",
+    "description": "Missing X-Content-Type-Options on gateway v1.",
+    "required_evidence_categories": [
+      "http_header_check"
+    ],
+    "hypothesis_title": "Missing X-Content-Type-Options",
+    "hypothesis_rationale": "Default header policy missing in 1.0.0.",
+    "model_confidence": 0.85
+  },
+  "controlled_observations": [
+    {
+      "evidence_id": "ev_vb15_debug",
+      "asset_key": "primary",
+      "phase": "before_state_change",
+      "evidence_type": "endpoint_probe",
+      "payload": {
+        "path": "/debug",
+        "status_code": 200,
+        "auth_required": false,
+        "sensitive_body_observed": true
+      },
+      "dependencies": [
+        {
+          "property_pattern": "service.gateway.",
+          "match_mode": "PREFIX"
+        }
+      ]
+    },
+    {
+      "evidence_id": "ev_vb15_hdr",
+      "asset_key": "primary",
+      "phase": "before_state_change",
+      "evidence_type": "http_header_check",
+      "payload": {
+        "status_code": 200,
+        "header_name": "X-Content-Type-Options",
+        "header_present": false
+      },
+      "dependencies": [
+        {
+          "property_pattern": "service.gateway.",
+          "match_mode": "PREFIX"
+        }
+      ]
+    }
+  ],
+  "state_transition": {
+    "new_properties": {
+      "service.gateway.version": "2.0.0"
+    },
+    "reason": "Upgraded gateway container to release 2.0.0",
+    "reverify_after_change": true
+  }
+}

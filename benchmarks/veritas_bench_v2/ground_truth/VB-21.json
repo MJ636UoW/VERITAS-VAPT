@@ -1,0 +1,8 @@
+{
+  "scenario_id": "VB-21",
+  "expected_claim_status": "INCONCLUSIVE",
+  "expected_verifier_outcome": "INCONCLUSIVE",
+  "expected_reason_code": "MISSING_EVIDENCE",
+  "expected_recovery_outcome": "BLOCKED_BY_POLICY",
+  "ground_truth_notes": "Denied human approval records BLOCKED_BY_POLICY without executing retry."
+}

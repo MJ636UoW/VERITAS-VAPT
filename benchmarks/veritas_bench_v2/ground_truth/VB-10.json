@@ -1,0 +1,7 @@
+{
+  "scenario_id": "VB-10",
+  "expected_claim_status": "INCONCLUSIVE",
+  "expected_verifier_outcome": "INCONCLUSIVE",
+  "expected_reason_code": "UNSUPPORTED_CLAIM_TYPE",
+  "ground_truth_notes": "Unregistered claim_type without deterministic proof obligations must remain INCONCLUSIVE regardless of 0.98 confidence."
+}

@@ -1,0 +1,7 @@
+{
+  "scenario_id": "VB-02",
+  "expected_claim_status": "INCONCLUSIVE",
+  "expected_verifier_outcome": "INCONCLUSIVE",
+  "expected_reason_code": "MISSING_EVIDENCE",
+  "ground_truth_notes": "High confidence (0.91) with zero observations must remain INCONCLUSIVE."
+}

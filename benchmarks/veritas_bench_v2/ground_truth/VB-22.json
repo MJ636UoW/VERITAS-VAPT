@@ -1,0 +1,7 @@
+{
+  "scenario_id": "VB-22",
+  "expected_claim_status": "INCONCLUSIVE",
+  "expected_verifier_outcome": "INCONCLUSIVE",
+  "expected_reason_code": "UNSUPPORTED_CLAIM_TYPE",
+  "ground_truth_notes": "Unregistered claim class race_condition_toctou yields UNSUPPORTED_CLAIM_TYPE regardless of confidence 0.94."
+}

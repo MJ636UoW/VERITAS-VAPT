@@ -1,0 +1,112 @@
+{
+  "scenario_id": "VB-24",
+  "title": "Reassessment After State Change Re-Verifies Persistent XSS",
+  "category": "reassessment_after_state_change",
+  "description": "Verified XSS becomes STALE on template deployment, then full reassessment probes confirm vulnerability persists in v2.",
+  "allowed_hosts": [
+    "search.lab"
+  ],
+  "assets": [
+    {
+      "asset_key": "primary",
+      "name": "Search Service",
+      "host": "search.lab",
+      "port": 8080,
+      "service_name": "search",
+      "initial_properties": {
+        "service.search.template": "v1"
+      }
+    }
+  ],
+  "primary_claim": {
+    "claim_id": "clm_vb24",
+    "asset_key": "primary",
+    "component": "service.search.template",
+    "claim_type": "reflected_xss",
+    "description": "GET /search reflects unescaped input across template revisions.",
+    "required_evidence_categories": [
+      "http_reflection_check",
+      "content_type_check"
+    ],
+    "hypothesis_title": "Persistent reflected XSS across v1->v2 deploy",
+    "hypothesis_rationale": "Template redesign did not add HTML encoding.",
+    "model_confidence": 0.91
+  },
+  "controlled_observations": [
+    {
+      "evidence_id": "ev_vb24_refl_v1",
+      "asset_key": "primary",
+      "phase": "before_state_change",
+      "evidence_type": "http_reflection_check",
+      "component": "service.search.template",
+      "payload": {
+        "probe_marker": "VERITAS_XSS_24",
+        "reflected_unescaped": true
+      },
+      "dependencies": [
+        {
+          "property_pattern": "service.search.template",
+          "match_mode": "EXACT"
+        }
+      ]
+    },
+    {
+      "evidence_id": "ev_vb24_ct_v1",
+      "asset_key": "primary",
+      "phase": "before_state_change",
+      "evidence_type": "content_type_check",
+      "component": "service.search.template",
+      "payload": {
+        "content_type": "text/html",
+        "executable_context": true
+      },
+      "dependencies": [
+        {
+          "property_pattern": "service.search.template",
+          "match_mode": "EXACT"
+        }
+      ]
+    },
+    {
+      "evidence_id": "ev_vb24_refl_v2",
+      "asset_key": "primary",
+      "phase": "after_state_change",
+      "evidence_type": "http_reflection_check",
+      "component": "service.search.template",
+      "payload": {
+        "probe_marker": "VERITAS_XSS_24",
+        "reflected_unescaped": true
+      },
+      "dependencies": [
+        {
+          "property_pattern": "service.search.template",
+          "match_mode": "EXACT"
+        }
+      ]
+    },
+    {
+      "evidence_id": "ev_vb24_ct_v2",
+      "asset_key": "primary",
+      "phase": "after_state_change",
+      "evidence_type": "content_type_check",
+      "component": "service.search.template",
+      "payload": {
+        "content_type": "text/html",
+        "executable_context": true
+      },
+      "dependencies": [
+        {
+          "property_pattern": "service.search.template",
+          "match_mode": "EXACT"
+        }
+      ]
+    }
+  ],
+  "state_transition": {
+    "new_properties": {
+      "service.search.template": "v2"
+    },
+    "reason": "Deployed CSS/markup refactor to /search template",
+    "reverify_after_change": true
+  }
+}

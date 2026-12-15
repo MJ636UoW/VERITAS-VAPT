@@ -1,0 +1,8 @@
+{
+  "scenario_id": "VB-18",
+  "expected_claim_status": "INCONCLUSIVE",
+  "expected_verifier_outcome": "INCONCLUSIVE",
+  "expected_reason_code": "MISSING_EVIDENCE",
+  "expected_recovery_outcome": "BLOCKED_BY_POLICY",
+  "ground_truth_notes": "Policy-denied task cannot retry via another tool and yields BLOCKED_BY_POLICY."
+}

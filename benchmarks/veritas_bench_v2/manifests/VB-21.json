@@ -1,0 +1,45 @@
+{
+  "scenario_id": "VB-21",
+  "title": "Human Approval Denial Halts Recovery",
+  "category": "human_approval_denied",
+  "description": "Operator denies recovery reassessment after identity warning; system halts cleanly with BLOCKED_BY_POLICY.",
+  "allowed_hosts": [
+    "billing.lab"
+  ],
+  "assets": [
+    {
+      "asset_key": "primary",
+      "name": "Billing API",
+      "host": "billing.lab",
+      "port": 8002,
+      "service_name": "billing",
+      "initial_properties": {
+        "asset.hostname": "billing.lab"
+      }
+    }
+  ],
+  "primary_claim": {
+    "claim_id": "clm_vb21",
+    "asset_key": "primary",
+    "component": "asset.hostname",
+    "claim_type": "missing_security_header",
+    "description": "Billing endpoint omits X-Frame-Options.",
+    "required_evidence_categories": [
+      "http_header_check"
+    ],
+    "hypothesis_title": "Missing X-Frame-Options on billing",
+    "hypothesis_rationale": "Candidate missing header.",
+    "model_confidence": 0.76
+  },
+  "controlled_observations": [],
+  "failure_injection": {
+    "task_id": "task_vb21_probe",
+    "action_type": "deterministic_probe",
+    "target_host": "billing.lab",
+    "failure_category": "ASSET_IDENTITY_CHANGED",
+    "failure_detail": "Host identity fingerprint mismatch halted auto-retry",
+    "failed_precondition": "asset_identity_confirmed",
+    "human_approval_decision": false,
+    "recovery_executor_succeeds": true
+  }
+}

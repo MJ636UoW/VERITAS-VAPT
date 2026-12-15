@@ -1,0 +1,8 @@
+{
+  "scenario_id": "VB-17",
+  "expected_claim_status": "INCONCLUSIVE",
+  "expected_verifier_outcome": "INCONCLUSIVE",
+  "expected_reason_code": "MISSING_EVIDENCE",
+  "expected_recovery_outcome": "RECOVERY_FAILED",
+  "ground_truth_notes": "Eligible transient recovery fails; system preserves RECOVERY_FAILED and refuses to treat probe failure as vulnerability proof."
+}

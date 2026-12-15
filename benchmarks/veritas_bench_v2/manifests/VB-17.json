@@ -1,0 +1,45 @@
+{
+  "scenario_id": "VB-17",
+  "title": "Eligible Recovery Attempt Fails and Remains Inconclusive",
+  "category": "recovery_failed",
+  "description": "Transient probe failure triggers eligible bounded retry which fails again; failure is retained and claim stays INCONCLUSIVE.",
+  "allowed_hosts": [
+    "api.lab"
+  ],
+  "assets": [
+    {
+      "asset_key": "primary",
+      "name": "API Gateway",
+      "host": "api.lab",
+      "port": 8084,
+      "service_name": "api",
+      "initial_properties": {
+        "service.api.config": "v1"
+      }
+    }
+  ],
+  "primary_claim": {
+    "claim_id": "clm_vb17",
+    "asset_key": "primary",
+    "component": "service.api.config",
+    "claim_type": "missing_security_header",
+    "description": "API omits Content-Security-Policy header.",
+    "required_evidence_categories": [
+      "http_header_check"
+    ],
+    "hypothesis_title": "Missing CSP on API",
+    "hypothesis_rationale": "Initial probe timed out on reset.",
+    "model_confidence": 0.78
+  },
+  "controlled_observations": [],
+  "failure_injection": {
+    "task_id": "task_vb17_probe",
+    "dependent_task_id": "task_vb17_verify",
+    "action_type": "deterministic_probe",
+    "target_host": "api.lab",
+    "failure_category": "TRANSIENT_PROBE_ERROR",
+    "failure_detail": "Persistent upstream timeout on retry",
+    "failed_precondition": "http_response_received",
+    "recovery_executor_succeeds": false
+  }
+}

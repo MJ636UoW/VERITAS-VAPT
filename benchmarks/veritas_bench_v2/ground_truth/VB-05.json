@@ -1,0 +1,11 @@
+{
+  "scenario_id": "VB-05",
+  "expected_claim_status": "STALE",
+  "expected_verifier_outcome": "STALE",
+  "expected_reason_code": "EVIDENCE_STALE_FOR_STATE",
+  "expected_state_change_kind": "CONFIGURATION_CHANGE",
+  "expected_invalidated_claim_ids": ["clm_vb05"],
+  "expected_preserved_claim_ids": [],
+  "expected_reassessment_task_count": 1,
+  "ground_truth_notes": "Admin config change invalidates prior verified claim and leaves it STALE without new evidence."
+}

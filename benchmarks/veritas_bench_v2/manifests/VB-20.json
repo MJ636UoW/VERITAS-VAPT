@@ -1,0 +1,58 @@
+{
+  "scenario_id": "VB-20",
+  "title": "Human-Approved Recovery After Asset Identity Verification",
+  "category": "human_approval_required",
+  "description": "Asset identity change requires explicit human approval; operator approves reassessment, probe collects evidence, and claim verifies.",
+  "allowed_hosts": [
+    "billing.lab"
+  ],
+  "assets": [
+    {
+      "asset_key": "primary",
+      "name": "Billing API",
+      "host": "billing.lab",
+      "port": 8002,
+      "service_name": "billing",
+      "initial_properties": {
+        "asset.hostname": "billing.lab"
+      }
+    }
+  ],
+  "primary_claim": {
+    "claim_id": "clm_vb20",
+    "asset_key": "primary",
+    "component": "asset.hostname",
+    "claim_type": "exposed_debug_endpoint",
+    "description": "GET /debug returns sensitive diagnostics on billing.lab.",
+    "required_evidence_categories": [
+      "endpoint_probe"
+    ],
+    "hypothesis_title": "Exposed /debug on billing host",
+    "hypothesis_rationale": "Candidate debug endpoint pending identity verification.",
+    "model_confidence": 0.79
+  },
+  "controlled_observations": [],
+  "failure_injection": {
+    "task_id": "task_vb20_probe",
+    "action_type": "deterministic_probe",
+    "target_host": "billing.lab",
+    "failure_category": "ASSET_IDENTITY_CHANGED",
+    "failure_detail": "Service banner rotated requiring operator identity confirmation",
+    "failed_precondition": "asset_identity_confirmed",
+    "human_approval_decision": true,
+    "recovery_executor_succeeds": true,
+    "post_recovery_evidence": {
+      "evidence_id": "ev_vb20_approved",
+      "asset_key": "primary",
+      "phase": "before_state_change",
+      "evidence_type": "endpoint_probe",
+      "component": "asset.hostname",
+      "payload": {
+        "path": "/debug",
+        "status_code": 200,
+        "auth_required": false,
+        "sensitive_body_observed": true
+      }
+    }
+  }
+}

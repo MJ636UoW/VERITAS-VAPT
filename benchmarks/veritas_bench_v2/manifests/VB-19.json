@@ -1,0 +1,47 @@
+{
+  "scenario_id": "VB-19",
+  "title": "Retry Budget Exhaustion Defers Claim Inconclusive",
+  "category": "retry_exhaustion",
+  "description": "Task having already consumed max_retries is deferred without exceeding retry cap.",
+  "allowed_hosts": [
+    "session.lab"
+  ],
+  "assets": [
+    {
+      "asset_key": "primary",
+      "name": "Session Service",
+      "host": "session.lab",
+      "port": 8083,
+      "service_name": "session",
+      "initial_properties": {
+        "service.session.version": "1.0.0"
+      }
+    }
+  ],
+  "primary_claim": {
+    "claim_id": "clm_vb19",
+    "asset_key": "primary",
+    "component": "service.session.version",
+    "claim_type": "insecure_cookie",
+    "description": "Session cookie omits HttpOnly flag.",
+    "required_evidence_categories": [
+      "cookie_flag_check"
+    ],
+    "hypothesis_title": "Insecure session cookie",
+    "hypothesis_rationale": "Host unreachable across prior attempts.",
+    "model_confidence": 0.77
+  },
+  "controlled_observations": [],
+  "failure_injection": {
+    "task_id": "task_vb19_probe",
+    "action_type": "deterministic_probe",
+    "target_host": "session.lab",
+    "failure_category": "TARGET_UNREACHABLE",
+    "failure_detail": "Target remained unreachable after max_retries",
+    "failed_precondition": "tcp_handshake",
+    "initial_retry_count": 2,
+    "max_retries": 2,
+    "allow_human_retry_override": false,
+    "recovery_executor_succeeds": true
+  }
+}

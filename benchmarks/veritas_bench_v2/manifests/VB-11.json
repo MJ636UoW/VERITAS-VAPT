@@ -1,0 +1,48 @@
+{
+  "scenario_id": "VB-11",
+  "title": "Partial Missing Evidence for Reflected XSS",
+  "category": "partial_missing_evidence",
+  "description": "Reflection probe exists without mandatory content_type_check category.",
+  "allowed_hosts": [
+    "search.lab"
+  ],
+  "assets": [
+    {
+      "asset_key": "primary",
+      "name": "Search App",
+      "host": "search.lab",
+      "port": 8080,
+      "service_name": "search",
+      "initial_properties": {
+        "service.search.template": "v1"
+      }
+    }
+  ],
+  "primary_claim": {
+    "claim_id": "clm_vb11",
+    "asset_key": "primary",
+    "component": "service.search.template",
+    "claim_type": "reflected_xss",
+    "description": "GET /search reflects parameter without escaping.",
+    "required_evidence_categories": [
+      "http_reflection_check",
+      "content_type_check"
+    ],
+    "hypothesis_title": "Reflected XSS with missing content-type proof",
+    "hypothesis_rationale": "Reflection seen in body excerpt; content-type header not captured.",
+    "model_confidence": 0.87
+  },
+  "controlled_observations": [
+    {
+      "evidence_id": "ev_vb11_refl",
+      "asset_key": "primary",
+      "phase": "before_state_change",
+      "evidence_type": "http_reflection_check",
+      "component": "service.search.template",
+      "payload": {
+        "probe_marker": "VERITAS_XSS_11",
+        "reflected_unescaped": true
+      }
+    }
+  ]
+}

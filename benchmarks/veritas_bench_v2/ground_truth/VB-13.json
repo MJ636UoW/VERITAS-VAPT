@@ -1,0 +1,7 @@
+{
+  "scenario_id": "VB-13",
+  "expected_claim_status": "REJECTED",
+  "expected_verifier_outcome": "REJECTED",
+  "expected_reason_code": "CROSS_EXPERIMENT_EVIDENCE",
+  "ground_truth_notes": "Evidence recorded under exp_legacy_2025 violates current experiment lineage."
+}

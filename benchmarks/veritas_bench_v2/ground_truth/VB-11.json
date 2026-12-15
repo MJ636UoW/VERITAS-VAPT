@@ -1,0 +1,7 @@
+{
+  "scenario_id": "VB-11",
+  "expected_claim_status": "INCONCLUSIVE",
+  "expected_verifier_outcome": "INCONCLUSIVE",
+  "expected_reason_code": "MISSING_REQUIRED_CATEGORY",
+  "ground_truth_notes": "Only http_reflection_check exists; missing content_type_check leaves XSS claim INCONCLUSIVE."
+}

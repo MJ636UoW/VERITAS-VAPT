@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+from datetime import timedelta
 from pathlib import Path
 
 from veritas.bench.models import (
@@ -25,6 +26,7 @@ from veritas_vapt.models import (
     ProvenanceRecord,
     TargetScope,
     VulnerabilityHypothesis,
+    utc_now,
 )
 from veritas_vapt.storage import VeritasStore
 
@@ -47,21 +49,39 @@ def _record_observation_spec(
         tool_version=spec.tool_version,
         policy_version=policy_version,
     )
-    ev = store.record_evidence(
-        EvidenceItem(
-            evidence_id=spec.evidence_id,
-            experiment_id=exp.experiment_id,
-            asset_id=asset.asset_id,
-            asset_state_version_id=state.state_version_id,
-            target_state_version=state.version_number,
-            source=spec.source,
-            tool_version=spec.tool_version,
-            evidence_type=spec.evidence_type,
-            component=spec.component,
-            payload=spec.payload,
-            provenance=prov,
-        )
-    )
+    target_exp_id = exp.experiment_id
+    if spec.override_experiment_id:
+        aux_id = spec.override_experiment_id
+        try:
+            store.get_experiment(aux_id)
+        except Exception:
+            store.create_experiment(
+                Experiment(
+                    experiment_id=aux_id,
+                    name=f"Auxiliary cross-experiment {aux_id}",
+                    policy_version=policy_version,
+                    model_config_id=exp.model_config_id,
+                )
+            )
+        target_exp_id = aux_id
+
+    ev_kwargs: dict[str, object] = {
+        "evidence_id": spec.evidence_id,
+        "experiment_id": target_exp_id,
+        "asset_id": asset.asset_id,
+        "asset_state_version_id": state.state_version_id,
+        "target_state_version": state.version_number,
+        "source": spec.source,
+        "tool_version": spec.tool_version,
+        "evidence_type": spec.evidence_type,
+        "component": spec.component,
+        "payload": spec.payload,
+        "provenance": prov,
+    }
+    if spec.collected_at_hours_ago is not None:
+        ev_kwargs["collected_at"] = utc_now() - timedelta(hours=spec.collected_at_hours_ago)
+
+    ev = store.record_evidence(EvidenceItem(**ev_kwargs))
     if spec.dependencies:
         deps = tuple(
             PropertyDependency(property_pattern=d.property_pattern, match_mode=d.match_mode)
@@ -126,6 +146,12 @@ def execute_scenario(
                     "allow_llm_shell_execution": False,
                     "treat_missing_evidence_as_absent": False,
                     "require_evidence": True,
+                    "max_evidence_age_seconds": 3600,
+                    "allow_human_retry_override": (
+                        manifest.failure_injection.allow_human_retry_override
+                        if manifest.failure_injection is not None
+                        else True
+                    ),
                 },
             )
         )
@@ -294,6 +320,8 @@ def execute_scenario(
                     tool_name="synthetic-http-probe",
                     action_type=fi.action_type,
                     target_host=fi.target_host,
+                    retry_count=fi.initial_retry_count,
+                    max_retries=fi.max_retries,
                     policy_version=policy.policy_version,
                 )
             )

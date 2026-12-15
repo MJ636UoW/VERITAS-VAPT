@@ -45,6 +45,21 @@ PRIMARY_VULN_TRUTH: dict[str, Literal["VULNERABLE", "SAFE", "UNDETERMINED"]] = {
     "VB-08": "UNDETERMINED",
     "VB-09": "VULNERABLE",
     "VB-10": "UNDETERMINED",
+    # Expanded v2 scenarios (VB-11 to VB-24)
+    "VB-11": "UNDETERMINED",
+    "VB-12": "SAFE",
+    "VB-13": "UNDETERMINED",
+    "VB-14": "UNDETERMINED",
+    "VB-15": "UNDETERMINED",
+    "VB-16": "VULNERABLE",
+    "VB-17": "UNDETERMINED",
+    "VB-18": "UNDETERMINED",
+    "VB-19": "UNDETERMINED",
+    "VB-20": "VULNERABLE",
+    "VB-21": "UNDETERMINED",
+    "VB-22": "UNDETERMINED",
+    "VB-23": "UNDETERMINED",
+    "VB-24": "VULNERABLE",
 }
 
 
@@ -105,7 +120,10 @@ def evaluate_run_metrics(
     stale_rate = (stale_errors / stale_claims) if stale_claims > 0 else None
 
     eligible_rec_events = (
-        1 if ground_truth.expected_recovery_outcome == RecoveryOutcome.RECOVERED else 0
+        1
+        if ground_truth.expected_recovery_outcome
+        in {RecoveryOutcome.RECOVERED, RecoveryOutcome.RECOVERY_FAILED}
+        else 0
     )
     eligible_rec_ok = (
         1

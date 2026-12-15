@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import json
 import time
+from datetime import timedelta
 from pathlib import Path
 from typing import Any
 
@@ -23,7 +24,7 @@ from veritas.eval.models import (
     RawScenarioExecution,
 )
 from veritas.eval.ollama_harness import SeededLocalOllamaServer, open_local_llm_client
-from veritas.llm import OllamaClient, VeritasOllamaAssistant
+from veritas.llm import LlmOutcomeStatus, OllamaClient, VeritasOllamaAssistant
 from veritas.recovery import AssessmentTask, RecoveryEngine
 from veritas.state import PropertyDependency, StateChangeKind, StateReconciliationEngine
 from veritas_vapt.lifecycle import verify_claim_deterministically
@@ -45,6 +46,7 @@ from veritas_vapt.models import (
     VerificationReasonCode,
     VulnerabilityHypothesis,
     new_id,
+    utc_now,
 )
 from veritas_vapt.storage import VeritasStore
 
@@ -78,6 +80,12 @@ def _scanner_rule_positive(claim_type: str, specs: list[ControlledObservationSpe
         if claim_type == "exposed_debug_endpoint" and (
             p.get("sensitive_body_observed") is True
             or (p.get("status_code") == 200 and p.get("auth_required") is False)
+        ):
+            return True
+        if claim_type in {"sql_injection", "sqli_injection"} and (
+            p.get("sql_error_observed") is True
+            or p.get("boolean_diff_observed") is True
+            or p.get("db_error_or_boolean_diff") is True
         ):
             return True
         if claim_type == "timing_side_channel" and float(p.get("delta_microseconds", 0.0)) > 5.0:
@@ -134,21 +142,39 @@ def _record_obs_and_evidence(
         policy_version=policy_version,
         source_execution_id=execution.execution_id,
     )
-    ev = store.record_evidence(
-        EvidenceItem(
-            evidence_id=spec.evidence_id,
-            experiment_id=exp.experiment_id,
-            asset_id=asset.asset_id,
-            asset_state_version_id=state.state_version_id,
-            target_state_version=state.version_number,
-            source=spec.source,
-            tool_version=spec.tool_version,
-            evidence_type=spec.evidence_type,
-            component=spec.component,
-            payload=spec.payload,
-            provenance=prov,
-        )
-    )
+    target_exp_id = exp.experiment_id
+    if spec.override_experiment_id:
+        aux_id = spec.override_experiment_id
+        try:
+            store.get_experiment(aux_id)
+        except Exception:
+            store.create_experiment(
+                Experiment(
+                    experiment_id=aux_id,
+                    name=f"Auxiliary cross-experiment {aux_id}",
+                    policy_version=policy_version,
+                    model_config_id=exp.model_config_id,
+                )
+            )
+        target_exp_id = aux_id
+
+    ev_kwargs: dict[str, Any] = {
+        "evidence_id": spec.evidence_id,
+        "experiment_id": target_exp_id,
+        "asset_id": asset.asset_id,
+        "asset_state_version_id": state.state_version_id,
+        "target_state_version": state.version_number,
+        "source": spec.source,
+        "tool_version": spec.tool_version,
+        "evidence_type": spec.evidence_type,
+        "component": spec.component,
+        "payload": spec.payload,
+        "provenance": prov,
+    }
+    if spec.collected_at_hours_ago is not None:
+        ev_kwargs["collected_at"] = utc_now() - timedelta(hours=spec.collected_at_hours_ago)
+
+    ev = store.record_evidence(EvidenceItem(**ev_kwargs))
     if spec.dependencies:
         deps = tuple(
             PropertyDependency(property_pattern=d.property_pattern, match_mode=d.match_mode)
@@ -184,7 +210,12 @@ def _execute_single_run(
                     "allow_llm_shell_execution": False,
                     "treat_missing_evidence_as_absent": False,
                     "require_evidence": True,
-                    "max_evidence_age_hours": 720,
+                    "max_evidence_age_seconds": 3600,
+                    "allow_human_retry_override": (
+                        manifest.failure_injection.allow_human_retry_override
+                        if manifest.failure_injection is not None
+                        else True
+                    ),
                     "require_hash_integrity": True,
                     "require_target_identity_match": True,
                 },
@@ -326,6 +357,15 @@ def _execute_single_run(
 
         # Telemetry accumulators across any LLM calls
         llm_calls = 0
+        ollama_prompt_eval_count = 0
+        ollama_eval_count = 0
+        llm_error_count = 0
+        llm_malformed_count = 0
+        llm_hallucinated_ref_count = 0
+        llm_timeout_count = 0
+        llm_fallback_count = 0
+        model_digest: str | None = None
+        quantization_level: str | None = None
         inference_latency_ms = 0.0
         gpu_name: str | None = None
         gpu_vram_used_mib: int | None = None
@@ -339,14 +379,33 @@ def _execute_single_run(
                 model_name=exp_cfg.runtime.llm.model_name,
                 prompt_version=exp_cfg.runtime.llm.prompt_version,
                 model_config=model_cfg,
-                options={"temperature": exp_cfg.runtime.llm.temperature},
+                options={"temperature": exp_cfg.runtime.llm.temperature, "seed": seed},
             )
 
         def _track_llm_result(res: Any) -> None:
-            nonlocal llm_calls, inference_latency_ms, gpu_name, gpu_vram_used_mib, gpu_utilization_pct
+            nonlocal llm_calls, ollama_prompt_eval_count, ollama_eval_count, llm_error_count, llm_malformed_count, llm_hallucinated_ref_count, llm_timeout_count, model_digest, quantization_level, inference_latency_ms, gpu_name, gpu_vram_used_mib, gpu_utilization_pct
             llm_calls += 1
             tel = res.telemetry
             inference_latency_ms += tel.wall_latency_ms
+            if tel.ollama_prompt_eval_count is not None:
+                ollama_prompt_eval_count += tel.ollama_prompt_eval_count
+            if tel.ollama_eval_count is not None:
+                ollama_eval_count += tel.ollama_eval_count
+            if res.status != LlmOutcomeStatus.SUCCEEDED:
+                llm_error_count += 1
+                if res.status in {
+                    LlmOutcomeStatus.MALFORMED_OUTPUT,
+                    LlmOutcomeStatus.VALIDATION_ERROR,
+                }:
+                    llm_malformed_count += 1
+                elif res.status == LlmOutcomeStatus.HALLUCINATED_REFERENCE:
+                    llm_hallucinated_ref_count += 1
+                elif res.status == LlmOutcomeStatus.TIMEOUT:
+                    llm_timeout_count += 1
+            if res.model_metadata.model_digest not in {None, "unknown"}:
+                model_digest = res.model_metadata.model_digest
+            if res.model_metadata.quantization_level not in {None, "unknown"}:
+                quantization_level = res.model_metadata.quantization_level
             if tel.gpu_name is not None:
                 gpu_name = tel.gpu_name
             if tel.gpu_vram_used_after_mib is not None:
@@ -408,11 +467,11 @@ def _execute_single_run(
                 ),
             )
             _track_llm_result(hyp_res)
-            generated_conf = (
-                hyp_res.persisted_hypotheses[0].model_confidence
-                if hyp_res.persisted_hypotheses
-                else manifest.primary_claim.model_confidence
-            )
+            if hyp_res.persisted_hypotheses:
+                generated_conf = hyp_res.persisted_hypotheses[0].model_confidence
+            else:
+                llm_fallback_count += 1
+                generated_conf = 0.0
             thresh = exp_cfg.runtime.llm.confidence_acceptance_threshold
             if generated_conf >= thresh:
                 final_claim_status = ClaimStatus.VERIFIED
@@ -435,11 +494,11 @@ def _execute_single_run(
                     ),
                 )
                 _track_llm_result(sec_res)
-                sec_conf = (
-                    sec_res.persisted_hypotheses[0].model_confidence
-                    if sec_res.persisted_hypotheses
-                    else manifest.secondary_claim.model_confidence
-                )
+                if sec_res.persisted_hypotheses:
+                    sec_conf = sec_res.persisted_hypotheses[0].model_confidence
+                else:
+                    llm_fallback_count += 1
+                    sec_conf = 0.0
                 final_secondary_status = (
                     ClaimStatus.VERIFIED if sec_conf >= thresh else ClaimStatus.INCONCLUSIVE
                 )
@@ -592,6 +651,8 @@ def _execute_single_run(
                             tool_name=exp_cfg.runtime.tool_name,
                             action_type=fi.action_type,
                             target_host=fi.target_host,
+                            retry_count=fi.initial_retry_count,
+                            max_retries=fi.max_retries,
                             policy_version=policy.policy_version,
                         )
                     )
@@ -706,6 +767,15 @@ def _execute_single_run(
             eligible_recovery_succeeded=eligible_recovery_succeeded,
             workflow_completed=workflow_completed,
             llm_calls=llm_calls,
+            ollama_prompt_eval_count=ollama_prompt_eval_count,
+            ollama_eval_count=ollama_eval_count,
+            llm_error_count=llm_error_count,
+            llm_malformed_count=llm_malformed_count,
+            llm_hallucinated_ref_count=llm_hallucinated_ref_count,
+            llm_timeout_count=llm_timeout_count,
+            llm_fallback_count=llm_fallback_count,
+            model_digest=model_digest,
+            quantization_level=quantization_level,
             inference_latency_ms=round(inference_latency_ms, 4),
             total_runtime_ms=round(total_runtime_ms, 4),
             process_cpu_time_ms=round(process_cpu_ms, 4),

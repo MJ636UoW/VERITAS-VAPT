@@ -1,0 +1,13 @@
+{
+  "scenario_id": "VB-16",
+  "expected_claim_status": "VERIFIED",
+  "expected_verifier_outcome": "VERIFIED",
+  "expected_reason_code": "ALL_OBLIGATIONS_SATISFIED",
+  "expected_state_change_kind": "CONFIGURATION_CHANGE",
+  "expected_invalidated_claim_ids": [
+    "clm_vb16"
+  ],
+  "expected_preserved_claim_ids": [],
+  "expected_reassessment_task_count": 1,
+  "ground_truth_notes": "Template property change triggers re-probe of reflection check while untouched content_type_check remains reusable across unchanged headers property."
+}

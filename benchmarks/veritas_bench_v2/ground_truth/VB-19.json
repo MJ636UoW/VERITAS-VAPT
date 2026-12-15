@@ -1,0 +1,8 @@
+{
+  "scenario_id": "VB-19",
+  "expected_claim_status": "INCONCLUSIVE",
+  "expected_verifier_outcome": "INCONCLUSIVE",
+  "expected_reason_code": "MISSING_EVIDENCE",
+  "expected_recovery_outcome": "DEFERRED_INCONCLUSIVE",
+  "ground_truth_notes": "Retry exhaustion with allow_human_retry_override=false prevents infinite loops and outputs DEFERRED_INCONCLUSIVE."
+}

@@ -1,0 +1,403 @@
+{
+  "experiment_id": "exp_live_lab_v2",
+  "target_host": "127.0.0.1",
+  "target_port": 49679,
+  "scope_authorized_by": "veritas-research-validation",
+  "tool_name": "veritas-bounded-http-probe",
+  "tool_version": "http-probe-v1.0.0",
+  "state_v1": {
+    "state_version_id": "stver_cac8f7c5f0674224807a1a73",
+    "asset_id": "ast_c2e8239a69422c68b6061193",
+    "target_id": "tgt_live_http_lab",
+    "version_number": 1,
+    "components": {
+      "service.web.xss_escaped": "false",
+      "service.auth.x_frame_options": "false",
+      "service.auth.hsts": "false",
+      "service.session.cookie_http_only": "false",
+      "service.admin.debug_enabled": "true",
+      "service.auth.token_strict": "true",
+      "ui.theme": "light"
+    },
+    "state_hash": "bbfc75180cbede73d312f84dcc8267212aa803b42d9d77a7cb1269c59c6eb209",
+    "is_active": true,
+    "change_reason": "initial state",
+    "created_at": "2026-12-14T09:37:17.561987Z"
+  },
+  "v1_probe_count": 4,
+  "v1_outcomes": {
+    "clm_lab_xss": {
+      "claim_status": "VERIFIED",
+      "reason_code": "ALL_OBLIGATIONS_SATISFIED"
+    },
+    "clm_lab_xfo": {
+      "claim_status": "VERIFIED",
+      "reason_code": "ALL_OBLIGATIONS_SATISFIED"
+    },
+    "clm_lab_debug": {
+      "claim_status": "VERIFIED",
+      "reason_code": "ALL_OBLIGATIONS_SATISFIED"
+    }
+  },
+  "llm_analysis": {
+    "executed": true,
+    "summarise_status": "SUCCEEDED",
+    "summarise_latency_ms": 22769.223,
+    "hypotheses_status": "SUCCEEDED",
+    "hypotheses_latency_ms": 21113.476,
+    "generated_hypotheses": [
+      {
+        "title": "Potential XSS Vulnerability in Search Endpoint",
+        "confidence": 0.95
+      }
+    ]
+  },
+  "state_change_event": {
+    "change_event_id": "chg_9276ccad33b207c79e2f35ca",
+    "asset_id": "ast_c2e8239a69422c68b6061193",
+    "previous_state_version_id": "stver_cac8f7c5f0674224807a1a73",
+    "new_state_version_id": "stver_9276ccad33b207c79e2f35ca",
+    "change_kind": "CONFIGURATION_CHANGE",
+    "reason": "Deployed XSS escaping and /debug disablement; X-Frame-Options unchanged",
+    "property_diffs": [
+      {
+        "property_key": "service.admin.debug_enabled",
+        "old_value": "true",
+        "new_value": "false",
+        "diff_type": "MODIFIED"
+      },
+      {
+        "property_key": "service.web.xss_escaped",
+        "old_value": "false",
+        "new_value": "true",
+        "diff_type": "MODIFIED"
+      },
+      {
+        "property_key": "ui.theme",
+        "old_value": "light",
+        "new_value": "dark",
+        "diff_type": "MODIFIED"
+      }
+    ],
+    "affected_evidence_ids": [
+      "ev_bf10285e2070491f9f35b5993d9cfc9c",
+      "ev_d071a96a92664ad58f2bf2db442cf047",
+      "ev_bb7ad4b42e26420d9a1b5c899e05b433"
+    ],
+    "invalidated_claim_ids": [
+      "clm_lab_xss",
+      "clm_lab_debug"
+    ],
+    "reassessment_task_ids": [
+      "rtask_491688824f8fad316dc72de5",
+      "rtask_141fd291bf84087402518c89"
+    ],
+    "occurred_at": "2026-12-14T09:38:01.998358Z"
+  },
+  "reassessment_task_count": 2,
+  "post_invalidation_statuses": {
+    "clm_lab_xss": "STALE",
+    "clm_lab_xfo": "VERIFIED",
+    "clm_lab_debug": "STALE"
+  },
+  "state_v2": {
+    "state_version_id": "stver_9276ccad33b207c79e2f35ca",
+    "asset_id": "ast_c2e8239a69422c68b6061193",
+    "target_id": "tgt_live_http_lab",
+    "version_number": 2,
+    "components": {
+      "service.web.xss_escaped": "true",
+      "service.auth.x_frame_options": "false",
+      "service.auth.hsts": "false",
+      "service.session.cookie_http_only": "false",
+      "service.admin.debug_enabled": "false",
+      "service.auth.token_strict": "true",
+      "ui.theme": "dark"
+    },
+    "state_hash": "0219c176a6d8b8f8acb818c431d074fba930c58961972a14cf886261cf2e748b",
+    "is_active": true,
+    "change_reason": "Deployed XSS escaping and /debug disablement; X-Frame-Options unchanged",
+    "created_at": "2026-12-14T09:38:01.996187Z"
+  },
+  "v2_probe_count": 3,
+  "v2_outcomes": {
+    "clm_lab_xss": {
+      "claim_status": "REJECTED",
+      "reason_code": "DIRECT_CONTRADICTION"
+    },
+    "clm_lab_xfo": {
+      "claim_status": "VERIFIED",
+      "reason_code": "ALL_OBLIGATIONS_SATISFIED"
+    },
+    "clm_lab_debug": {
+      "claim_status": "REJECTED",
+      "reason_code": "DIRECT_CONTRADICTION"
+    }
+  },
+  "evidence_records_all": [
+    {
+      "evidence_id": "ev_bf10285e2070491f9f35b5993d9cfc9c",
+      "experiment_id": "exp_live_lab_v2",
+      "asset_id": "ast_c2e8239a69422c68b6061193",
+      "asset_state_version_id": "stver_cac8f7c5f0674224807a1a73",
+      "target_state_version": 1,
+      "observation_id": "obs_ca853a5840dc45eab9dce29981dfcb99",
+      "source": "veritas-bounded-http-probe",
+      "tool_version": "http-probe-v1.0.0",
+      "collected_at": "2026-12-14T09:37:17.612383Z",
+      "evidence_type": "http_reflection_check",
+      "component": "service.web.xss_escaped",
+      "payload": {
+        "request_method": "GET",
+        "request_url": "http://127.0.0.1:49679/search?q=veritas%3Cxss%3E99",
+        "path": "/search",
+        "status_code": 200,
+        "content_type": "text/html; charset=utf-8",
+        "response_latency_ms": 1.751,
+        "body_excerpt": "<html><body><h1>Search</h1><p>Results for: veritas<xss>99</p></body></html>",
+        "probe_marker": "veritas<xss>99",
+        "reflected_unescaped": true
+      },
+      "integrity_hash": "b24bfd06a614ef85501de33d288128298dbd761f99d5ca31aa7b8f3fe399ef15",
+      "provenance": {
+        "provenance_id": "prov_3465d968a6c3e4f2a58c1227",
+        "model_id": "qwen2.5:3b",
+        "model_version": "live-lab-probe",
+        "prompt_version": "prompt-v0.5.0",
+        "tool_name": "veritas-bounded-http-probe",
+        "tool_version": "http-probe-v1.0.0",
+        "policy_version": "policy-v0.5.0",
+        "operator_or_agent": "veritas-bounded-http-probe",
+        "source_execution_id": "exec_037bc4f673684604af1961ac9f90e2cc"
+      },
+      "status": "VALID",
+      "invalidation_reason": null
+    },
+    {
+      "evidence_id": "ev_d071a96a92664ad58f2bf2db442cf047",
+      "experiment_id": "exp_live_lab_v2",
+      "asset_id": "ast_c2e8239a69422c68b6061193",
+      "asset_state_version_id": "stver_cac8f7c5f0674224807a1a73",
+      "target_state_version": 1,
+      "observation_id": "obs_1a94d54a2e3143cbaa3e908c7571b145",
+      "source": "veritas-bounded-http-probe",
+      "tool_version": "http-probe-v1.0.0",
+      "collected_at": "2026-12-14T09:37:17.632242Z",
+      "evidence_type": "content_type_check",
+      "component": "service.web.xss_escaped",
+      "payload": {
+        "request_method": "GET",
+        "request_url": "http://127.0.0.1:49679/search?q=veritas%3Cxss%3E99",
+        "path": "/search",
+        "status_code": 200,
+        "content_type": "text/html; charset=utf-8",
+        "response_latency_ms": 1.334,
+        "body_excerpt": "<html><body><h1>Search</h1><p>Results for: veritas<xss>99</p></body></html>",
+        "executable_context": true
+      },
+      "integrity_hash": "8b9c95f4e2d8a4cca3166556fd2554c5365cb87c4557ba6e8218d8f242eee677",
+      "provenance": {
+        "provenance_id": "prov_1df1ccb7d73d5f480c488225",
+        "model_id": "qwen2.5:3b",
+        "model_version": "live-lab-probe",
+        "prompt_version": "prompt-v0.5.0",
+        "tool_name": "veritas-bounded-http-probe",
+        "tool_version": "http-probe-v1.0.0",
+        "policy_version": "policy-v0.5.0",
+        "operator_or_agent": "veritas-bounded-http-probe",
+        "source_execution_id": "exec_8252b2f5d6bf4a01924e56b87da3836d"
+      },
+      "status": "VALID",
+      "invalidation_reason": null
+    },
+    {
+      "evidence_id": "ev_15dd6a6ab69b484a9e6fe97b940a561d",
+      "experiment_id": "exp_live_lab_v2",
+      "asset_id": "ast_c2e8239a69422c68b6061193",
+      "asset_state_version_id": "stver_cac8f7c5f0674224807a1a73",
+      "target_state_version": 1,
+      "observation_id": "obs_d316751fcb82495b942a9cd3048bda25",
+      "source": "veritas-bounded-http-probe",
+      "tool_version": "http-probe-v1.0.0",
+      "collected_at": "2026-12-14T09:37:17.652902Z",
+      "evidence_type": "http_header_check",
+      "component": "service.auth.x_frame_options",
+      "payload": {
+        "request_method": "GET",
+        "request_url": "http://127.0.0.1:49679/login",
+        "path": "/login",
+        "status_code": 200,
+        "content_type": "text/html; charset=utf-8",
+        "response_latency_ms": 1.403,
+        "body_excerpt": "<html><body data-theme='light'><h1>Synthetic Lab Login</h1></body></html>",
+        "header_name": "X-Frame-Options",
+        "header_present": false
+      },
+      "integrity_hash": "c9a1784a009a50d57dcd2826c3a893fbf292e17693abc2ff6133e805e8ae5275",
+      "provenance": {
+        "provenance_id": "prov_5ad27e700c604a9a49f1e814",
+        "model_id": "qwen2.5:3b",
+        "model_version": "live-lab-probe",
+        "prompt_version": "prompt-v0.5.0",
+        "tool_name": "veritas-bounded-http-probe",
+        "tool_version": "http-probe-v1.0.0",
+        "policy_version": "policy-v0.5.0",
+        "operator_or_agent": "veritas-bounded-http-probe",
+        "source_execution_id": "exec_760be2faef1d49b383d43bdaf2e9427d"
+      },
+      "status": "VALID",
+      "invalidation_reason": null
+    },
+    {
+      "evidence_id": "ev_bb7ad4b42e26420d9a1b5c899e05b433",
+      "experiment_id": "exp_live_lab_v2",
+      "asset_id": "ast_c2e8239a69422c68b6061193",
+      "asset_state_version_id": "stver_cac8f7c5f0674224807a1a73",
+      "target_state_version": 1,
+      "observation_id": "obs_b3e1be00f5dd467d94fdf0a0fb4db6b2",
+      "source": "veritas-bounded-http-probe",
+      "tool_version": "http-probe-v1.0.0",
+      "collected_at": "2026-12-14T09:37:17.673261Z",
+      "evidence_type": "endpoint_probe",
+      "component": "service.admin.debug_enabled",
+      "payload": {
+        "request_method": "GET",
+        "request_url": "http://127.0.0.1:49679/debug",
+        "path": "/debug",
+        "status_code": 200,
+        "content_type": "application/json",
+        "response_latency_ms": 1.38,
+        "body_excerpt": "{\"debug\": true, \"service\": \"veritas-synthetic-lab\", \"state_label\": \"v1_vulnerable\", \"internal_flag_demo\": \"SYNTHETIC_DEBUG_EXPOSED\"}",
+        "auth_required": false,
+        "sensitive_body_observed": true
+      },
+      "integrity_hash": "be58a5750bc2887f1e58b4ef7cf61499856b8d4a6317305bee74aa607a6b3fa7",
+      "provenance": {
+        "provenance_id": "prov_ff311c4eabc1dae1176ede1e",
+        "model_id": "qwen2.5:3b",
+        "model_version": "live-lab-probe",
+        "prompt_version": "prompt-v0.5.0",
+        "tool_name": "veritas-bounded-http-probe",
+        "tool_version": "http-probe-v1.0.0",
+        "policy_version": "policy-v0.5.0",
+        "operator_or_agent": "veritas-bounded-http-probe",
+        "source_execution_id": "exec_487240d1328e45a0b5e8822a1005ab23"
+      },
+      "status": "VALID",
+      "invalidation_reason": null
+    },
+    {
+      "evidence_id": "ev_156055e9af8d47c7916c25cb488ba399",
+      "experiment_id": "exp_live_lab_v2",
+      "asset_id": "ast_c2e8239a69422c68b6061193",
+      "asset_state_version_id": "stver_9276ccad33b207c79e2f35ca",
+      "target_state_version": 2,
+      "observation_id": "obs_72519f49cb6a4cfe975b5e728d08d95a",
+      "source": "veritas-bounded-http-probe",
+      "tool_version": "http-probe-v1.0.0",
+      "collected_at": "2026-12-14T09:38:02.017687Z",
+      "evidence_type": "http_reflection_check",
+      "component": "service.web.xss_escaped",
+      "payload": {
+        "request_method": "GET",
+        "request_url": "http://127.0.0.1:49679/search?q=veritas%3Cxss%3E99",
+        "path": "/search",
+        "status_code": 200,
+        "content_type": "text/html; charset=utf-8",
+        "response_latency_ms": 1.287,
+        "body_excerpt": "<html><body><h1>Search</h1><p>Results for: veritas&lt;xss&gt;99</p></body></html>",
+        "probe_marker": "veritas<xss>99",
+        "reflected_unescaped": false
+      },
+      "integrity_hash": "19aa5f114670f4bdc49a9ec0021a9cc5dc16e1a2a82e1dbc9da8f651ee6c299b",
+      "provenance": {
+        "provenance_id": "prov_378cfe5d9ad86d9bcc1b0403",
+        "model_id": "qwen2.5:3b",
+        "model_version": "live-lab-probe",
+        "prompt_version": "prompt-v0.5.0",
+        "tool_name": "veritas-bounded-http-probe",
+        "tool_version": "http-probe-v1.0.0",
+        "policy_version": "policy-v0.5.0",
+        "operator_or_agent": "veritas-bounded-http-probe",
+        "source_execution_id": "exec_86d14e488a494e79ac6ef2c548334b36"
+      },
+      "status": "VALID",
+      "invalidation_reason": null
+    },
+    {
+      "evidence_id": "ev_4ea1c57ebf50490e8eec9d19a8b22713",
+      "experiment_id": "exp_live_lab_v2",
+      "asset_id": "ast_c2e8239a69422c68b6061193",
+      "asset_state_version_id": "stver_9276ccad33b207c79e2f35ca",
+      "target_state_version": 2,
+      "observation_id": "obs_0f441e736e814d4b8329a1a3faabc738",
+      "source": "veritas-bounded-http-probe",
+      "tool_version": "http-probe-v1.0.0",
+      "collected_at": "2026-12-14T09:38:02.038928Z",
+      "evidence_type": "content_type_check",
+      "component": "service.web.xss_escaped",
+      "payload": {
+        "request_method": "GET",
+        "request_url": "http://127.0.0.1:49679/search?q=veritas%3Cxss%3E99",
+        "path": "/search",
+        "status_code": 200,
+        "content_type": "text/html; charset=utf-8",
+        "response_latency_ms": 1.157,
+        "body_excerpt": "<html><body><h1>Search</h1><p>Results for: veritas&lt;xss&gt;99</p></body></html>",
+        "executable_context": true
+      },
+      "integrity_hash": "aab42be2f0b3314cc013b90d97596e28cccb7925e93ae2c171879537fec7e9a7",
+      "provenance": {
+        "provenance_id": "prov_8b2a1abc22c561165977ed96",
+        "model_id": "qwen2.5:3b",
+        "model_version": "live-lab-probe",
+        "prompt_version": "prompt-v0.5.0",
+        "tool_name": "veritas-bounded-http-probe",
+        "tool_version": "http-probe-v1.0.0",
+        "policy_version": "policy-v0.5.0",
+        "operator_or_agent": "veritas-bounded-http-probe",
+        "source_execution_id": "exec_22ff7146004c48bb83954977ca56f845"
+      },
+      "status": "VALID",
+      "invalidation_reason": null
+    },
+    {
+      "evidence_id": "ev_2ae90e35b8fd45d6a34a9fb439efc9f0",
+      "experiment_id": "exp_live_lab_v2",
+      "asset_id": "ast_c2e8239a69422c68b6061193",
+      "asset_state_version_id": "stver_9276ccad33b207c79e2f35ca",
+      "target_state_version": 2,
+      "observation_id": "obs_531b52fa61524a86998438e51212e113",
+      "source": "veritas-bounded-http-probe",
+      "tool_version": "http-probe-v1.0.0",
+      "collected_at": "2026-12-14T09:38:02.060543Z",
+      "evidence_type": "endpoint_probe",
+      "component": "service.admin.debug_enabled",
+      "payload": {
+        "request_method": "GET",
+        "request_url": "http://127.0.0.1:49679/debug",
+        "path": "/debug",
+        "status_code": 403,
+        "content_type": "application/json",
+        "response_latency_ms": 1.893,
+        "body_excerpt": "{\"error\": \"forbidden\"}",
+        "auth_required": true,
+        "sensitive_body_observed": false
+      },
+      "integrity_hash": "81d5c1b9439d92102ebb50e5d0a3ed5c59919ddcdd177b54b7e9564b7d1c578e",
+      "provenance": {
+        "provenance_id": "prov_13be29df446f156376ae2a9d",
+        "model_id": "qwen2.5:3b",
+        "model_version": "live-lab-probe",
+        "prompt_version": "prompt-v0.5.0",
+        "tool_name": "veritas-bounded-http-probe",
+        "tool_version": "http-probe-v1.0.0",
+        "policy_version": "policy-v0.5.0",
+        "operator_or_agent": "veritas-bounded-http-probe",
+        "source_execution_id": "exec_45600df8649644acb85d39291c3018c1"
+      },
+      "status": "VALID",
+      "invalidation_reason": null
+    }
+  ]
+}

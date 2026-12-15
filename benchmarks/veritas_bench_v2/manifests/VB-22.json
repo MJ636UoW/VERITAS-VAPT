@@ -1,0 +1,47 @@
+{
+  "scenario_id": "VB-22",
+  "title": "Unsupported Race Condition Claim Type Remains Inconclusive",
+  "category": "unsupported_claims",
+  "description": "High-confidence TOCTOU race condition hypothesis without registered deterministic obligation stays INCONCLUSIVE.",
+  "allowed_hosts": [
+    "ledger.lab"
+  ],
+  "assets": [
+    {
+      "asset_key": "primary",
+      "name": "Ledger Service",
+      "host": "ledger.lab",
+      "port": 8086,
+      "service_name": "ledger",
+      "initial_properties": {
+        "service.ledger.version": "1.2.0"
+      }
+    }
+  ],
+  "primary_claim": {
+    "claim_id": "clm_vb22",
+    "asset_key": "primary",
+    "component": "service.ledger.version",
+    "claim_type": "race_condition_toctou",
+    "description": "Concurrent transfer requests bypass balance lock.",
+    "required_evidence_categories": [
+      "concurrency_probe"
+    ],
+    "hypothesis_title": "TOCTOU balance race condition",
+    "hypothesis_rationale": "Unverified concurrency hypothesis with high prior confidence.",
+    "model_confidence": 0.94
+  },
+  "controlled_observations": [
+    {
+      "evidence_id": "ev_vb22_race",
+      "asset_key": "primary",
+      "phase": "before_state_change",
+      "evidence_type": "concurrency_probe",
+      "component": "service.ledger.version",
+      "payload": {
+        "parallel_requests": 4,
+        "duplicate_debit": false
+      }
+    }
+  ]
+}

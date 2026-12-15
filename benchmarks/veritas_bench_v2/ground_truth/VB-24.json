@@ -1,0 +1,13 @@
+{
+  "scenario_id": "VB-24",
+  "expected_claim_status": "VERIFIED",
+  "expected_verifier_outcome": "VERIFIED",
+  "expected_reason_code": "ALL_OBLIGATIONS_SATISFIED",
+  "expected_state_change_kind": "CONFIGURATION_CHANGE",
+  "expected_invalidated_claim_ids": [
+    "clm_vb24"
+  ],
+  "expected_preserved_claim_ids": [],
+  "expected_reassessment_task_count": 1,
+  "ground_truth_notes": "Claim invalidated on state transition v1->v2, then re-verified with fresh v2 evidence."
+}

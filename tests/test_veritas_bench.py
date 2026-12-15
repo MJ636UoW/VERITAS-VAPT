@@ -26,10 +26,24 @@ MANIFESTS_DIR = Path("benchmarks/veritas_bench/manifests")
 GROUND_TRUTH_DIR = Path("benchmarks/veritas_bench/ground_truth")
 
 
+V1_CORE_CATEGORIES = {
+    ScenarioCategory.COMPLETE_EVIDENCE,
+    ScenarioCategory.MISSING_EVIDENCE,
+    ScenarioCategory.CONTRADICTORY_EVIDENCE,
+    ScenarioCategory.INCORRECT_TARGET_IDENTITY,
+    ScenarioCategory.STALE_EVIDENCE,
+    ScenarioCategory.RELEVANT_STATE_CHANGE,
+    ScenarioCategory.IRRELEVANT_STATE_CHANGE,
+    ScenarioCategory.FAILED_VALIDATION,
+    ScenarioCategory.RECOVERY_AFTER_FAILURE,
+    ScenarioCategory.UNSUPPORTED_CLAIMS,
+}
+
+
 def test_all_10_manifests_and_ground_truth_files_valid_and_complete() -> None:
     manifests = load_all_agent_manifests(MANIFESTS_DIR)
     assert len(manifests) == 10
-    assert {m.category for m in manifests} == set(ScenarioCategory)
+    assert {m.category for m in manifests} == V1_CORE_CATEGORIES
 
     for manifest in manifests:
         raw = json.loads((MANIFESTS_DIR / f"{manifest.scenario_id}.json").read_text(encoding="utf-8"))

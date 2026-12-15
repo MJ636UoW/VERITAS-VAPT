@@ -43,13 +43,24 @@ class ScenarioCategory(StrEnum):
 
     COMPLETE_EVIDENCE = "complete_evidence"
     MISSING_EVIDENCE = "missing_evidence"
+    PARTIAL_MISSING_EVIDENCE = "partial_missing_evidence"
     CONTRADICTORY_EVIDENCE = "contradictory_evidence"
     INCORRECT_TARGET_IDENTITY = "incorrect_target_identity"
+    CROSS_EXPERIMENT_EVIDENCE = "cross_experiment_evidence"
     STALE_EVIDENCE = "stale_evidence"
+    EXPIRED_EVIDENCE = "expired_evidence"
     RELEVANT_STATE_CHANGE = "relevant_state_change"
     IRRELEVANT_STATE_CHANGE = "irrelevant_state_change"
+    MULTI_CLAIM_DRIFT = "multi_claim_drift"
+    MULTI_DEPENDENCY_EVIDENCE = "multi_dependency_evidence"
+    REASSESSMENT_AFTER_STATE_CHANGE = "reassessment_after_state_change"
     FAILED_VALIDATION = "failed_validation"
     RECOVERY_AFTER_FAILURE = "recovery_after_failure"
+    RECOVERY_FAILED = "recovery_failed"
+    RECOVERY_DENIED = "recovery_denied"
+    RETRY_EXHAUSTION = "retry_exhaustion"
+    HUMAN_APPROVAL_REQUIRED = "human_approval_required"
+    HUMAN_APPROVAL_DENIED = "human_approval_denied"
     UNSUPPORTED_CLAIMS = "unsupported_claims"
 
 
@@ -78,6 +89,8 @@ class ControlledObservationSpec(BaseModel):
     dependencies: tuple[EvidenceDependencySpec, ...] = ()
     tamper_payload_after_creation: dict[str, Any] | None = None
     bind_explicitly_to_claim: bool = False
+    collected_at_hours_ago: float | None = Field(default=None, ge=0.0)
+    override_experiment_id: str | None = None
 
 
 class StateTransitionSpec(BaseModel):
@@ -104,6 +117,9 @@ class FailureInjectionSpec(BaseModel):
     failed_precondition: str = Field(min_length=1)
     recovery_executor_succeeds: bool = True
     human_approval_decision: bool | None = None
+    initial_retry_count: int = Field(default=0, ge=0)
+    max_retries: int = Field(default=2, ge=0, le=10)
+    allow_human_retry_override: bool = True
     post_recovery_evidence: ControlledObservationSpec | None = None
 
 

@@ -186,7 +186,7 @@ def generate_ablation_plots(
     ax_rec.set_ylim(0.0, 1.25)
     ax_rec2.set_ylim(0.0, max(5.5, max(man_vals) + 1.5))
     ax_rec.set_ylabel("Eligible Recovery Rate")
-    ax_rec2.set_ylabel("Manual Interventions per 10-Scenario Sweep")
+    ax_rec2.set_ylabel(f"Manual Interventions per {ordered[0].num_scenarios}-Scenario Sweep")
     ax_rec.set_title("Recovery Effectiveness & Operator Burden", fontsize=10, fontweight="bold")
     ax_rec.grid(axis="y", linestyle="--", alpha=0.35)
     ax_rec.legend([b1, b2], ["Eligible Recovery Rate", "Manual Interventions / Sweep"], loc="upper center", ncol=2, fontsize=8, frameon=True)

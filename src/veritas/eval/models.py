@@ -142,6 +142,15 @@ class RawScenarioExecution(BaseModel):
     eligible_recovery_succeeded: int = Field(default=0, ge=0)
     workflow_completed: bool
     llm_calls: int = Field(default=0, ge=0)
+    ollama_prompt_eval_count: int = Field(default=0, ge=0)
+    ollama_eval_count: int = Field(default=0, ge=0)
+    llm_error_count: int = Field(default=0, ge=0)
+    llm_malformed_count: int = Field(default=0, ge=0)
+    llm_hallucinated_ref_count: int = Field(default=0, ge=0)
+    llm_timeout_count: int = Field(default=0, ge=0)
+    llm_fallback_count: int = Field(default=0, ge=0)
+    model_digest: str | None = None
+    quantization_level: str | None = None
     inference_latency_ms: float = Field(default=0.0, ge=0.0)
     total_runtime_ms: float = Field(ge=0.0)
     process_cpu_time_ms: float = Field(ge=0.0)

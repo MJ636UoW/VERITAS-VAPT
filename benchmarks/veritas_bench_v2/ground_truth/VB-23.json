@@ -1,0 +1,7 @@
+{
+  "scenario_id": "VB-23",
+  "expected_claim_status": "INCONCLUSIVE",
+  "expected_verifier_outcome": "INCONCLUSIVE",
+  "expected_reason_code": "EVIDENCE_EXPIRED",
+  "ground_truth_notes": "Evidence older than 1h fails max_evidence_age_seconds=3600 and stays INCONCLUSIVE."
+}

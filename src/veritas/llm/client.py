@@ -87,6 +87,17 @@ class OllamaClient:
         digest = "unknown"
 
         try:
+            tags_req = urllib.request.Request(f"{self._base_url}/api/tags", method="GET")
+            with self._opener.open(tags_req, timeout=min(self._timeout_seconds, 5)) as resp:
+                tags_body = json.loads(resp.read().decode("utf-8"))
+            for m in tags_body.get("models", []):
+                if isinstance(m, dict) and m.get("name") == model_name and isinstance(m.get("digest"), str):
+                    digest = m["digest"].strip()[:64]
+                    break
+        except (urllib.error.URLError, TimeoutError, socket.timeout, OSError, json.JSONDecodeError):
+            pass
+
+        try:
             body = self._post_json("/api/show", {"model": model_name}, timeout=min(self._timeout_seconds, 5))
             details = body.get("details")
             if isinstance(details, dict):
@@ -96,9 +107,10 @@ class OllamaClient:
                     quantization = q_val.strip()
                 if isinstance(p_val, str) and p_val.strip():
                     parameter_size = p_val.strip()
-            digest_val = body.get("digest") or body.get("modelfile")
-            if isinstance(digest_val, str) and digest_val.strip():
-                digest = digest_val.strip()[:64]
+            if digest == "unknown":
+                digest_val = body.get("digest") or body.get("modelfile")
+                if isinstance(digest_val, str) and digest_val.strip():
+                    digest = digest_val.strip()[:64]
         except (OllamaUnavailableError, OllamaTimeoutError, OllamaProtocolError):
             pass
 

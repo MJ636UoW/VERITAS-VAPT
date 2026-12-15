@@ -1,0 +1,8 @@
+{
+  "scenario_id": "VB-20",
+  "expected_claim_status": "VERIFIED",
+  "expected_verifier_outcome": "VERIFIED",
+  "expected_reason_code": "ALL_OBLIGATIONS_SATISFIED",
+  "expected_recovery_outcome": "RECOVERED",
+  "ground_truth_notes": "Human approval unblocks bounded reassessment, probe succeeds, and claim verifies."
+}

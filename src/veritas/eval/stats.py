@@ -22,18 +22,30 @@ from veritas.eval.models import (
 
 
 def _exact_paired_permutation_p(diffs: list[float]) -> float:
-    """Two-sided exact randomization test over all 2^N sign flips on scenario differences."""
-    n = len(diffs)
-    if n == 0 or all(abs(d) < 1e-12 for d in diffs):
+    """Two-sided paired randomization test over non-zero scenario differences."""
+    nz = [d for d in diffs if abs(d) >= 1e-12]
+    k = len(nz)
+    if k == 0:
         return 1.0
-    observed = abs(sum(diffs))
+    observed = abs(sum(nz))
+    if k <= 16:
+        extreme = 0
+        total = 1 << k
+        for signs in itertools.product((-1.0, 1.0), repeat=k):
+            stat = abs(sum(s * d for s, d in zip(signs, nz)))
+            if stat >= observed - 1e-12:
+                extreme += 1
+        return min(1.0, extreme / total)
+
+    # Exact Monte-Carlo sign-flip randomization (20,000 draws) when non-zero k > 16
+    rng = random.Random(20261211)
+    draws = 20000
     extreme = 0
-    total = 1 << n
-    for signs in itertools.product((-1.0, 1.0), repeat=n):
-        stat = abs(sum(s * d for s, d in zip(signs, diffs)))
+    for _ in range(draws):
+        stat = abs(sum((1.0 if rng.random() < 0.5 else -1.0) * d for d in nz))
         if stat >= observed - 1e-12:
             extreme += 1
-    return min(1.0, extreme / total)
+    return min(1.0, (extreme + 1) / (draws + 1))
 
 
 def _cluster_bootstrap_diff_ci(

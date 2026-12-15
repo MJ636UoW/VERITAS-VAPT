@@ -1,0 +1,14 @@
+services:
+  synthetic-lab:
+    build: .
+    ports:
+      - "127.0.0.1:8089:8089"
+    environment:
+      - LAB_PORT=8089
+    networks:
+      - isolated_lab_net
+
+networks:
+  isolated_lab_net:
+    driver: bridge
+    internal: true
