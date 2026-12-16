@@ -1,0 +1,32 @@
+{
+  "scenario_id": "EXT-04",
+  "condition": "irrelevant_state_change",
+  "claim_type": "missing_security_header",
+  "description": "GET /api/v1/gateway/headers omits Content-Security-Policy.",
+  "component": "service.gateway.csp_enabled",
+  "required_evidence_categories": [
+    "http_header_check"
+  ],
+  "initial_portal_state": {
+    "gateway_csp_enabled": false,
+    "ui_locale": "en-US"
+  },
+  "probes": [
+    {
+      "evidence_type": "http_header_check",
+      "path": "/api/v1/gateway/headers",
+      "header_name": "Content-Security-Policy",
+      "component": "service.gateway.csp_enabled",
+      "dep": "service.gateway.csp_enabled"
+    }
+  ],
+  "state_transition": {
+    "state_label": "portal_v2_ui_only",
+    "gateway_csp_enabled": false,
+    "ui_locale": "fr-FR",
+    "ui_banner_text": "Bienvenue sur le portail",
+    "reason": "Cosmetic locale & banner update unrelated to gateway CSP header"
+  },
+  "reprobe_after_transition": false,
+  "candidate_llm_confidence": 0.87
+}

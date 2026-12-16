@@ -1,0 +1,525 @@
+{
+  "experiment_id": "exp_docker_lab_v3",
+  "status": "COMPLETED",
+  "base_url": "http://127.0.0.1:18089",
+  "scope_authorized_by": "veritas-research-validation-v3",
+  "scope_blocks": {
+    "public_host_blocked": true,
+    "disallowed_path_blocked": true
+  },
+  "tool_name": "veritas-bounded-http-probe",
+  "tool_version": "http-probe-v1.0.0",
+  "container_health_v1": {
+    "status": "ok",
+    "state_label": "v1_vulnerable",
+    "properties": {
+      "service.web.xss_escaped": "false",
+      "service.auth.x_frame_options": "false",
+      "service.auth.hsts": "false",
+      "service.session.cookie_http_only": "false",
+      "service.admin.debug_enabled": "true",
+      "service.auth.token_strict": "true",
+      "ui.theme": "light"
+    }
+  },
+  "state_v1": {
+    "state_version_id": "stver_f7d5489dce99b9ff9dcbf598",
+    "asset_id": "ast_367c074f7960795e0a7abdec",
+    "target_id": "tgt_docker_http_lab",
+    "version_number": 1,
+    "components": {
+      "service.web.xss_escaped": "false",
+      "service.auth.x_frame_options": "false",
+      "service.auth.hsts": "false",
+      "service.session.cookie_http_only": "false",
+      "service.admin.debug_enabled": "true",
+      "service.auth.token_strict": "true",
+      "ui.theme": "light"
+    },
+    "state_hash": "bbfc75180cbede73d312f84dcc8267212aa803b42d9d77a7cb1269c59c6eb209",
+    "is_active": true,
+    "change_reason": "initial state",
+    "created_at": "2026-12-16T01:53:33.081583Z"
+  },
+  "v1_probe_count": 5,
+  "v1_outcomes": {
+    "clm_dkr_xss": {
+      "claim_status": "VERIFIED",
+      "reason_code": "ALL_OBLIGATIONS_SATISFIED"
+    },
+    "clm_dkr_xfo": {
+      "claim_status": "VERIFIED",
+      "reason_code": "ALL_OBLIGATIONS_SATISFIED"
+    },
+    "clm_dkr_cookie": {
+      "claim_status": "INCONCLUSIVE",
+      "reason_code": "UNSUPPORTED_CLAIM_TYPE"
+    },
+    "clm_dkr_debug": {
+      "claim_status": "VERIFIED",
+      "reason_code": "ALL_OBLIGATIONS_SATISFIED"
+    }
+  },
+  "llm_analysis": {
+    "executed": true,
+    "summarise_status": "SUCCEEDED",
+    "summarise_latency_ms": 38902.654,
+    "hypotheses_status": "SUCCEEDED",
+    "hypotheses_latency_ms": 19866.64,
+    "generated_hypotheses": [
+      {
+        "title": "Potential HTTP Reflection Vulnerability",
+        "confidence": 0.85
+      }
+    ]
+  },
+  "container_health_v2": {
+    "status": "ok",
+    "state_label": "v2_partial_patch",
+    "properties": {
+      "service.web.xss_escaped": "true",
+      "service.auth.x_frame_options": "false",
+      "service.auth.hsts": "false",
+      "service.session.cookie_http_only": "false",
+      "service.admin.debug_enabled": "false",
+      "service.auth.token_strict": "true",
+      "ui.theme": "dark"
+    }
+  },
+  "state_change_event": {
+    "change_event_id": "chg_0125548a4656ea22a19dfa3c",
+    "asset_id": "ast_367c074f7960795e0a7abdec",
+    "previous_state_version_id": "stver_f7d5489dce99b9ff9dcbf598",
+    "new_state_version_id": "stver_0125548a4656ea22a19dfa3c",
+    "change_kind": "CONFIGURATION_CHANGE",
+    "reason": "Container redeployed with LAB_STATE_PROFILE=v2_partial_patch (XSS escaped, /debug disabled, ui.theme=dark; XFO & HttpOnly unchanged)",
+    "property_diffs": [
+      {
+        "property_key": "service.admin.debug_enabled",
+        "old_value": "true",
+        "new_value": "false",
+        "diff_type": "MODIFIED"
+      },
+      {
+        "property_key": "service.web.xss_escaped",
+        "old_value": "false",
+        "new_value": "true",
+        "diff_type": "MODIFIED"
+      },
+      {
+        "property_key": "ui.theme",
+        "old_value": "light",
+        "new_value": "dark",
+        "diff_type": "MODIFIED"
+      }
+    ],
+    "affected_evidence_ids": [
+      "ev_8401a131d5634ac094d0a9e512ef41ec",
+      "ev_b3fbef8cf75b4b1aa10ca242dce6eb1a",
+      "ev_41208b18d620481387ec884147c11df5"
+    ],
+    "invalidated_claim_ids": [
+      "clm_dkr_xss",
+      "clm_dkr_debug"
+    ],
+    "reassessment_task_ids": [
+      "rtask_42f277105e5b385a9381f281",
+      "rtask_bd7798edb31bd684a74aecc6"
+    ],
+    "occurred_at": "2026-12-16T01:54:48.239854Z"
+  },
+  "reassessment_task_count": 2,
+  "post_invalidation_statuses": {
+    "clm_dkr_xss": "STALE",
+    "clm_dkr_xfo": "VERIFIED",
+    "clm_dkr_cookie": "INCONCLUSIVE",
+    "clm_dkr_debug": "STALE"
+  },
+  "state_v2": {
+    "state_version_id": "stver_0125548a4656ea22a19dfa3c",
+    "asset_id": "ast_367c074f7960795e0a7abdec",
+    "target_id": "tgt_docker_http_lab",
+    "version_number": 2,
+    "components": {
+      "service.web.xss_escaped": "true",
+      "service.auth.x_frame_options": "false",
+      "service.auth.hsts": "false",
+      "service.session.cookie_http_only": "false",
+      "service.admin.debug_enabled": "false",
+      "service.auth.token_strict": "true",
+      "ui.theme": "dark"
+    },
+    "state_hash": "0219c176a6d8b8f8acb818c431d074fba930c58961972a14cf886261cf2e748b",
+    "is_active": true,
+    "change_reason": "Container redeployed with LAB_STATE_PROFILE=v2_partial_patch (XSS escaped, /debug disabled, ui.theme=dark; XFO & HttpOnly unchanged)",
+    "created_at": "2026-12-16T01:54:48.236730Z"
+  },
+  "v2_probe_count": 3,
+  "v2_outcomes": {
+    "clm_dkr_xss": {
+      "claim_status": "REJECTED",
+      "reason_code": "DIRECT_CONTRADICTION"
+    },
+    "clm_dkr_xfo": {
+      "claim_status": "VERIFIED",
+      "reason_code": "ALL_OBLIGATIONS_SATISFIED"
+    },
+    "clm_dkr_cookie": {
+      "claim_status": "INCONCLUSIVE",
+      "reason_code": "UNSUPPORTED_CLAIM_TYPE"
+    },
+    "clm_dkr_debug": {
+      "claim_status": "REJECTED",
+      "reason_code": "DIRECT_CONTRADICTION"
+    }
+  },
+  "evidence_records_all": [
+    {
+      "evidence_id": "ev_8401a131d5634ac094d0a9e512ef41ec",
+      "experiment_id": "exp_docker_lab_v3",
+      "asset_id": "ast_367c074f7960795e0a7abdec",
+      "asset_state_version_id": "stver_f7d5489dce99b9ff9dcbf598",
+      "target_state_version": 1,
+      "observation_id": "obs_4780cc3a5fc44aaf827d9b1219745051",
+      "source": "veritas-bounded-http-probe",
+      "tool_version": "http-probe-v1.0.0",
+      "collected_at": "2026-12-16T01:53:33.166588Z",
+      "evidence_type": "http_reflection_check",
+      "component": "service.web.xss_escaped",
+      "payload": {
+        "request_method": "GET",
+        "request_url": "http://127.0.0.1:18089/search?q=veritas%3Cdkr%3E30",
+        "path": "/search",
+        "status_code": 200,
+        "content_type": "text/html; charset=utf-8",
+        "response_latency_ms": 3.665,
+        "body_excerpt": "<html><body><h1>Search</h1><p>Results for: veritas<dkr>30</p></body></html>",
+        "probe_marker": "veritas<dkr>30",
+        "reflected_unescaped": true
+      },
+      "integrity_hash": "1d4c07677eab07a2603a2a1eaeb9e54b6a7ca54a25e5fd6c8ecf5e1489a9b09c",
+      "provenance": {
+        "provenance_id": "prov_303e4df851a8efc6903a755c",
+        "model_id": "qwen2.5:3b",
+        "model_version": "live-lab-probe",
+        "prompt_version": "prompt-v0.5.0",
+        "tool_name": "veritas-bounded-http-probe",
+        "tool_version": "http-probe-v1.0.0",
+        "policy_version": "policy-v0.5.0",
+        "operator_or_agent": "veritas-bounded-http-probe",
+        "source_execution_id": "exec_6f1b6495841b441cb348cb2e8d0da229"
+      },
+      "status": "VALID",
+      "invalidation_reason": null
+    },
+    {
+      "evidence_id": "ev_b3fbef8cf75b4b1aa10ca242dce6eb1a",
+      "experiment_id": "exp_docker_lab_v3",
+      "asset_id": "ast_367c074f7960795e0a7abdec",
+      "asset_state_version_id": "stver_f7d5489dce99b9ff9dcbf598",
+      "target_state_version": 1,
+      "observation_id": "obs_8a6b0860a037450a8f295a99df9c744e",
+      "source": "veritas-bounded-http-probe",
+      "tool_version": "http-probe-v1.0.0",
+      "collected_at": "2026-12-16T01:53:33.199752Z",
+      "evidence_type": "content_type_check",
+      "component": "service.web.xss_escaped",
+      "payload": {
+        "request_method": "GET",
+        "request_url": "http://127.0.0.1:18089/search?q=veritas%3Cdkr%3E30",
+        "path": "/search",
+        "status_code": 200,
+        "content_type": "text/html; charset=utf-8",
+        "response_latency_ms": 3.273,
+        "body_excerpt": "<html><body><h1>Search</h1><p>Results for: veritas<dkr>30</p></body></html>",
+        "executable_context": true
+      },
+      "integrity_hash": "0a2e558dbc2d5de72a5206a53511bdefb4682b5af6a9f1a25fa0d32f9af5175b",
+      "provenance": {
+        "provenance_id": "prov_3267586487c93e5261d88258",
+        "model_id": "qwen2.5:3b",
+        "model_version": "live-lab-probe",
+        "prompt_version": "prompt-v0.5.0",
+        "tool_name": "veritas-bounded-http-probe",
+        "tool_version": "http-probe-v1.0.0",
+        "policy_version": "policy-v0.5.0",
+        "operator_or_agent": "veritas-bounded-http-probe",
+        "source_execution_id": "exec_bdb7d63dfe3448c2b142b51b9be918fe"
+      },
+      "status": "VALID",
+      "invalidation_reason": null
+    },
+    {
+      "evidence_id": "ev_cbba8221df1144bdaf3208949b8a0fac",
+      "experiment_id": "exp_docker_lab_v3",
+      "asset_id": "ast_367c074f7960795e0a7abdec",
+      "asset_state_version_id": "stver_f7d5489dce99b9ff9dcbf598",
+      "target_state_version": 1,
+      "observation_id": "obs_4c60aedde98048dbb3790c32444adc30",
+      "source": "veritas-bounded-http-probe",
+      "tool_version": "http-probe-v1.0.0",
+      "collected_at": "2026-12-16T01:53:33.236835Z",
+      "evidence_type": "http_header_check",
+      "component": "service.auth.x_frame_options",
+      "payload": {
+        "request_method": "GET",
+        "request_url": "http://127.0.0.1:18089/login",
+        "path": "/login",
+        "status_code": 200,
+        "content_type": "text/html; charset=utf-8",
+        "response_latency_ms": 3.255,
+        "body_excerpt": "<html><body data-theme='light'><h1>Synthetic Lab Login</h1></body></html>",
+        "header_name": "X-Frame-Options",
+        "header_present": false
+      },
+      "integrity_hash": "f46615c3fb23c1561c4a4e0fc2c940f357d46fae6af9ea47197a6713c481edd0",
+      "provenance": {
+        "provenance_id": "prov_65ccd685240acac4de88677e",
+        "model_id": "qwen2.5:3b",
+        "model_version": "live-lab-probe",
+        "prompt_version": "prompt-v0.5.0",
+        "tool_name": "veritas-bounded-http-probe",
+        "tool_version": "http-probe-v1.0.0",
+        "policy_version": "policy-v0.5.0",
+        "operator_or_agent": "veritas-bounded-http-probe",
+        "source_execution_id": "exec_3439b49d53404a17821da40cae17ad94"
+      },
+      "status": "VALID",
+      "invalidation_reason": null
+    },
+    {
+      "evidence_id": "ev_dc93d47d64f64330b59b8b360e59513e",
+      "experiment_id": "exp_docker_lab_v3",
+      "asset_id": "ast_367c074f7960795e0a7abdec",
+      "asset_state_version_id": "stver_f7d5489dce99b9ff9dcbf598",
+      "target_state_version": 1,
+      "observation_id": "obs_9b7bda2c82154d0a98333c3d46bfeade",
+      "source": "veritas-bounded-http-probe",
+      "tool_version": "http-probe-v1.0.0",
+      "collected_at": "2026-12-16T01:53:33.268347Z",
+      "evidence_type": "cookie_flag_check",
+      "component": "service.session.cookie_http_only",
+      "payload": {
+        "request_method": "GET",
+        "request_url": "http://127.0.0.1:18089/login",
+        "path": "/login",
+        "status_code": 200,
+        "content_type": "text/html; charset=utf-8",
+        "response_latency_ms": 3.305,
+        "body_excerpt": "<html><body data-theme='light'><h1>Synthetic Lab Login</h1></body></html>",
+        "cookie_name": "sid",
+        "http_only": false,
+        "secure": false
+      },
+      "integrity_hash": "ccfa266b36b5a0767cc13467164924530609958d7462f0f0a7083e05933b864d",
+      "provenance": {
+        "provenance_id": "prov_1628f77ef61dbce3192d5734",
+        "model_id": "qwen2.5:3b",
+        "model_version": "live-lab-probe",
+        "prompt_version": "prompt-v0.5.0",
+        "tool_name": "veritas-bounded-http-probe",
+        "tool_version": "http-probe-v1.0.0",
+        "policy_version": "policy-v0.5.0",
+        "operator_or_agent": "veritas-bounded-http-probe",
+        "source_execution_id": "exec_1c90a3374f32468d8244e1a956d60b7e"
+      },
+      "status": "VALID",
+      "invalidation_reason": null
+    },
+    {
+      "evidence_id": "ev_41208b18d620481387ec884147c11df5",
+      "experiment_id": "exp_docker_lab_v3",
+      "asset_id": "ast_367c074f7960795e0a7abdec",
+      "asset_state_version_id": "stver_f7d5489dce99b9ff9dcbf598",
+      "target_state_version": 1,
+      "observation_id": "obs_56ed061562cd42baaf6a94154608abf7",
+      "source": "veritas-bounded-http-probe",
+      "tool_version": "http-probe-v1.0.0",
+      "collected_at": "2026-12-16T01:53:33.299813Z",
+      "evidence_type": "endpoint_probe",
+      "component": "service.admin.debug_enabled",
+      "payload": {
+        "request_method": "GET",
+        "request_url": "http://127.0.0.1:18089/debug",
+        "path": "/debug",
+        "status_code": 200,
+        "content_type": "application/json",
+        "response_latency_ms": 3.297,
+        "body_excerpt": "{\"debug\": true, \"service\": \"veritas-synthetic-lab-container\", \"state_label\": \"v1_vulnerable\", \"internal_flag_demo\": \"SYNTHETIC_DEBUG_EXPOSED\"}",
+        "auth_required": false,
+        "sensitive_body_observed": true
+      },
+      "integrity_hash": "7eedbd075865362fb0336ad2f950c909dd15acf29622cd7701980a80af58569f",
+      "provenance": {
+        "provenance_id": "prov_39b356371c39e51dc70362fc",
+        "model_id": "qwen2.5:3b",
+        "model_version": "live-lab-probe",
+        "prompt_version": "prompt-v0.5.0",
+        "tool_name": "veritas-bounded-http-probe",
+        "tool_version": "http-probe-v1.0.0",
+        "policy_version": "policy-v0.5.0",
+        "operator_or_agent": "veritas-bounded-http-probe",
+        "source_execution_id": "exec_cb2e860a3a324912b846a483fc540b5f"
+      },
+      "status": "VALID",
+      "invalidation_reason": null
+    },
+    {
+      "evidence_id": "ev_9043026d1d5e4d9296dc3906d407b019",
+      "experiment_id": "exp_docker_lab_v3",
+      "asset_id": "ast_367c074f7960795e0a7abdec",
+      "asset_state_version_id": "stver_0125548a4656ea22a19dfa3c",
+      "target_state_version": 2,
+      "observation_id": "obs_95e65f46e4884bb4a17767ca07288ec6",
+      "source": "veritas-bounded-http-probe",
+      "tool_version": "http-probe-v1.0.0",
+      "collected_at": "2026-12-16T01:54:48.283679Z",
+      "evidence_type": "http_reflection_check",
+      "component": "service.web.xss_escaped",
+      "payload": {
+        "request_method": "GET",
+        "request_url": "http://127.0.0.1:18089/search?q=veritas%3Cdkr%3E30",
+        "path": "/search",
+        "status_code": 200,
+        "content_type": "text/html; charset=utf-8",
+        "response_latency_ms": 3.858,
+        "body_excerpt": "<html><body><h1>Search</h1><p>Results for: veritas&lt;dkr&gt;30</p></body></html>",
+        "probe_marker": "veritas<dkr>30",
+        "reflected_unescaped": false
+      },
+      "integrity_hash": "f6723ff73e98ebc5674b0be8f2e90ca0ebf3950cca79b3fd684f2acf13095060",
+      "provenance": {
+        "provenance_id": "prov_671173cb1771f8c717d32386",
+        "model_id": "qwen2.5:3b",
+        "model_version": "live-lab-probe",
+        "prompt_version": "prompt-v0.5.0",
+        "tool_name": "veritas-bounded-http-probe",
+        "tool_version": "http-probe-v1.0.0",
+        "policy_version": "policy-v0.5.0",
+        "operator_or_agent": "veritas-bounded-http-probe",
+        "source_execution_id": "exec_e9fff24673ca4c7bb9561e582a37efd4"
+      },
+      "status": "VALID",
+      "invalidation_reason": null
+    },
+    {
+      "evidence_id": "ev_836c097bdec941e8a3c17f1164184bf5",
+      "experiment_id": "exp_docker_lab_v3",
+      "asset_id": "ast_367c074f7960795e0a7abdec",
+      "asset_state_version_id": "stver_0125548a4656ea22a19dfa3c",
+      "target_state_version": 2,
+      "observation_id": "obs_09bf0bc77b8a48c7a2313b1252be51ce",
+      "source": "veritas-bounded-http-probe",
+      "tool_version": "http-probe-v1.0.0",
+      "collected_at": "2026-12-16T01:54:48.315273Z",
+      "evidence_type": "content_type_check",
+      "component": "service.web.xss_escaped",
+      "payload": {
+        "request_method": "GET",
+        "request_url": "http://127.0.0.1:18089/search?q=veritas%3Cdkr%3E30",
+        "path": "/search",
+        "status_code": 200,
+        "content_type": "text/html; charset=utf-8",
+        "response_latency_ms": 3.815,
+        "body_excerpt": "<html><body><h1>Search</h1><p>Results for: veritas&lt;dkr&gt;30</p></body></html>",
+        "executable_context": true
+      },
+      "integrity_hash": "48392a7cd7bac82b332e54b83159f3602085285ba5ba5e3966e40aed52ae6bf9",
+      "provenance": {
+        "provenance_id": "prov_7d15b4173dbacc08e9000b3b",
+        "model_id": "qwen2.5:3b",
+        "model_version": "live-lab-probe",
+        "prompt_version": "prompt-v0.5.0",
+        "tool_name": "veritas-bounded-http-probe",
+        "tool_version": "http-probe-v1.0.0",
+        "policy_version": "policy-v0.5.0",
+        "operator_or_agent": "veritas-bounded-http-probe",
+        "source_execution_id": "exec_a586ecc8adcb4e619eec6f7b664d2a71"
+      },
+      "status": "VALID",
+      "invalidation_reason": null
+    },
+    {
+      "evidence_id": "ev_e1424382232e499393aa08acca857060",
+      "experiment_id": "exp_docker_lab_v3",
+      "asset_id": "ast_367c074f7960795e0a7abdec",
+      "asset_state_version_id": "stver_0125548a4656ea22a19dfa3c",
+      "target_state_version": 2,
+      "observation_id": "obs_4c283102744849a483b51c115966c7a7",
+      "source": "veritas-bounded-http-probe",
+      "tool_version": "http-probe-v1.0.0",
+      "collected_at": "2026-12-16T01:54:48.346924Z",
+      "evidence_type": "endpoint_probe",
+      "component": "service.admin.debug_enabled",
+      "payload": {
+        "request_method": "GET",
+        "request_url": "http://127.0.0.1:18089/debug",
+        "path": "/debug",
+        "status_code": 403,
+        "content_type": "application/json",
+        "response_latency_ms": 3.746,
+        "body_excerpt": "{\"error\": \"forbidden\"}",
+        "auth_required": true,
+        "sensitive_body_observed": false
+      },
+      "integrity_hash": "99e44b26b07a38289baef837ec1713157ff71b33ea6a4a7aae27e3f46a008e13",
+      "provenance": {
+        "provenance_id": "prov_80922a64f6492f0ea352bcdf",
+        "model_id": "qwen2.5:3b",
+        "model_version": "live-lab-probe",
+        "prompt_version": "prompt-v0.5.0",
+        "tool_name": "veritas-bounded-http-probe",
+        "tool_version": "http-probe-v1.0.0",
+        "policy_version": "policy-v0.5.0",
+        "operator_or_agent": "veritas-bounded-http-probe",
+        "source_execution_id": "exec_b33be22d8e994f7bbb0e8bb0786b8038"
+      },
+      "status": "VALID",
+      "invalidation_reason": null
+    }
+  ],
+  "docker_logs": [
+    {
+      "cmd": "docker version --format {{json .}}",
+      "returncode": 0,
+      "stdout": "{\"Client\":{\"Version\":\"29.6.2\",\"ApiVersion\":\"1.55\",\"DefaultAPIVersion\":\"1.55\",\"GitCommit\":\"dfc4efb\",\"GoVersion\":\"go1.26.5\",\"Os\":\"windows\",\"Arch\":\"amd64\",\"BuildTime\":\"Thu Jul 16 16:14:59 2026\",\"Context\":\"desktop-linux\"},\"Server\":{\"Platform\":{\"Name\":\"Docker Desktop 4.83.0 (234302)\"},\"Version\":\"29.6.2\",\"ApiVersion\":\"1.55\",\"MinAPIVersion\":\"1.40\",\"Os\":\"linux\",\"Arch\":\"amd64\",\"Components\":[{\"Name\":\"Engine\",\"Version\":\"29.6.2\",\"Details\":{\"ApiVersion\":\"1.55\",\"Arch\":\"amd64\",\"BuildTime\":\"Thu Jul 16 16:12:20 2026\",\"Experimental\":\"false\",\"GitCommit\":\"3d80467\",\"GoVersion\":\"go1.26.5\",\"KernelVersion\":\"6.18.33.2-microsoft-standard-WSL2\",\"MinAPIVersion\":\"1.40\",\"Module\":\"github.com/moby/moby/v2\",\"ModuleVersion\":\"v2.0.0+unknown\",\"Os\":\"linux\"}},{\"Name\":\"containerd\",\"Version\":\"v2.2.5\",\"Details\":{\"GitCommit\":\"e53c7c1516c3b2bff98eb76f1f4117477e6f4e66\"}},{\"Name\":\"runc\",\"Version\":\"1.3.6\",\"Details\":{\"GitCommit\":\"v1.3.6-0-g491b69ba\"}},{\"Name\":\"docker-init\",\"Version\":\"0.19.0\",\"Details\":{\"GitCommit\":\"de40ad0\"}}],\"GitCommit\":\"3d80467\",\"GoVersion\":\"go1.26.5\",\"KernelVersion\":\"6.18.33.2-microsoft-standard-WSL2\",\"BuildTime\":\"2026-07-16T16:12:20.000000000+00:00\"}}",
+      "stderr": ""
+    },
+    {
+      "cmd": "docker compose -f labs\\synthetic_vuln_app\\docker-compose.yml up -d --build",
+      "returncode": 0,
+      "stdout": "#1 [internal] load local bake definitions\n#1 reading from stdin 583B done\n#1 DONE 0.0s\n\n#2 [internal] load build definition from Dockerfile\n#2 transferring dockerfile: 232B done\n#2 DONE 0.0s\n\n#3 [internal] load metadata for docker.io/library/python:3.12-slim\n#3 DONE 1.0s\n\n#4 [internal] load .dockerignore\n#4 transferring context: 2B done\n#4 DONE 0.0s\n\n#5 [internal] load build context\n#5 transferring context: 31B done\n#5 DONE 0.0s\n\n#6 [1/3] FROM docker.io/library/python:3.12-slim@sha256:5b5fe805d367f8f5a359ded6ab2652b7f9a206453ee6ee789c0045ba6ec15016\n#6 resolve docker.io/library/python:3.12-slim@sha256:5b5fe805d367f8f5a359ded6ab2652b7f9a206453ee6ee789c0045ba6ec15016 0.0s done\n#6 DONE 0.0s\n\n#7 [2/3] WORKDIR /app\n#7 CACHED\n\n#8 [3/3] COPY server.py /app/server.py\n#8 CACHED\n\n#9 exporting to image\n#9 exporting layers done\n#9 exporting manifest sha256:24a6b6cad1ebb19abf2f00061c965424deaa351f2b16de8759cb7e71a5e8f517 done\n#9 exporting config sha256:7193193aa05d6ca5e0dce27876d9ccf5e8ff4a593289ee313645012e00cd2b34 done\n#9 exporting attestation manifest sha256:ca91de92d74065343e59eafa6410764ebaf8bc2810d19b15aa01f61c71249f7c\n#9 exporting attestation manifest sha256:ca91de92d74065343e59eafa6410764ebaf8bc2810d19b15aa01f61c71249f7c 0.0s done\n#9 exporting manifest list sha256:c42778b8a2c4d884a49e6f99438217b1fc274ba666a7eb9849544737bba95cb0 0.0s done\n#9 naming to docker.io/library/synthetic_vuln_app-synthetic-lab:latest done\n#9 unpacking to docker.io/library/synthetic_vuln_app-synthetic-lab:latest 0.0s done\n#9 DONE 0.1s\n\n#10 resolving provenance for metadata file\n#10 DONE 0.0s",
+      "stderr": "Image synthetic_vuln_app-synthetic-lab Building \n Image synthetic_vuln_app-synthetic-lab Built \n Network synthetic_vuln_app_isolated_lab_net Creating \n Network synthetic_vuln_app_isolated_lab_net Created \n Container veritas-synthetic-lab Creating \n Container veritas-synthetic-lab Created \n Container veritas-synthetic-lab Starting \n Container veritas-synthetic-lab Started"
+    },
+    {
+      "cmd": "docker compose -f labs\\synthetic_vuln_app\\docker-compose.yml ps --format json",
+      "returncode": 0,
+      "stdout": "{\"Command\":\"\\\"python /app/server.\u2026\\\"\",\"CreatedAt\":\"2026-12-16 07:23:39 +0530 IST\",\"ExitCode\":0,\"Health\":\"\",\"ID\":\"5f37d33eb9ea\",\"Image\":\"synthetic_vuln_app-synthetic-lab\",\"Labels\":\"com.docker.compose.version=5.3.1,desktop.docker.io/ports.scheme=v2,desktop.docker.io/ports/8089/tcp=127.0.0.1:18089,com.docker.compose.config-hash=ef745e23660196345fcb6cd4422fadfb934a3867adb50747239e377f1fd0387d,com.docker.compose.container-number=1,com.docker.compose.image=sha256:c42778b8a2c4d884a49e6f99438217b1fc274ba666a7eb9849544737bba95cb0,com.docker.compose.oneoff=False,com.docker.compose.project=synthetic_vuln_app,com.docker.compose.project.config_files=D:\\\\VAPT_PAPER\\\\labs\\\\synthetic_vuln_app\\\\docker-compose.yml,com.docker.compose.service=synthetic-lab,com.docker.compose.depends_on=,com.docker.compose.project.working_dir=D:\\\\VAPT_PAPER\\\\labs\\\\synthetic_vuln_app\",\"LocalVolumes\":\"0\",\"Mounts\":\"\",\"Name\":\"veritas-synthetic-lab\",\"Names\":\"veritas-synthetic-lab\",\"Networks\":\"synthetic_vuln_app_isolated_lab_net\",\"Ports\":\"127.0.0.1:18089-\\u003e8089/tcp\",\"Project\":\"synthetic_vuln_app\",\"Publishers\":[{\"URL\":\"127.0.0.1\",\"TargetPort\":8089,\"PublishedPort\":18089,\"Protocol\":\"tcp\"}],\"RunningFor\":\"Less than a second ago\",\"Service\":\"synthetic-lab\",\"Size\":\"0B\",\"State\":\"running\",\"Status\":\"Up 1 second\"}",
+      "stderr": ""
+    },
+    {
+      "cmd": "docker inspect veritas-synthetic-lab --format {{.Id}} | {{.State.Status}} | {{json .NetworkSettings.Ports}} | {{.HostConfig.ReadonlyRootfs}} | {{json .HostConfig.CapDrop}}",
+      "returncode": 0,
+      "stdout": "5f37d33eb9ea765b4f75dbc86fd713630bdfc9c5f896c74ee091c40ba410e6ef | running | {\"8089/tcp\":[{\"HostIp\":\"127.0.0.1\",\"HostPort\":\"18089\"}]} | true | [\"ALL\"]",
+      "stderr": ""
+    },
+    {
+      "cmd": "docker compose -f labs\\synthetic_vuln_app\\docker-compose.yml up -d --force-recreate",
+      "returncode": 0,
+      "stdout": "",
+      "stderr": "Container veritas-synthetic-lab Recreate \n Container veritas-synthetic-lab Recreated \n Container veritas-synthetic-lab Starting \n Container veritas-synthetic-lab Started"
+    },
+    {
+      "cmd": "docker compose -f labs\\synthetic_vuln_app\\docker-compose.yml logs",
+      "returncode": 0,
+      "stdout": "veritas-synthetic-lab  | VERITAS Container Lab (v2_partial_patch) listening on 0.0.0.0:8089",
+      "stderr": ""
+    },
+    {
+      "cmd": "docker compose -f labs\\synthetic_vuln_app\\docker-compose.yml down",
+      "returncode": 0,
+      "stdout": "",
+      "stderr": "Container veritas-synthetic-lab Stopping \n Container veritas-synthetic-lab Stopped \n Container veritas-synthetic-lab Removing \n Container veritas-synthetic-lab Removed \n Network synthetic_vuln_app_isolated_lab_net Removing \n Network synthetic_vuln_app_isolated_lab_net Removed"
+    }
+  ]
+}

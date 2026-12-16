@@ -1,0 +1,27 @@
+{
+  "scenario_id": "EXT-02",
+  "condition": "missing_required_category",
+  "claim_type": "reflected_xss",
+  "description": "GET /api/v1/profile/render reflects bio without content_type_check recorded.",
+  "component": "service.profile.bio_escaped",
+  "required_evidence_categories": [
+    "http_reflection_check",
+    "content_type_check"
+  ],
+  "initial_portal_state": {
+    "bio_xss_escaped": false
+  },
+  "probes": [
+    {
+      "evidence_type": "http_reflection_check",
+      "path": "/api/v1/profile/render",
+      "query_param": "bio",
+      "probe_marker": "ext<xss>3",
+      "component": "service.profile.bio_escaped",
+      "dep": "service.profile.bio_escaped"
+    }
+  ],
+  "state_transition": null,
+  "reprobe_after_transition": false,
+  "candidate_llm_confidence": 0.9
+}

@@ -1,0 +1,28 @@
+{
+  "scenario_id": "EXT-05",
+  "condition": "relevant_state_change_reprobed",
+  "claim_type": "exposed_debug_endpoint",
+  "description": "GET /internal/metrics exposes internal runtime diagnostics.",
+  "component": "service.telemetry.metrics_exposed",
+  "required_evidence_categories": [
+    "endpoint_probe"
+  ],
+  "initial_portal_state": {
+    "internal_metrics_exposed": true
+  },
+  "probes": [
+    {
+      "evidence_type": "endpoint_probe",
+      "path": "/internal/metrics",
+      "component": "service.telemetry.metrics_exposed",
+      "dep": "service.telemetry.metrics_exposed"
+    }
+  ],
+  "state_transition": {
+    "state_label": "portal_v2_metrics_locked",
+    "internal_metrics_exposed": false,
+    "reason": "Disabled /internal/metrics public access (HTTP 403)"
+  },
+  "reprobe_after_transition": true,
+  "candidate_llm_confidence": 0.89
+}

@@ -1,0 +1,25 @@
+{
+  "scenario_id": "EXT-03",
+  "condition": "contradictory_evidence",
+  "claim_type": "insecure_cookie",
+  "description": "GET /api/v1/session/issue sets portal_token cookie missing security flags.",
+  "component": "service.session.cookie_hardened",
+  "required_evidence_categories": [
+    "cookie_flag_check"
+  ],
+  "initial_portal_state": {
+    "portal_cookie_hardened": true
+  },
+  "probes": [
+    {
+      "evidence_type": "cookie_flag_check",
+      "path": "/api/v1/session/issue",
+      "cookie_name": "portal_token",
+      "component": "service.session.cookie_hardened",
+      "dep": "service.session.cookie_hardened"
+    }
+  ],
+  "state_transition": null,
+  "reprobe_after_transition": false,
+  "candidate_llm_confidence": 0.84
+}

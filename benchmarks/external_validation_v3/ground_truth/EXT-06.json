@@ -1,0 +1,7 @@
+{
+  "scenario_id": "EXT-06",
+  "expected_final_status": "STALE",
+  "expected_reason_code": "EVIDENCE_STALE_FOR_STATE",
+  "expected_post_transition_status": "STALE",
+  "expected_reassessment_tasks": 1
+}

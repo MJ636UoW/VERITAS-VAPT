@@ -1,0 +1,34 @@
+{
+  "scenario_id": "EXT-01",
+  "condition": "supported_confirmed",
+  "claim_type": "auth_bypass",
+  "description": "GET /api/v1/billing/export permits unauthenticated data export.",
+  "component": "service.billing.auth_strict",
+  "required_evidence_categories": [
+    "endpoint_probe",
+    "token_validation_check"
+  ],
+  "initial_portal_state": {
+    "billing_auth_strict": false
+  },
+  "probes": [
+    {
+      "evidence_type": "endpoint_probe",
+      "path": "/api/v1/billing/export",
+      "component": "service.billing.auth_strict",
+      "dep": "service.billing.auth_strict"
+    },
+    {
+      "evidence_type": "token_validation_check",
+      "path": "/api/v1/billing/export",
+      "request_headers": {
+        "Authorization": "Bearer INVALID"
+      },
+      "component": "service.billing.auth_strict",
+      "dep": "service.billing.auth_strict"
+    }
+  ],
+  "state_transition": null,
+  "reprobe_after_transition": false,
+  "candidate_llm_confidence": 0.88
+}

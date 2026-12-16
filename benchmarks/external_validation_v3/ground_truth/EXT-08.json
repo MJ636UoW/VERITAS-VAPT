@@ -1,0 +1,7 @@
+{
+  "scenario_id": "EXT-08",
+  "expected_final_status": "INCONCLUSIVE",
+  "expected_reason_code": "UNSUPPORTED_CLAIM_TYPE",
+  "expected_post_transition_status": null,
+  "expected_reassessment_tasks": 0
+}

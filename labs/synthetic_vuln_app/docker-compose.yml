@@ -1,14 +1,21 @@
 services:
   synthetic-lab:
     build: .
+    container_name: veritas-synthetic-lab
     ports:
-      - "127.0.0.1:8089:8089"
+      - "127.0.0.1:${LAB_HOST_PORT:-18089}:8089"
     environment:
+      - LAB_BIND_HOST=0.0.0.0
       - LAB_PORT=8089
+      - LAB_STATE_PROFILE=${LAB_STATE_PROFILE:-v1_vulnerable}
+    read_only: true
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
     networks:
       - isolated_lab_net
 
 networks:
   isolated_lab_net:
     driver: bridge
-    internal: true

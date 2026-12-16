@@ -1,0 +1,7 @@
+{
+  "scenario_id": "EXT-07",
+  "expected_final_status": "REJECTED",
+  "expected_reason_code": "CROSS_ASSET_EVIDENCE",
+  "expected_post_transition_status": null,
+  "expected_reassessment_tasks": 0
+}

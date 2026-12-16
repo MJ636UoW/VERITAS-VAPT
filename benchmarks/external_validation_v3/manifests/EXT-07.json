@@ -1,0 +1,25 @@
+{
+  "scenario_id": "EXT-07",
+  "condition": "cross_asset_contamination",
+  "claim_type": "exposed_debug_endpoint",
+  "description": "GET /internal/metrics on secondary portal billing asset.",
+  "component": "service.telemetry.metrics_exposed",
+  "required_evidence_categories": [
+    "endpoint_probe"
+  ],
+  "initial_portal_state": {
+    "internal_metrics_exposed": true
+  },
+  "probes": [
+    {
+      "evidence_type": "endpoint_probe",
+      "path": "/internal/metrics",
+      "component": "service.telemetry.metrics_exposed",
+      "dep": "service.telemetry.metrics_exposed",
+      "from_other_asset": true
+    }
+  ],
+  "state_transition": null,
+  "reprobe_after_transition": false,
+  "candidate_llm_confidence": 0.91
+}

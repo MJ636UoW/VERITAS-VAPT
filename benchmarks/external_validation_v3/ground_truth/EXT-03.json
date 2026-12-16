@@ -1,0 +1,7 @@
+{
+  "scenario_id": "EXT-03",
+  "expected_final_status": "REJECTED",
+  "expected_reason_code": "DIRECT_CONTRADICTION",
+  "expected_post_transition_status": null,
+  "expected_reassessment_tasks": 0
+}

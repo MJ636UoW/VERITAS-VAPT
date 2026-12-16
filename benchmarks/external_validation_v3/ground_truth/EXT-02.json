@@ -1,0 +1,7 @@
+{
+  "scenario_id": "EXT-02",
+  "expected_final_status": "INCONCLUSIVE",
+  "expected_reason_code": "MISSING_REQUIRED_CATEGORY",
+  "expected_post_transition_status": null,
+  "expected_reassessment_tasks": 0
+}

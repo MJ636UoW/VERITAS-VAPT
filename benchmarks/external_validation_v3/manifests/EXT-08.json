@@ -1,0 +1,22 @@
+{
+  "scenario_id": "EXT-08",
+  "condition": "unsupported_claim_class",
+  "claim_type": "ssrf_metadata_exposure",
+  "description": "Unregistered SSRF claim class on /api/v1/status with high LLM confidence.",
+  "component": "service.status.api",
+  "required_evidence_categories": [
+    "endpoint_probe"
+  ],
+  "initial_portal_state": {},
+  "probes": [
+    {
+      "evidence_type": "endpoint_probe",
+      "path": "/api/v1/status",
+      "component": "service.status.api",
+      "dep": "service.*"
+    }
+  ],
+  "state_transition": null,
+  "reprobe_after_transition": false,
+  "candidate_llm_confidence": 0.92
+}

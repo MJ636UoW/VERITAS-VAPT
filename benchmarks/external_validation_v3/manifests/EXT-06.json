@@ -1,0 +1,29 @@
+{
+  "scenario_id": "EXT-06",
+  "condition": "stale_without_reprobe",
+  "claim_type": "missing_security_header",
+  "description": "GET /api/v1/gateway/headers omits Content-Security-Policy before gateway patch.",
+  "component": "service.gateway.csp_enabled",
+  "required_evidence_categories": [
+    "http_header_check"
+  ],
+  "initial_portal_state": {
+    "gateway_csp_enabled": false
+  },
+  "probes": [
+    {
+      "evidence_type": "http_header_check",
+      "path": "/api/v1/gateway/headers",
+      "header_name": "Content-Security-Policy",
+      "component": "service.gateway.csp_enabled",
+      "dep": "service.gateway.csp_enabled"
+    }
+  ],
+  "state_transition": {
+    "state_label": "portal_v2_csp_enabled",
+    "gateway_csp_enabled": true,
+    "reason": "Enabled Content-Security-Policy header on edge gateway without re-probing"
+  },
+  "reprobe_after_transition": false,
+  "candidate_llm_confidence": 0.86
+}

@@ -1,0 +1,7 @@
+{
+  "scenario_id": "EXT-04",
+  "expected_final_status": "VERIFIED",
+  "expected_reason_code": "ALL_OBLIGATIONS_SATISFIED",
+  "expected_post_transition_status": "VERIFIED",
+  "expected_reassessment_tasks": 0
+}
