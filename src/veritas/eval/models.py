@@ -21,6 +21,7 @@ class ConfigVariant(StrEnum):
     C = "C"
     D = "D"
     E = "E"
+    F = "F"
 
 
 class InferenceMode(StrEnum):

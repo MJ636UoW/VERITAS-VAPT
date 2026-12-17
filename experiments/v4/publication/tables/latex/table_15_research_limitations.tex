@@ -1,0 +1,19 @@
+\begin{table*}[t]
+\centering
+\small
+\caption{Summary of methodological limitations, construct validity bounds, and generalizability threats.}
+\label{tab:research_limitations}
+\begin{tabular}{lll}
+\toprule
+\textbf{Threat Category} & \textbf{Specific Limitation} & \textbf{Empirical / Code Evidence} \\
+\midrule
+Internal / Circularity & VERITAS-Bench scenarios developed alongside verifier rules & VB-01..VB-24 ground truth matches 100\% of verifier rules by construction \\
+AI Causality & LLM is advisory only in Configs C-E; no net accuracy delta vs F & Config E = Config F = 1.0000 M1/M2; E adds ~18.5s latency per run \\
+Probe Adapter Brittleness & BoundedHttpProbeRunner uses fixed synthetic payload markers & MUT-03 OWASP Mutillidae /passwords/accounts.txt rejected (1/8 failure) \\
+Limited Generalizability & Bounded GET HTTP checks on local labs; 6 claim types only & Unsupported SQLi error class cleanly abstains in MUT-08 \& DKR cookie \\
+Statistical Power & N=24 yields k=6 discordant pairs for D vs C and E vs D & Holm p = 0.0625 (> 0.05) on D vs C and E vs D despite 6/0 directional match \\
+Simulator vs Live Recovery & Recovery actions execute scripted callbacks in VB-09..21 & TaskExecutor returns preset bool; live system patch rollout unexecuted \\
+\bottomrule
+\end{tabular}
+\vspace{2pt}\par\footnotesize\textit{Notes:} Reported explicitly to ensure transparent academic peer review.
+\end{table*}

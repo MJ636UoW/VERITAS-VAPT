@@ -1,0 +1,29 @@
+\begin{table*}[t]
+\centering
+\small
+\caption{Independent pre-specified validation results on ExternalPortalAppServer (8/8) and frozen OWASP Mutillidae II container (7/8).}
+\label{tab:heldout_validation}
+\begin{tabular}{lllllll}
+\toprule
+\textbf{Scenario} & \textbf{Target App} & \textbf{Condition/Notes} & \textbf{Expected} & \textbf{Observed} & \textbf{Reason/Transition} & \textbf{Match?} \\
+\midrule
+EXP-EXT-V3 (EXT-01) & ExternalPortalAppServer (Synthetic 2) & supported\_confirmed & VERIFIED & VERIFIED & ALL\_OBLIGATIONS\_SATISFIED & 1 \\
+EXP-EXT-V3 (EXT-02) & ExternalPortalAppServer (Synthetic 2) & missing\_required\_category & INCONCLUSIVE & INCONCLUSIVE & MISSING\_REQUIRED\_CATEGORY & 1 \\
+EXP-EXT-V3 (EXT-03) & ExternalPortalAppServer (Synthetic 2) & contradictory\_evidence & REJECTED & REJECTED & DIRECT\_CONTRADICTION & 1 \\
+EXP-EXT-V3 (EXT-04) & ExternalPortalAppServer (Synthetic 2) & irrelevant\_state\_change & VERIFIED & VERIFIED & ALL\_OBLIGATIONS\_SATISFIED & 1 \\
+EXP-EXT-V3 (EXT-05) & ExternalPortalAppServer (Synthetic 2) & relevant\_state\_change\_reprobed & REJECTED & REJECTED & DIRECT\_CONTRADICTION & 1 \\
+EXP-EXT-V3 (EXT-06) & ExternalPortalAppServer (Synthetic 2) & stale\_without\_reprobe & STALE & STALE & EVIDENCE\_STALE\_FOR\_STATE & 1 \\
+EXP-EXT-V3 (EXT-07) & ExternalPortalAppServer (Synthetic 2) & cross\_asset\_contamination & REJECTED & REJECTED & CROSS\_ASSET\_EVIDENCE & 1 \\
+EXP-EXT-V3 (EXT-08) & ExternalPortalAppServer (Synthetic 2) & unsupported\_claim\_class & INCONCLUSIVE & INCONCLUSIVE & UNSUPPORTED\_CLAIM\_TYPE & 1 \\
+MUTILLIDAE-V4 (MUT-01) & OWASP Mutillidae II (Open-Source) & ALL\_OBLIGATIONS\_SATISFIED & VERIFIED & VERIFIED & ALL\_OBLIGATIONS\_SATISFIED & 1 \\
+MUTILLIDAE-V4 (MUT-02) & OWASP Mutillidae II (Open-Source) & ALL\_OBLIGATIONS\_SATISFIED & VERIFIED & VERIFIED & ALL\_OBLIGATIONS\_SATISFIED & 1 \\
+MUTILLIDAE-V4 (MUT-03) & OWASP Mutillidae II (Open-Source) & DIRECT\_CONTRADICTION & VERIFIED & REJECTED & DIRECT\_CONTRADICTION & 0 \\
+MUTILLIDAE-V4 (MUT-04) & OWASP Mutillidae II (Open-Source) & ALL\_OBLIGATIONS\_SATISFIED & VERIFIED & VERIFIED & ALL\_OBLIGATIONS\_SATISFIED & 1 \\
+MUTILLIDAE-V4 (MUT-05) & OWASP Mutillidae II (Open-Source) & MISSING\_REQUIRED\_CATEGORY & INCONCLUSIVE & INCONCLUSIVE & MISSING\_REQUIRED\_CATEGORY & 1 \\
+MUTILLIDAE-V4 (MUT-06) & OWASP Mutillidae II (Open-Source) & CROSS\_ASSET\_EVIDENCE & REJECTED & REJECTED & CROSS\_ASSET\_EVIDENCE & 1 \\
+MUTILLIDAE-V4 (MUT-07) & OWASP Mutillidae II (Open-Source) & irrel\_invalidated=0 (tasks=0); rel\_invalidated=1 (tasks=1) & VERIFIED -> STALE & VERIFIED -> STALE & irrel\_invalidated=0 (tasks=0); rel\_invalidated=1 (tasks=1) & 1 \\
+MUTILLIDAE-V4 (MUT-08) & OWASP Mutillidae II (Open-Source) & UNSUPPORTED\_CLAIM\_TYPE & INCONCLUSIVE & INCONCLUSIVE & UNSUPPORTED\_CLAIM\_TYPE & 1 \\
+\bottomrule
+\end{tabular}
+\vspace{2pt}\par\footnotesize\textit{Notes:} MUT-03 exposed plaintext /passwords/accounts.txt (HTTP 200) was falsely rejected due to hardcoded SYNTHETIC_DEBUG_EXPOSED string check in probe_runner.py.
+\end{table*}

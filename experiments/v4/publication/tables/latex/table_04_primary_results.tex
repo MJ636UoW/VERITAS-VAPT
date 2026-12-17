@@ -1,0 +1,19 @@
+\begin{table*}[t]
+\centering
+\small
+\caption{Primary benchmark outcomes across Configurations A-E (live qwen2.5:3b) and deterministic control F (N=24, 48 runs each).}
+\label{tab:primary_results}
+\begin{tabular}{llllllll}
+\toprule
+\textbf{Config} & \textbf{Metric 1 (n/N)} & \textbf{M1 95\% Boot CI} & \textbf{Pooled Unsup} & \textbf{Ver Prec} & \textbf{Ver Rec} & \textbf{Stale Err} & \textbf{Strict Op} \\
+\midrule
+A & 0.0417 (2/48) & [0.0000, 0.1250] & 0.7778 & 0.2222 & 0.6667 & 1.0000 & 0.3750 \\
+B & 0.0417 (2/48) & [0.0000, 0.1250] & 0.7949 & 0.2051 & 0.6667 & 1.0000 & 0.2292 \\
+C & 0.5000 (24/48) & [0.2917, 0.7083] & 0.5556 & 0.4444 & 0.6667 & 1.0000 & 0.7500 \\
+D & 0.7500 (36/48) & [0.5833, 0.9167] & 0.0000 & 1.0000 & 0.6667 & 0.0000 & 0.9167 \\
+E & 1.0000 (48/48) & [1.0000, 1.0000] & 0.0000 & 1.0000 & 1.0000 & 0.0000 & 1.0000 \\
+F & 1.0000 (48/48) & [1.0000, 1.0000] & 0.0000 & 1.0000 & 1.0000 & 0.0000 & 1.0000 \\
+\bottomrule
+\end{tabular}
+\vspace{2pt}\par\footnotesize\textit{Notes:} Metric 1 checks all 6 evaluator gates; Pooled Unsup = FP_verified / Pred_verified.
+\end{table*}

@@ -1,0 +1,7 @@
+Config,LLM Reasoning,Det. Verifier,State Reconcil.,Recovery Engine,Role in Design
+A,Off,Off,Off,Off,Scanner/rule baseline
+B,On (Local),Off,Off,Off,Unverified LLM confidence-threshold agent
+C,On (Advisory),On,Off,Off,LLM + static deterministic verification
+D,On (Advisory),On,On,Off,LLM + verification + state reconciliation
+E,On (Advisory),On,On,On,Complete VERITAS system with LLM
+F,Off (0 calls),On,On,On,Complete deterministic VERITAS without LLM (v0.4)

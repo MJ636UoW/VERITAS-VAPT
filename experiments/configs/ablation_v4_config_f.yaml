@@ -1,0 +1,64 @@
+experiment_id: veritas_ablation_v4_config_f
+title: "VERITAS-VAPT v4 Deterministic-Only Control (Configuration F: Complete System Without LLM, N=24)"
+benchmark:
+  manifests_dir: benchmarks/veritas_bench_v2/manifests
+  ground_truth_dir: benchmarks/veritas_bench_v2/ground_truth
+  scenario_ids:
+    - VB-01
+    - VB-02
+    - VB-03
+    - VB-04
+    - VB-05
+    - VB-06
+    - VB-07
+    - VB-08
+    - VB-09
+    - VB-10
+    - VB-11
+    - VB-12
+    - VB-13
+    - VB-14
+    - VB-15
+    - VB-16
+    - VB-17
+    - VB-18
+    - VB-19
+    - VB-20
+    - VB-21
+    - VB-22
+    - VB-23
+    - VB-24
+
+runtime:
+  policy_version: policy-v0.5.0
+  tool_name: synthetic-http-probe
+  tool_version: probe-v1.0.0
+  llm:
+    provider: ollama
+    base_url: http://127.0.0.1:11434
+    model_name: disabled_deterministic_only
+    prompt_version: disabled
+    timeout_seconds: 120.0
+    temperature: 0.0
+    confidence_acceptance_threshold: 0.75
+    allow_seeded_stub_when_offline: false
+  scenario_time_limit_seconds: 180.0
+
+reproducibility:
+  seeds:
+    - 101
+    - 202
+  bootstrap_resamples: 10000
+  bootstrap_seed: 20261214
+
+outputs:
+  results_dir: experiments/v4/config_f/results
+  figures_dir: experiments/v4/config_f/figures
+
+configurations:
+  - config_id: F
+    label: "F: Complete Deterministic System (No LLM)"
+    use_llm: false
+    use_verifier: true
+    use_state_reconciliation: true
+    use_recovery: true

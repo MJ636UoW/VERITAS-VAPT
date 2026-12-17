@@ -1,0 +1,152 @@
+[
+  {
+    "table_number": 1,
+    "title": "Framework Components and Responsibilities",
+    "csv_path": "experiments/v4/publication/tables/csv/table_01_framework_components.csv",
+    "latex_path": "experiments/v4/publication/tables/latex/table_01_framework_components.tex",
+    "source_data": "src/veritas_vapt/, src/veritas/",
+    "generating_script": "scripts/generate_v4_analysis_and_artifacts.py",
+    "caption": "Implemented VERITAS-VAPT architectural components, source locations, responsibilities, and LLM involvement.",
+    "notes": "Zero external API calls or arbitrary LLM shell execution permitted across any module."
+  },
+  {
+    "table_number": 2,
+    "title": "VERITAS-Bench v2 Categories",
+    "csv_path": "experiments/v4/publication/tables/csv/table_02_benchmark_categories.csv",
+    "latex_path": "experiments/v4/publication/tables/latex/table_02_benchmark_categories.tex",
+    "source_data": "benchmarks/veritas_bench_v2/manifests/",
+    "generating_script": "scripts/generate_v4_analysis_and_artifacts.py",
+    "caption": "Distribution of all 24 VERITAS-Bench v2 synthetic scenarios by epistemic test category.",
+    "notes": "Generated via scripts/generate_veritas_bench_v2.py (VB-01..VB-24)."
+  },
+  {
+    "table_number": 3,
+    "title": "Experimental Configurations A-F",
+    "csv_path": "experiments/v4/publication/tables/csv/table_03_experimental_configurations.csv",
+    "latex_path": "experiments/v4/publication/tables/latex/table_03_experimental_configurations.tex",
+    "source_data": "experiments/configs/",
+    "generating_script": "scripts/generate_v4_analysis_and_artifacts.py",
+    "caption": "Factorial ablation configurations A-F evaluated over identical benchmark scenarios and seeds (101, 202).",
+    "notes": "Configuration F isolates the deterministic epistemic engine from local Ollama inference."
+  },
+  {
+    "table_number": 4,
+    "title": "Primary Ablation Results (qwen2.5:3b A-E vs Config F)",
+    "csv_path": "experiments/v4/publication/tables/csv/table_04_primary_results.csv",
+    "latex_path": "experiments/v4/publication/tables/latex/table_04_primary_results.tex",
+    "source_data": "experiments/v2/results/raw_runs.jsonl, experiments/v4/config_f/results/raw_runs.jsonl",
+    "generating_script": "scripts/generate_v4_analysis_and_artifacts.py",
+    "caption": "Primary benchmark outcomes across Configurations A-E (live qwen2.5:3b) and deterministic control F (N=24, 48 runs each).",
+    "notes": "Metric 1 checks all 6 evaluator gates; Pooled Unsup = FP_verified / Pred_verified."
+  },
+  {
+    "table_number": 5,
+    "title": "Fair Claim-Status Exact Match Comparison",
+    "csv_path": "experiments/v4/publication/tables/csv/table_05_fair_claim_status_correctness.csv",
+    "latex_path": "experiments/v4/publication/tables/latex/table_05_fair_claim_status_correctness.tex",
+    "source_data": "experiments/v4/analysis/table_v4_2_claim_status_correctness.csv",
+    "generating_script": "scripts/generate_v4_analysis_and_artifacts.py",
+    "caption": "Fair comparison under Metric 1 (full benchmark exact match) vs Metric 2 (final primary & secondary claim status only).",
+    "notes": "Metric 2 removes framework-specific reason codes, reassessment counts, and recovery fields."
+  },
+  {
+    "table_number": 6,
+    "title": "Verification and Unsupported-Claim Metrics",
+    "csv_path": "experiments/v4/publication/tables/csv/table_06_verification_and_unsupported_metrics.csv",
+    "latex_path": "experiments/v4/publication/tables/latex/table_06_verification_and_unsupported_metrics.tex",
+    "source_data": "experiments/v2/results/config_summary.json, experiments/v4/config_f/results/raw_runs.jsonl",
+    "generating_script": "scripts/generate_v4_analysis_and_artifacts.py",
+    "caption": "Comparison of three unsupported-claim denominators alongside vulnerability-detection precision/recall.",
+    "notes": "Undet Promoted = rate of UNDETERMINED scenarios promoted to VERIFIED."
+  },
+  {
+    "table_number": 7,
+    "title": "Paired Scenario-Clustered Statistical Comparisons",
+    "csv_path": "experiments/v4/publication/tables/csv/table_07_paired_statistical_comparisons.csv",
+    "latex_path": "experiments/v4/publication/tables/latex/table_07_paired_statistical_comparisons.tex",
+    "source_data": "experiments/v4/analysis/paired_comparisons.csv",
+    "generating_script": "scripts/generate_v4_analysis_and_artifacts.py",
+    "caption": "Scenario-clustered paired randomization and bootstrap CIs (N=24) across Metric 1, Metric 2, and Strict Operational Success.",
+    "notes": "Distinguishes exhaustive 2^k enumeration (k<=16) from Monte Carlo sign-flip approximation (k>16)."
+  },
+  {
+    "table_number": 8,
+    "title": "State Reconciliation Outcomes Across All 24 Scenarios",
+    "csv_path": "experiments/v4/publication/tables/csv/table_08_state_reconciliation_results.csv",
+    "latex_path": "experiments/v4/publication/tables/latex/table_08_state_reconciliation_results.tex",
+    "source_data": "experiments/v4/analysis/STATE_RECONCILIATION_RESULTS.csv",
+    "generating_script": "scripts/generate_v4_analysis_and_artifacts.py",
+    "caption": "Deterministic property-dependency reconciliation metrics aggregated from Configs D, E, and F raw state_change events.",
+    "notes": "Unrelated UI change in VB-07 invalidates only ui.theme-dependent clm_vb07_ui while preserving SQLi primary claim."
+  },
+  {
+    "table_number": 9,
+    "title": "Dependency-Aware Recovery Validation",
+    "csv_path": "experiments/v4/publication/tables/csv/table_09_recovery_outcomes.csv",
+    "latex_path": "experiments/v4/publication/tables/latex/table_09_recovery_outcomes.tex",
+    "source_data": "experiments/v4/analysis/RECOVERY_VALIDATION_RESULTS.csv",
+    "generating_script": "scripts/generate_v4_analysis_and_artifacts.py",
+    "caption": "Recovery lifecycle outcomes across all 6 failure scenarios (VB-09, VB-17..VB-21; repeated identically across seeds 101, 202).",
+    "notes": "Success rates: 2/3 (66.7%) over attempted eligible; 2/5 (40.0%) over all ELIGIBLE scenarios; 2/6 (33.3%) overall. Simulated TaskExecutor."
+  },
+  {
+    "table_number": 10,
+    "title": "Local Model Comparison: qwen2.5:3b vs llama3.2:1b",
+    "csv_path": "experiments/v4/publication/tables/csv/table_10_local_model_comparison.csv",
+    "latex_path": "experiments/v4/publication/tables/latex/table_10_local_model_comparison.tex",
+    "source_data": "experiments/v2/results/live_llm_telemetry_summary.json, experiments/v3/model_llama32_1b/results/live_llm_telemetry_summary.json",
+    "generating_script": "scripts/generate_v4_analysis_and_artifacts.py",
+    "caption": "Comparison across two open-weight local model families kept as separate non-pooled populations (418 calls per model).",
+    "notes": "Configs C-E deterministic gates isolate verification accuracy from 3x higher LLM error rates on llama3.2:1b."
+  },
+  {
+    "table_number": 11,
+    "title": "Live Ollama Error Breakdown and Token Telemetry",
+    "csv_path": "experiments/v4/publication/tables/csv/table_11_llm_telemetry_and_errors.csv",
+    "latex_path": "experiments/v4/publication/tables/latex/table_11_llm_telemetry_and_errors.tex",
+    "source_data": "experiments/v2/results/, experiments/v3/replication/results/, experiments/v3/model_llama32_1b/results/",
+    "generating_script": "scripts/generate_v4_analysis_and_artifacts.py",
+    "caption": "Live Ollama error categorization (valid vs malformed JSON, hallucinated reference IDs, >120s timeouts) and token counts.",
+    "notes": "Telemetry reflects full raw run logs; GPU utilization counters unavailable when Ollama ran CPU fallback or nvidia-smi sampling returned 0."
+  },
+  {
+    "table_number": 12,
+    "title": "Configuration E (LLM+VERITAS) vs Configuration F (Deterministic VERITAS)",
+    "csv_path": "experiments/v4/publication/tables/csv/table_12_config_e_vs_f.csv",
+    "latex_path": "experiments/v4/publication/tables/latex/table_12_config_e_vs_f.tex",
+    "source_data": "experiments/v4/analysis/table_v4_4_e_vs_f_comparison.csv",
+    "generating_script": "scripts/generate_v4_analysis_and_artifacts.py",
+    "caption": "Direct comparison isolating LLM causal impact: E (all components + live qwen2.5:3b) vs F (deterministic only, 0 LLM calls).",
+    "notes": "Identical benchmark claims originate from manifests; LLM outputs in Configs C-E do not alter verification, state, or recovery decisions."
+  },
+  {
+    "table_number": 13,
+    "title": "Held-Out HTTP Validation (Synthetic Portal & OWASP Mutillidae II)",
+    "csv_path": "experiments/v4/publication/tables/csv/table_13_heldout_validation.csv",
+    "latex_path": "experiments/v4/publication/tables/latex/table_13_heldout_validation.tex",
+    "source_data": "experiments/v3/external_validation/external_validation_report.json, experiments/v4/heldout_mutillidae/heldout_mutillidae_report.json",
+    "generating_script": "scripts/generate_v4_analysis_and_artifacts.py",
+    "caption": "Independent pre-specified validation results on ExternalPortalAppServer (8/8) and frozen OWASP Mutillidae II container (7/8).",
+    "notes": "MUT-03 exposed plaintext /passwords/accounts.txt (HTTP 200) was falsely rejected due to hardcoded SYNTHETIC_DEBUG_EXPOSED string check in probe_runner.py."
+  },
+  {
+    "table_number": 14,
+    "title": "Runtime and Computational Overhead",
+    "csv_path": "experiments/v4/publication/tables/csv/table_14_runtime_overhead.csv",
+    "latex_path": "experiments/v4/publication/tables/latex/table_14_runtime_overhead.tex",
+    "source_data": "experiments/v2/results/raw_runs.jsonl, experiments/v3/model_llama32_1b/results/raw_runs.jsonl, experiments/v4/config_f/results/raw_runs.jsonl",
+    "generating_script": "scripts/generate_v4_analysis_and_artifacts.py",
+    "caption": "Execution wall-clock latency, inference overhead, and process CPU time across deterministic and live local LLM runs.",
+    "notes": "llama3.2:1b Config E mean wall time reflects 1 OS idle stall outlier (2,286,927 ms); median stays 14,709 ms."
+  },
+  {
+    "table_number": 15,
+    "title": "Research Limitations and Threats to Validity",
+    "csv_path": "experiments/v4/publication/tables/csv/table_15_research_limitations.csv",
+    "latex_path": "experiments/v4/publication/tables/latex/table_15_research_limitations.tex",
+    "source_data": "docs/v4/BENCHMARK_INDEPENDENCE_AUDIT.md, experiments/v4/heldout_mutillidae/heldout_mutillidae_report.json",
+    "generating_script": "scripts/generate_v4_analysis_and_artifacts.py",
+    "caption": "Summary of methodological limitations, construct validity bounds, and generalizability threats.",
+    "notes": "Reported explicitly to ensure transparent academic peer review."
+  }
+]

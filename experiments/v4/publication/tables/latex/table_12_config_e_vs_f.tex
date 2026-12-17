@@ -1,0 +1,23 @@
+\begin{table*}[t]
+\centering
+\small
+\caption{Direct comparison isolating LLM causal impact: E (all components + live qwen2.5:3b) vs F (deterministic only, 0 LLM calls).}
+\label{tab:config_e_vs_f}
+\begin{tabular}{llll}
+\toprule
+\textbf{Metric} & \textbf{Config E (qwen2.5:3b)} & \textbf{Config F (Deterministic)} & \textbf{E - F Delta} \\
+\midrule
+Metric 1: Full Benchmark Exact Match & 1.0 & 1.0 & 0.0 \\
+Metric 2: Fair Claim-Status Match & 1.0 & 1.0 & 0.0 \\
+Strict Operational Success & 1.0 & 1.0 & 0.0 \\
+Pooled Unsupported Verified Rate & 0.0 & 0.0 & 0.0 \\
+Verification Precision & 1.0 & 1.0 & 0.0 \\
+Verification Recall & 1.0 & 1.0 & 0.0 \\
+Stale Claim Error Rate & 0.0 & 0.0 & 0.0 \\
+Total LLM Calls (48 runs) & 130 & 0 & 130 \\
+Mean Runtime per Run (ms) & 18914.16 & 10.29 & 18903.87 \\
+Mean Inference Latency (ms) & 18527.53 & 0.0 & 18527.53 \\
+\bottomrule
+\end{tabular}
+\vspace{2pt}\par\footnotesize\textit{Notes:} Identical benchmark claims originate from manifests; LLM outputs in Configs C-E do not alter verification, state, or recovery decisions.
+\end{table*}

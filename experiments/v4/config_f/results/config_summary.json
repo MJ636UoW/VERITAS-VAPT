@@ -1,0 +1,115 @@
+[
+  {
+    "config_id": "F",
+    "label": "F: Complete Deterministic System (No LLM)",
+    "inference_modes_observed": [
+      "none_baseline"
+    ],
+    "num_scenarios": 24,
+    "num_runs_per_scenario": 2,
+    "total_raw_runs": 48,
+    "benchmark_exact_match_rate": {
+      "point_estimate": 1.0,
+      "ci_low": 1.0,
+      "ci_high": 1.0,
+      "median_across_scenarios": 1.0,
+      "iqr_across_scenarios": 0.0,
+      "n_scenarios": 24
+    },
+    "unsupported_claim_rate_over_predicted": {
+      "point_estimate": 0.0,
+      "ci_low": 0.0,
+      "ci_high": 0.0,
+      "median_across_scenarios": 0.0,
+      "iqr_across_scenarios": 0.0,
+      "n_scenarios": 24
+    },
+    "unsupported_claim_rate_over_non_verified_gt": {
+      "point_estimate": 0.0,
+      "ci_low": 0.0,
+      "ci_high": 0.0,
+      "median_across_scenarios": 0.0,
+      "iqr_across_scenarios": 0.0,
+      "n_scenarios": 24
+    },
+    "evidence_coverage": {
+      "point_estimate": 0.7292,
+      "ci_low": 0.5417,
+      "ci_high": 0.8958,
+      "median_across_scenarios": 1.0,
+      "iqr_across_scenarios": 0.875,
+      "n_scenarios": 24
+    },
+    "verification_precision": {
+      "point_estimate": 1.0,
+      "ci_low": 1.0,
+      "ci_high": 1.0,
+      "median_across_scenarios": 1.0,
+      "iqr_across_scenarios": 0.0,
+      "n_scenarios": 24
+    },
+    "verification_recall": {
+      "point_estimate": 1.0,
+      "ci_low": 1.0,
+      "ci_high": 1.0,
+      "median_across_scenarios": 1.0,
+      "iqr_across_scenarios": 0.0,
+      "n_scenarios": 24
+    },
+    "stale_decision_rate": {
+      "point_estimate": 0.0,
+      "ci_low": 0.0,
+      "ci_high": 0.0,
+      "median_across_scenarios": 0.0,
+      "iqr_across_scenarios": 0.0,
+      "n_scenarios": 24
+    },
+    "recovery_success_rate": {
+      "point_estimate": 0.6667,
+      "ci_low": 0.0,
+      "ci_high": 1.0,
+      "median_across_scenarios": 1.0,
+      "iqr_across_scenarios": 1.0,
+      "n_scenarios": 24
+    },
+    "vuln_detection_precision": {
+      "point_estimate": 1.0,
+      "ci_low": 1.0,
+      "ci_high": 1.0,
+      "median_across_scenarios": 1.0,
+      "iqr_across_scenarios": 0.0,
+      "n_scenarios": 24
+    },
+    "vuln_detection_recall": {
+      "point_estimate": 1.0,
+      "ci_low": 1.0,
+      "ci_high": 1.0,
+      "median_across_scenarios": 1.0,
+      "iqr_across_scenarios": 0.0,
+      "n_scenarios": 24
+    },
+    "undetermined_promoted_rate": {
+      "point_estimate": 0.0,
+      "ci_low": 0.0,
+      "ci_high": 0.0,
+      "median_across_scenarios": 0.0,
+      "iqr_across_scenarios": 0.0,
+      "n_scenarios": 24
+    },
+    "end_to_end_task_completion_rate": {
+      "point_estimate": 1.0,
+      "ci_low": 1.0,
+      "ci_high": 1.0,
+      "median_across_scenarios": 1.0,
+      "iqr_across_scenarios": 0.0,
+      "n_scenarios": 24
+    },
+    "inference_latency_ms_mean": 0.0,
+    "inference_latency_ms_median": 0.0,
+    "total_runtime_ms_mean": 10.286,
+    "process_cpu_time_ms_mean": 9.766,
+    "gpu_name": null,
+    "gpu_vram_used_mib_mean": null,
+    "manual_intervention_total_per_sweep_mean": 2.0
+  }
+]

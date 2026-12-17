@@ -18,3 +18,6 @@ data/*.db-wal
 logs/
 *.log
 .env
+*.zip
+VERITAS-VAPT-FINAL-PUBLICATION-EVIDENCE/
+manuscript_evidence/

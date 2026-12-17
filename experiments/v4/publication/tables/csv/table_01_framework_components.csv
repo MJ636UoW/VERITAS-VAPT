@@ -1,0 +1,9 @@
+Component,Module Path,Primary Responsibility,Uses LLM?
+Scope & Policy Guard,src/veritas_vapt/models.py,Enforce loopback/synthetic host isolation & policy invariants,No
+SQLite Persistence Store,src/veritas_vapt/storage.py,"Versioned target state, immutable evidence & audit logs",No
+Claim Verification Engine,src/veritas_vapt/lifecycle.py,9-check epistemic gate over evidence integrity/provenance/state,No
+Proof Obligation Registry,src/veritas_vapt/obligations.py,Per-vulnerability-class mandatory evidence category verification,No
+State Reconciliation Engine,src/veritas/state/engine.py,"PropertyDiff tracking, dependency matching & selective STALE",No
+Recovery Engine,src/veritas/recovery/engine.py,"Dependency traversal, eligibility classification & human approval",No
+Local Ollama Assistant,src/veritas/llm/assistant.py,"Advisory summarization, candidate hypotheses & ID-guard checks",Yes (Local)
+Bounded HTTP Probe Runner,src/veritas/lab/probe_runner.py,Allowlisted GET probes with SHA-256 provenance hashing,No

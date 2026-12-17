@@ -1,0 +1,16 @@
+\begin{table*}[t]
+\centering
+\small
+\caption{Live Ollama error categorization (valid vs malformed JSON, hallucinated reference IDs, >120s timeouts) and token counts.}
+\label{tab:llm_telemetry_and_errors}
+\begin{tabular}{lllllllllll}
+\toprule
+\textbf{Run Series} & \textbf{Digest Prefix} & \textbf{Size/Quant} & \textbf{Calls} & \textbf{Valid} & \textbf{Malformed} & \textbf{Halluc IDs} & \textbf{Timeouts} & \textbf{B-Fallbacks} & \textbf{E Prompt Tok} & \textbf{E Eval Tok} \\
+\midrule
+qwen2.5:3b (v0.2) & 357c53fb659c & 3.1B (Q4\_K\_M) & 418 & 374 & 0 & 44 & 0 & 11 & 28625 & 11853 \\
+qwen2.5:3b (v0.3 rep) & 357c53fb659c & 3.1B (Q4\_K\_M) & 418 & 379 & 1 & 37 & 1 & 12 & 28625 & 12019 \\
+llama3.2:1b (v0.3) & baf6a787fdff & 1.2B (Q8\_0) & 418 & 295 & 46 & 72 & 5 & 18 & 28729 & 12035 \\
+\bottomrule
+\end{tabular}
+\vspace{2pt}\par\footnotesize\textit{Notes:} Telemetry reflects full raw run logs; GPU utilization counters unavailable when Ollama ran CPU fallback or nvidia-smi sampling returned 0.
+\end{table*}

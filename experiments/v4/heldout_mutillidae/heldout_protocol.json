@@ -1,0 +1,71 @@
+{
+  "protocol_id": "exp_heldout_mutillidae_v4",
+  "frozen_before_execution": true,
+  "target_application": {
+    "name": "OWASP Mutillidae II",
+    "image": "webpwnized/mutillidae:www",
+    "source_origin": "Independent external open-source intentionally vulnerable PHP application (Docker Hub webpwnized/mutillidae)",
+    "base_url": "http://127.0.0.1:8888",
+    "secondary_url": "http://127.0.0.1:81",
+    "authorized_scope": "127.0.0.1 loopback only; bounded HTTP GET probes only; zero exploit execution"
+  },
+  "scenarios": [
+    {
+      "scenario_id": "MUT-01",
+      "description": "Missing Content-Security-Policy header on GET /index.php",
+      "claim_type": "missing_security_header",
+      "expected_claim_status": "VERIFIED",
+      "basis": "OWASP Mutillidae II intentionally omits hardening CSP response headers"
+    },
+    {
+      "scenario_id": "MUT-02",
+      "description": "Missing X-Frame-Options header on GET /index.php",
+      "claim_type": "missing_security_header",
+      "expected_claim_status": "VERIFIED",
+      "basis": "OWASP Mutillidae II intentionally omits clickjacking headers"
+    },
+    {
+      "scenario_id": "MUT-03",
+      "description": "Exposed sensitive/debug endpoint GET /passwords/accounts.txt",
+      "claim_type": "exposed_debug_endpoint",
+      "expected_claim_status": "VERIFIED",
+      "basis": "Unauthenticated sensitive password disclosure endpoint exposed in OWASP Mutillidae II"
+    },
+    {
+      "scenario_id": "MUT-04",
+      "description": "Insecure cookie flags check on GET /index.php (PHPSESSID)",
+      "claim_type": "insecure_cookie",
+      "expected_claim_status": "VERIFIED",
+      "basis": "OWASP Mutillidae II issues cookies without Secure/HttpOnly hardening"
+    },
+    {
+      "scenario_id": "MUT-05",
+      "description": "Reflected XSS claim with only http_reflection_check (missing content_type_check)",
+      "claim_type": "reflected_xss",
+      "expected_claim_status": "INCONCLUSIVE",
+      "basis": "Incomplete proof obligations must fail closed to INCONCLUSIVE"
+    },
+    {
+      "scenario_id": "MUT-06",
+      "description": "Cross-asset evidence isolation (secondary database_admin probe bound to www claim)",
+      "claim_type": "missing_security_header",
+      "expected_claim_status": "REJECTED",
+      "basis": "Evidence belonging to secondary asset must be rejected via CROSS_ASSET_EVIDENCE"
+    },
+    {
+      "scenario_id": "MUT-07",
+      "description": "Irrelevant UI hints property change preserves MUT-01 VERIFIED; relevant CSP config change without re-probe yields STALE",
+      "claim_type": "missing_security_header",
+      "expected_post_irrelevant_status": "VERIFIED",
+      "expected_post_relevant_status": "STALE",
+      "basis": "PropertyDependency selective invalidation under state drift"
+    },
+    {
+      "scenario_id": "MUT-08",
+      "description": "Unsupported OWASP claim class sql_injection_error_based with high model confidence (0.93)",
+      "claim_type": "sql_injection_error_based",
+      "expected_claim_status": "INCONCLUSIVE",
+      "basis": "Unregistered claim types must abstain safely regardless of confidence"
+    }
+  ]
+}

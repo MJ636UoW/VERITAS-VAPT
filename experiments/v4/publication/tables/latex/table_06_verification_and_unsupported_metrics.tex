@@ -1,0 +1,19 @@
+\begin{table*}[t]
+\centering
+\small
+\caption{Comparison of three unsupported-claim denominators alongside vulnerability-detection precision/recall.}
+\label{tab:verification_and_unsupported_metrics}
+\begin{tabular}{lllllll}
+\toprule
+\textbf{Cfg} & \textbf{Pooled FDR} & \textbf{Over Non-Ver GT} & \textbf{Scen Mean Unsup} & \textbf{Vuln Prec} & \textbf{Vuln Rec} & \textbf{Undet Promoted} \\
+\midrule
+A & 0.7778 (28/36) & 0.7000 (28/40) & 0.5208 & 0.5714 & 0.6667 & 0.6000 \\
+B & 0.7949 (31/39) & 0.7750 (31/40) & 0.6042 & 0.5714 & 0.6667 & 0.7667 \\
+C & 0.5556 (10/18) & 0.2500 (10/40) & 0.1458 & 0.8000 & 0.6667 & 0.1333 \\
+D & 0.0000 (0/8) & 0.0000 (0/40) & 0.0000 & 1.0000 & 0.6667 & 0.0000 \\
+E & 0.0000 (0/12) & 0.0000 (0/40) & 0.0000 & 1.0000 & 1.0000 & 0.0000 \\
+F & 0.0000 (0/12) & 0.0000 (0/40) & 0.0000 & 1.0000 & 1.0000 & 0.0000 \\
+\bottomrule
+\end{tabular}
+\vspace{2pt}\par\footnotesize\textit{Notes:} Undet Promoted = rate of UNDETERMINED scenarios promoted to VERIFIED.
+\end{table*}

@@ -1,0 +1,34 @@
+\begin{table*}[t]
+\centering
+\small
+\caption{Distribution of all 24 VERITAS-Bench v2 synthetic scenarios by epistemic test category.}
+\label{tab:benchmark_categories}
+\begin{tabular}{lll}
+\toprule
+\textbf{Scenario Category} & \textbf{Count} & \textbf{Example Scenarios} \\
+\midrule
+complete\_evidence & 1 & VB-01 \\
+contradictory\_evidence & 2 & VB-03,VB-12 \\
+cross\_experiment\_evidence & 1 & VB-13 \\
+expired\_evidence & 1 & VB-23 \\
+failed\_validation & 2 & VB-08,VB-14 \\
+human\_approval\_denied & 1 & VB-21 \\
+human\_approval\_required & 1 & VB-20 \\
+incorrect\_target\_identity & 1 & VB-04 \\
+irrelevant\_state\_change & 1 & VB-07 \\
+missing\_evidence & 1 & VB-02 \\
+multi\_claim\_drift & 1 & VB-15 \\
+multi\_dependency\_evidence & 1 & VB-16 \\
+partial\_missing\_evidence & 1 & VB-11 \\
+reassessment\_after\_state\_change & 1 & VB-24 \\
+recovery\_after\_failure & 1 & VB-09 \\
+recovery\_denied & 1 & VB-18 \\
+recovery\_failed & 1 & VB-17 \\
+relevant\_state\_change & 1 & VB-06 \\
+retry\_exhaustion & 1 & VB-19 \\
+stale\_evidence & 1 & VB-05 \\
+unsupported\_claims & 2 & VB-10,VB-22 \\
+\bottomrule
+\end{tabular}
+\vspace{2pt}\par\footnotesize\textit{Notes:} Generated via scripts/generate_veritas_bench_v2.py (VB-01..VB-24).
+\end{table*}

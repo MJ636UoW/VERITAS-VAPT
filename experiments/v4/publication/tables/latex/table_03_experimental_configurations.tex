@@ -1,0 +1,19 @@
+\begin{table*}[t]
+\centering
+\small
+\caption{Factorial ablation configurations A-F evaluated over identical benchmark scenarios and seeds (101, 202).}
+\label{tab:experimental_configurations}
+\begin{tabular}{llllll}
+\toprule
+\textbf{Config} & \textbf{LLM Reasoning} & \textbf{Det. Verifier} & \textbf{State Reconcil.} & \textbf{Recovery Engine} & \textbf{Role in Design} \\
+\midrule
+A & Off & Off & Off & Off & Scanner/rule baseline \\
+B & On (Local) & Off & Off & Off & Unverified LLM confidence-threshold agent \\
+C & On (Advisory) & On & Off & Off & LLM + static deterministic verification \\
+D & On (Advisory) & On & On & Off & LLM + verification + state reconciliation \\
+E & On (Advisory) & On & On & On & Complete VERITAS system with LLM \\
+F & Off (0 calls) & On & On & On & Complete deterministic VERITAS without LLM (v0.4) \\
+\bottomrule
+\end{tabular}
+\vspace{2pt}\par\footnotesize\textit{Notes:} Configuration F isolates the deterministic epistemic engine from local Ollama inference.
+\end{table*}

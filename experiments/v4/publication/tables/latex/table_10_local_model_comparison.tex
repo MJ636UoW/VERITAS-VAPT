@@ -1,0 +1,21 @@
+\begin{table*}[t]
+\centering
+\small
+\caption{Comparison across two open-weight local model families kept as separate non-pooled populations (418 calls per model).}
+\label{tab:local_model_comparison}
+\begin{tabular}{llllllll}
+\toprule
+\textbf{Model} & \textbf{Cfg} & \textbf{Calls} & \textbf{Errors} & \textbf{Metric 1} & \textbf{Pooled Unsup} & \textbf{Workflow Comp} & \textbf{Mean Inf (ms)} \\
+\midrule
+qwen2.5:3b (Q4\_K\_M) & B & 52 & 11 & 0.0417 & 0.7949 & 1.0000 & 9131.4 \\
+qwen2.5:3b (Q4\_K\_M) & C & 118 & 12 & 0.5000 & 0.5556 & 1.0000 & 16322.8 \\
+qwen2.5:3b (Q4\_K\_M) & D & 118 & 11 & 0.7500 & 0.0000 & 1.0000 & 16350.9 \\
+qwen2.5:3b (Q4\_K\_M) & E & 130 & 10 & 1.0000 & 0.0000 & 1.0000 & 18527.5 \\
+llama3.2:1b (Q8\_0) & B & 52 & 18 & 0.0208 & 0.8824 & 1.0000 & 7531.8 \\
+llama3.2:1b (Q8\_0) & C & 118 & 33 & 0.5000 & 0.5556 & 1.0000 & 13590.1 \\
+llama3.2:1b (Q8\_0) & D & 118 & 30 & 0.7500 & 0.0000 & 1.0000 & 15829.7 \\
+llama3.2:1b (Q8\_0) & E & 130 & 42 & 1.0000 & 0.0000 & 0.9792 & 66766.1 \\
+\bottomrule
+\end{tabular}
+\vspace{2pt}\par\footnotesize\textit{Notes:} Configs C-E deterministic gates isolate verification accuracy from 3x higher LLM error rates on llama3.2:1b.
+\end{table*}

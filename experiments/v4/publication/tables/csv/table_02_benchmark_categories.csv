@@ -1,0 +1,22 @@
+Scenario Category,Count,Example Scenarios
+complete_evidence,1,VB-01
+contradictory_evidence,2,"VB-03,VB-12"
+cross_experiment_evidence,1,VB-13
+expired_evidence,1,VB-23
+failed_validation,2,"VB-08,VB-14"
+human_approval_denied,1,VB-21
+human_approval_required,1,VB-20
+incorrect_target_identity,1,VB-04
+irrelevant_state_change,1,VB-07
+missing_evidence,1,VB-02
+multi_claim_drift,1,VB-15
+multi_dependency_evidence,1,VB-16
+partial_missing_evidence,1,VB-11
+reassessment_after_state_change,1,VB-24
+recovery_after_failure,1,VB-09
+recovery_denied,1,VB-18
+recovery_failed,1,VB-17
+relevant_state_change,1,VB-06
+retry_exhaustion,1,VB-19
+stale_evidence,1,VB-05
+unsupported_claims,2,"VB-10,VB-22"

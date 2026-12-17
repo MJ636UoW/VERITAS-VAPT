@@ -1,0 +1,20 @@
+\begin{table*}[t]
+\centering
+\small
+\caption{Execution wall-clock latency, inference overhead, and process CPU time across deterministic and live local LLM runs.}
+\label{tab:runtime_overhead}
+\begin{tabular}{lllllll}
+\toprule
+\textbf{Dataset} & \textbf{Cfg} & \textbf{LLM Calls} & \textbf{Mean Wall (ms)} & \textbf{Median Wall (ms)} & \textbf{Mean Inf (ms)} & \textbf{Mean CPU (ms)} \\
+\midrule
+v0.4\_config\_f & F & 0 & 10.29 & 8.78 & 0.0 & 9.77 \\
+v0.2\_qwen25\_3b & A & 0 & 4.32 & 3.98 & 0.0 & 3.91 \\
+v0.2\_qwen25\_3b & B & 52 & 9291.25 & 8510.08 & 9131.37 & 28.97 \\
+v0.2\_qwen25\_3b & C & 118 & 16664.04 & 16307.87 & 16322.8 & 53.39 \\
+v0.2\_qwen25\_3b & D & 118 & 16703.92 & 16677.06 & 16350.88 & 52.08 \\
+v0.2\_qwen25\_3b & E & 130 & 18914.16 & 18041.12 & 18527.53 & 65.1 \\
+v0.3\_llama32\_1b & E & 130 & 68151.86 & 16262.78 & 66766.11 & 89.84 \\
+\bottomrule
+\end{tabular}
+\vspace{2pt}\par\footnotesize\textit{Notes:} llama3.2:1b Config E mean wall time reflects 1 OS idle stall outlier (2,286,927 ms); median stays 14,709 ms.
+\end{table*}

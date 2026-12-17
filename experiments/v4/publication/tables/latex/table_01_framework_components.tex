@@ -1,0 +1,21 @@
+\begin{table*}[t]
+\centering
+\small
+\caption{Implemented VERITAS-VAPT architectural components, source locations, responsibilities, and LLM involvement.}
+\label{tab:framework_components}
+\begin{tabular}{llll}
+\toprule
+\textbf{Component} & \textbf{Module Path} & \textbf{Primary Responsibility} & \textbf{Uses LLM?} \\
+\midrule
+Scope \& Policy Guard & src/veritas\_vapt/models.py & Enforce loopback/synthetic host isolation \& policy invariants & No \\
+SQLite Persistence Store & src/veritas\_vapt/storage.py & Versioned target state, immutable evidence \& audit logs & No \\
+Claim Verification Engine & src/veritas\_vapt/lifecycle.py & 9-check epistemic gate over evidence integrity/provenance/state & No \\
+Proof Obligation Registry & src/veritas\_vapt/obligations.py & Per-vulnerability-class mandatory evidence category verification & No \\
+State Reconciliation Engine & src/veritas/state/engine.py & PropertyDiff tracking, dependency matching \& selective STALE & No \\
+Recovery Engine & src/veritas/recovery/engine.py & Dependency traversal, eligibility classification \& human approval & No \\
+Local Ollama Assistant & src/veritas/llm/assistant.py & Advisory summarization, candidate hypotheses \& ID-guard checks & Yes (Local) \\
+Bounded HTTP Probe Runner & src/veritas/lab/probe\_runner.py & Allowlisted GET probes with SHA-256 provenance hashing & No \\
+\bottomrule
+\end{tabular}
+\vspace{2pt}\par\footnotesize\textit{Notes:} Zero external API calls or arbitrary LLM shell execution permitted across any module.
+\end{table*}

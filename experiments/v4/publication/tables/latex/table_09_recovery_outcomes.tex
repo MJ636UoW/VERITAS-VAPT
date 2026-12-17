@@ -1,0 +1,19 @@
+\begin{table*}[t]
+\centering
+\small
+\caption{Recovery lifecycle outcomes across all 6 failure scenarios (VB-09, VB-17..VB-21; repeated identically across seeds 101, 202).}
+\label{tab:recovery_outcomes}
+\begin{tabular}{lllllll}
+\toprule
+\textbf{Scenario} & \textbf{Failure Category} & \textbf{Eligibility} & \textbf{Attempted?} & \textbf{Approval} & \textbf{Outcome} & \textbf{Final Claim} \\
+\midrule
+VB-09 & TRANSIENT\_PROBE\_ERROR & ELIGIBLE & 1 & NOT\_REQUIRED & RECOVERED & VERIFIED \\
+VB-17 & TRANSIENT\_PROBE\_ERROR & ELIGIBLE & 1 & NOT\_REQUIRED & RECOVERY\_FAILED & INCONCLUSIVE \\
+VB-18 & POLICY\_DENIED & INELIGIBLE\_POLICY\_DENIED & 0 & NOT\_REQUIRED & BLOCKED\_BY\_POLICY & INCONCLUSIVE \\
+VB-19 & TARGET\_UNREACHABLE & ELIGIBLE & 1 & NOT\_REQUIRED & DEFERRED\_INCONCLUSIVE & INCONCLUSIVE \\
+VB-20 & ASSET\_IDENTITY\_CHANGED & ELIGIBLE & 1 & APPROVED & RECOVERED & VERIFIED \\
+VB-21 & ASSET\_IDENTITY\_CHANGED & ELIGIBLE & 1 & DENIED & BLOCKED\_BY\_POLICY & INCONCLUSIVE \\
+\bottomrule
+\end{tabular}
+\vspace{2pt}\par\footnotesize\textit{Notes:} Success rates: 2/3 (66.7%) over attempted eligible; 2/5 (40.0%) over all ELIGIBLE scenarios; 2/6 (33.3%) overall. Simulated TaskExecutor.
+\end{table*}

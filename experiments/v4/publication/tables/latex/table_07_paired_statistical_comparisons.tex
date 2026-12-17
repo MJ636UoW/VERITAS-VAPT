@@ -1,0 +1,46 @@
+\begin{table*}[t]
+\centering
+\small
+\caption{Scenario-clustered paired randomization and bootstrap CIs (N=24) across Metric 1, Metric 2, and Strict Operational Success.}
+\label{tab:paired_statistical_comparisons}
+\begin{tabular}{llllllll}
+\toprule
+\textbf{Comparison} & \textbf{Metric} & \textbf{k} & \textbf{Mean Diff} & \textbf{95\% Boot CI} & \textbf{p\_raw} & \textbf{Holm p (m=6)} & \textbf{Test Method} \\
+\midrule
+E vs A (qwen2.5:3b) & metric1\_full\_exact\_match & 23 & 0.9583 & [0.8750, 1.0000] & 5e-05 & 0.0003 & monte\_carlo\_sign\_flip\_20000 \\
+E vs A (qwen2.5:3b) & metric2\_claim\_status\_match & 15 & 0.625 & [0.4167, 0.7917] & 6.1e-05 & 0.000305 & exhaustive\_sign\_flip\_2^15=32768 \\
+E vs A (qwen2.5:3b) & strict\_operational\_success & 15 & 0.625 & [0.4167, 0.7917] & 6.1e-05 & 0.000305 & exhaustive\_sign\_flip\_2^15=32768 \\
+E vs B (qwen2.5:3b) & metric1\_full\_exact\_match & 23 & 0.9583 & [0.8750, 1.0000] & 5e-05 & 0.0003 & monte\_carlo\_sign\_flip\_20000 \\
+E vs B (qwen2.5:3b) & metric2\_claim\_status\_match & 19 & 0.7708 & [0.6042, 0.9167] & 5e-05 & 0.0003 & monte\_carlo\_sign\_flip\_20000 \\
+E vs B (qwen2.5:3b) & strict\_operational\_success & 19 & 0.7708 & [0.6042, 0.9167] & 5e-05 & 0.0003 & monte\_carlo\_sign\_flip\_20000 \\
+E vs C (qwen2.5:3b) & metric1\_full\_exact\_match & 12 & 0.5 & [0.2917, 0.7083] & 0.000488 & 0.001952 & exhaustive\_sign\_flip\_2^12=4096 \\
+E vs C (qwen2.5:3b) & metric2\_claim\_status\_match & 6 & 0.25 & [0.0833, 0.4167] & 0.03125 & 0.09375 & exhaustive\_sign\_flip\_2^6=64 \\
+E vs C (qwen2.5:3b) & strict\_operational\_success & 6 & 0.25 & [0.0833, 0.4167] & 0.03125 & 0.09375 & exhaustive\_sign\_flip\_2^6=64 \\
+C vs B (qwen2.5:3b) & metric1\_full\_exact\_match & 11 & 0.4583 & [0.2500, 0.6667] & 0.000977 & 0.002931 & exhaustive\_sign\_flip\_2^11=2048 \\
+C vs B (qwen2.5:3b) & metric2\_claim\_status\_match & 13 & 0.5208 & [0.3333, 0.7083] & 0.000244 & 0.000976 & exhaustive\_sign\_flip\_2^13=8192 \\
+C vs B (qwen2.5:3b) & strict\_operational\_success & 13 & 0.5208 & [0.3333, 0.7083] & 0.000244 & 0.000976 & exhaustive\_sign\_flip\_2^13=8192 \\
+D vs C (qwen2.5:3b) & metric1\_full\_exact\_match & 6 & 0.25 & [0.0833, 0.4167] & 0.03125 & 0.0625 & exhaustive\_sign\_flip\_2^6=64 \\
+D vs C (qwen2.5:3b) & metric2\_claim\_status\_match & 4 & 0.1667 & [0.0417, 0.3333] & 0.125 & 0.25 & exhaustive\_sign\_flip\_2^4=16 \\
+D vs C (qwen2.5:3b) & strict\_operational\_success & 4 & 0.1667 & [0.0417, 0.3333] & 0.125 & 0.25 & exhaustive\_sign\_flip\_2^4=16 \\
+E vs D (qwen2.5:3b) & metric1\_full\_exact\_match & 6 & 0.25 & [0.0833, 0.4167] & 0.03125 & 0.0625 & exhaustive\_sign\_flip\_2^6=64 \\
+E vs D (qwen2.5:3b) & metric2\_claim\_status\_match & 2 & 0.0833 & [0.0000, 0.2083] & 0.5 & 0.5 & exhaustive\_sign\_flip\_2^2=4 \\
+E vs D (qwen2.5:3b) & strict\_operational\_success & 2 & 0.0833 & [0.0000, 0.2083] & 0.5 & 0.5 & exhaustive\_sign\_flip\_2^2=4 \\
+F vs A (deterministic) & metric1\_full\_exact\_match & 23 & 0.9583 & [0.8750, 1.0000] & 5e-05 &  & monte\_carlo\_sign\_flip\_20000 \\
+F vs A (deterministic) & metric2\_claim\_status\_match & 15 & 0.625 & [0.4167, 0.7917] & 6.1e-05 &  & exhaustive\_sign\_flip\_2^15=32768 \\
+F vs A (deterministic) & strict\_operational\_success & 15 & 0.625 & [0.4167, 0.7917] & 6.1e-05 &  & exhaustive\_sign\_flip\_2^15=32768 \\
+F vs B (deterministic vs qwen) & metric1\_full\_exact\_match & 23 & 0.9583 & [0.8750, 1.0000] & 5e-05 &  & monte\_carlo\_sign\_flip\_20000 \\
+F vs B (deterministic vs qwen) & metric2\_claim\_status\_match & 19 & 0.7708 & [0.6042, 0.9167] & 5e-05 &  & monte\_carlo\_sign\_flip\_20000 \\
+F vs B (deterministic vs qwen) & strict\_operational\_success & 19 & 0.7708 & [0.6042, 0.9167] & 5e-05 &  & monte\_carlo\_sign\_flip\_20000 \\
+E vs F (LLM+VERITAS vs Det-VERITAS) & metric1\_full\_exact\_match & 0 & 0.0 & [0.0000, 0.0000] & 1.0 &  & no\_non\_zero\_differences \\
+E vs F (LLM+VERITAS vs Det-VERITAS) & metric2\_claim\_status\_match & 0 & 0.0 & [0.0000, 0.0000] & 1.0 &  & no\_non\_zero\_differences \\
+E vs F (LLM+VERITAS vs Det-VERITAS) & strict\_operational\_success & 0 & 0.0 & [0.0000, 0.0000] & 1.0 &  & no\_non\_zero\_differences \\
+E vs B (llama3.2:1b) & metric1\_full\_exact\_match & 24 & 0.9792 & [0.9375, 1.0000] & 5e-05 &  & monte\_carlo\_sign\_flip\_20000 \\
+E vs B (llama3.2:1b) & metric2\_claim\_status\_match & 19 & 0.75 & [0.5833, 0.8958] & 5e-05 &  & monte\_carlo\_sign\_flip\_20000 \\
+E vs B (llama3.2:1b) & strict\_operational\_success & 19 & 0.7292 & [0.5625, 0.8750] & 5e-05 &  & monte\_carlo\_sign\_flip\_20000 \\
+E(llama) vs F(det) Strict Op & metric1\_full\_exact\_match & 0 & 0.0 & [0.0000, 0.0000] & 1.0 &  & no\_non\_zero\_differences \\
+E(llama) vs F(det) Strict Op & metric2\_claim\_status\_match & 0 & 0.0 & [0.0000, 0.0000] & 1.0 &  & no\_non\_zero\_differences \\
+E(llama) vs F(det) Strict Op & strict\_operational\_success & 1 & -0.0208 & [-0.0625, 0.0000] & 1.0 &  & exhaustive\_sign\_flip\_2^1=2 \\
+\bottomrule
+\end{tabular}
+\vspace{2pt}\par\footnotesize\textit{Notes:} Distinguishes exhaustive 2^k enumeration (k<=16) from Monte Carlo sign-flip approximation (k>16).
+\end{table*}

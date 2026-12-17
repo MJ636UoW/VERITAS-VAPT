@@ -1,0 +1,19 @@
+\begin{table*}[t]
+\centering
+\small
+\caption{Deterministic property-dependency reconciliation metrics aggregated from Configs D, E, and F raw state_change events.}
+\label{tab:state_reconciliation_results}
+\begin{tabular}{lll}
+\toprule
+\textbf{Metric} & \textbf{Count} & \textbf{Details} \\
+\midrule
+Total benchmark scenarios & 24 & VB-01..VB-24 (48 paired seed runs per full config) \\
+Scenarios with state change & 6 & VB-05, VB-06, VB-07, VB-15, VB-16, VB-24 \\
+Relevant component invalidations & 7 & clm\_vb05, clm\_vb06, clm\_vb07\_ui, clm\_vb15\_hdr/debug, clm\_vb16, clm\_vb24 \\
+Unrelated claims preserved under drift & 2 & VB-07 primary SQLi claim \& VB-16 cross-asset claim preserved \\
+Incorrectly invalidated / preserved stale & 0 & 0 / 0 across Configs D, E, and F \\
+Reassessment tasks created \& re-verified & 7 created & VB-06, VB-16, VB-24 re-verified; VB-05, VB-15 left STALE without re-probe \\
+\bottomrule
+\end{tabular}
+\vspace{2pt}\par\footnotesize\textit{Notes:} Unrelated UI change in VB-07 invalidates only ui.theme-dependent clm_vb07_ui while preserving SQLi primary claim.
+\end{table*}

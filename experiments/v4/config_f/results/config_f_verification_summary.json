@@ -1,0 +1,18 @@
+{
+  "experiment_id": "veritas_ablation_v4_config_f",
+  "total_runs": 48,
+  "total_llm_calls": 0,
+  "inference_modes_observed": [
+    "none_baseline"
+  ],
+  "benchmark_exact_match_rate": 1.0,
+  "unsupported_claim_rate_over_predicted": 0.0,
+  "verification_precision": 1.0,
+  "verification_recall": 1.0,
+  "stale_decision_rate": 0.0,
+  "recovery_success_rate": 0.6667,
+  "end_to_end_task_completion_rate": 1.0,
+  "total_runtime_ms_mean": 10.286,
+  "process_cpu_time_ms_mean": 9.766,
+  "manual_intervention_total_per_sweep_mean": 2.0
+}

@@ -1,0 +1,29 @@
+\begin{table*}[t]
+\centering
+\small
+\caption{Fair comparison under Metric 1 (full benchmark exact match) vs Metric 2 (final primary & secondary claim status only).}
+\label{tab:fair_claim_status_correctness}
+\begin{tabular}{llllll}
+\toprule
+\textbf{Dataset} & \textbf{Config} & \textbf{Metric 1 (Full)} & \textbf{Metric 2 (Claim Status)} & \textbf{M2 - M1} & \textbf{Metric 2 95\% CI} \\
+\midrule
+v0.2\_qwen25\_3b & A & 0.0417 & 0.375 & 0.3333 & [0.2083, 0.5833] \\
+v0.2\_qwen25\_3b & B & 0.0417 & 0.2292 & 0.1875 & [0.0833, 0.3958] \\
+v0.2\_qwen25\_3b & C & 0.5 & 0.75 & 0.25 & [0.5833, 0.9167] \\
+v0.2\_qwen25\_3b & D & 0.75 & 0.9167 & 0.1667 & [0.7917, 1.0000] \\
+v0.2\_qwen25\_3b & E & 1.0 & 1.0 & 0.0 & [1.0000, 1.0000] \\
+v0.3\_qwen25\_3b\_rep & A & 0.0417 & 0.375 & 0.3333 & [0.2083, 0.5833] \\
+v0.3\_qwen25\_3b\_rep & B & 0.0417 & 0.2292 & 0.1875 & [0.0833, 0.3958] \\
+v0.3\_qwen25\_3b\_rep & C & 0.5 & 0.75 & 0.25 & [0.5833, 0.9167] \\
+v0.3\_qwen25\_3b\_rep & D & 0.75 & 0.9167 & 0.1667 & [0.7917, 1.0000] \\
+v0.3\_qwen25\_3b\_rep & E & 1.0 & 1.0 & 0.0 & [1.0000, 1.0000] \\
+v0.3\_llama32\_1b & A & 0.0417 & 0.375 & 0.3333 & [0.2083, 0.5833] \\
+v0.3\_llama32\_1b & B & 0.0208 & 0.25 & 0.2292 & [0.1042, 0.4167] \\
+v0.3\_llama32\_1b & C & 0.5 & 0.75 & 0.25 & [0.5833, 0.9167] \\
+v0.3\_llama32\_1b & D & 0.75 & 0.9167 & 0.1667 & [0.7917, 1.0000] \\
+v0.3\_llama32\_1b & E & 1.0 & 1.0 & 0.0 & [1.0000, 1.0000] \\
+v0.4\_config\_f & F & 1.0 & 1.0 & 0.0 & [1.0000, 1.0000] \\
+\bottomrule
+\end{tabular}
+\vspace{2pt}\par\footnotesize\textit{Notes:} Metric 2 removes framework-specific reason codes, reassessment counts, and recovery fields.
+\end{table*}

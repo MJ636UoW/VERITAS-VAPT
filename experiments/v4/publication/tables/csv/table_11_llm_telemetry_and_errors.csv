@@ -1,0 +1,4 @@
+Run Series,Digest Prefix,Size/Quant,Calls,Valid,Malformed,Halluc IDs,Timeouts,B-Fallbacks,E Prompt Tok,E Eval Tok
+qwen2.5:3b (v0.2),357c53fb659c,3.1B (Q4_K_M),418,374,0,44,0,11,28625,11853
+qwen2.5:3b (v0.3 rep),357c53fb659c,3.1B (Q4_K_M),418,379,1,37,1,12,28625,12019
+llama3.2:1b (v0.3),baf6a787fdff,1.2B (Q8_0),418,295,46,72,5,18,28729,12035

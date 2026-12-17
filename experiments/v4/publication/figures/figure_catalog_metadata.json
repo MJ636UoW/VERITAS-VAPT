@@ -1,0 +1,87 @@
+[
+  {
+    "name": "fig01_architecture",
+    "pdf": "D:/VAPT_PAPER/experiments/v4/publication/figures/pdf/fig01_architecture.pdf",
+    "png": "D:/VAPT_PAPER/experiments/v4/publication/figures/png/fig01_architecture.png"
+  },
+  {
+    "name": "fig02_evidence_lifecycle",
+    "pdf": "D:/VAPT_PAPER/experiments/v4/publication/figures/pdf/fig02_evidence_lifecycle.pdf",
+    "png": "D:/VAPT_PAPER/experiments/v4/publication/figures/png/fig02_evidence_lifecycle.png"
+  },
+  {
+    "name": "fig03_state_reconciliation",
+    "pdf": "D:/VAPT_PAPER/experiments/v4/publication/figures/pdf/fig03_state_reconciliation.pdf",
+    "png": "D:/VAPT_PAPER/experiments/v4/publication/figures/png/fig03_state_reconciliation.png"
+  },
+  {
+    "name": "fig04_experimental_workflow",
+    "pdf": "D:/VAPT_PAPER/experiments/v4/publication/figures/pdf/fig04_experimental_workflow.pdf",
+    "png": "D:/VAPT_PAPER/experiments/v4/publication/figures/png/fig04_experimental_workflow.png"
+  },
+  {
+    "name": "fig05_benchmark_categories",
+    "pdf": "D:/VAPT_PAPER/experiments/v4/publication/figures/pdf/fig05_benchmark_categories.pdf",
+    "png": "D:/VAPT_PAPER/experiments/v4/publication/figures/png/fig05_benchmark_categories.png"
+  },
+  {
+    "name": "fig06_exact_match_af",
+    "pdf": "D:/VAPT_PAPER/experiments/v4/publication/figures/pdf/fig06_exact_match_af.pdf",
+    "png": "D:/VAPT_PAPER/experiments/v4/publication/figures/png/fig06_exact_match_af.png"
+  },
+  {
+    "name": "fig07_metric1_vs_metric2_af",
+    "pdf": "D:/VAPT_PAPER/experiments/v4/publication/figures/pdf/fig07_metric1_vs_metric2_af.pdf",
+    "png": "D:/VAPT_PAPER/experiments/v4/publication/figures/png/fig07_metric1_vs_metric2_af.png"
+  },
+  {
+    "name": "fig08_unsupported_claim_rate",
+    "pdf": "D:/VAPT_PAPER/experiments/v4/publication/figures/pdf/fig08_unsupported_claim_rate.pdf",
+    "png": "D:/VAPT_PAPER/experiments/v4/publication/figures/png/fig08_unsupported_claim_rate.png"
+  },
+  {
+    "name": "fig09_verification_prec_rec",
+    "pdf": "D:/VAPT_PAPER/experiments/v4/publication/figures/pdf/fig09_verification_prec_rec.pdf",
+    "png": "D:/VAPT_PAPER/experiments/v4/publication/figures/png/fig09_verification_prec_rec.png"
+  },
+  {
+    "name": "fig10_state_reconciliation",
+    "pdf": "D:/VAPT_PAPER/experiments/v4/publication/figures/pdf/fig10_state_reconciliation.pdf",
+    "png": "D:/VAPT_PAPER/experiments/v4/publication/figures/png/fig10_state_reconciliation.png"
+  },
+  {
+    "name": "fig11_recovery_outcomes",
+    "pdf": "D:/VAPT_PAPER/experiments/v4/publication/figures/pdf/fig11_recovery_outcomes.pdf",
+    "png": "D:/VAPT_PAPER/experiments/v4/publication/figures/png/fig11_recovery_outcomes.png"
+  },
+  {
+    "name": "fig12_qwen_vs_llama",
+    "pdf": "D:/VAPT_PAPER/experiments/v4/publication/figures/pdf/fig12_qwen_vs_llama.pdf",
+    "png": "D:/VAPT_PAPER/experiments/v4/publication/figures/png/fig12_qwen_vs_llama.png"
+  },
+  {
+    "name": "fig13_llm_error_distribution",
+    "pdf": "D:/VAPT_PAPER/experiments/v4/publication/figures/pdf/fig13_llm_error_distribution.pdf",
+    "png": "D:/VAPT_PAPER/experiments/v4/publication/figures/png/fig13_llm_error_distribution.png"
+  },
+  {
+    "name": "fig14_config_e_vs_f",
+    "pdf": "D:/VAPT_PAPER/experiments/v4/publication/figures/pdf/fig14_config_e_vs_f.pdf",
+    "png": "D:/VAPT_PAPER/experiments/v4/publication/figures/png/fig14_config_e_vs_f.png"
+  },
+  {
+    "name": "fig15_runtime_comparison",
+    "pdf": "D:/VAPT_PAPER/experiments/v4/publication/figures/pdf/fig15_runtime_comparison.pdf",
+    "png": "D:/VAPT_PAPER/experiments/v4/publication/figures/png/fig15_runtime_comparison.png"
+  },
+  {
+    "name": "fig16_heldout_validation",
+    "pdf": "D:/VAPT_PAPER/experiments/v4/publication/figures/pdf/fig16_heldout_validation.pdf",
+    "png": "D:/VAPT_PAPER/experiments/v4/publication/figures/png/fig16_heldout_validation.png"
+  },
+  {
+    "name": "fig17_effect_sizes_cis",
+    "pdf": "D:/VAPT_PAPER/experiments/v4/publication/figures/pdf/fig17_effect_sizes_cis.pdf",
+    "png": "D:/VAPT_PAPER/experiments/v4/publication/figures/png/fig17_effect_sizes_cis.png"
+  }
+]
