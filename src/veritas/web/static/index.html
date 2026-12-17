@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>VERITAS-VAPT | Research Showcase &amp; Evidence Explorer</title>
+  <link rel="stylesheet" href="/static/styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <div class="brand-badge">VV</div>
+        <div>
+          <h1>VERITAS-VAPT Research Showcase</h1>
+          <p class="subtitle">Evidence-Grounded Claim Verification, State Reconciliation &amp; Causal Audit (<code>v0.4-final-validation</code>)</p>
+        </div>
+      </div>
+      <div class="status-pills" id="header-pills">
+        <span class="pill pill-blue">Local Read-Only Explorer</span>
+        <span class="pill pill-green" id="pill-tests">Loading metrics...</span>
+      </div>
+    </div>
+    <nav class="tabbar" aria-label="Dashboard sections">
+      <button class="tab-btn active" data-tab="overview">Overview &amp; Claims</button>
+      <button class="tab-btn" data-tab="ablation">Ablation A–F &amp; Causal Audit</button>
+      <button class="tab-btn" data-tab="state">State &amp; Recovery</button>
+      <button class="tab-btn" data-tab="heldout">Held-Out &amp; LLM Models</button>
+      <button class="tab-btn" data-tab="artifacts">Figures (17) &amp; Tables (15)</button>
+    </nav>
+  </header>
+
+  <main class="container">
+    <section id="tab-overview" class="tab-panel active">
+      <div class="kpi-grid" id="kpi-grid"></div>
+
+      <div class="two-col">
+        <div class="card">
+          <div class="card-head">
+            <h2>Core Causal Finding: Config E (Live LLM) vs Config F (Det-Only)</h2>
+            <span class="tag tag-green">0.0000 Accuracy Delta</span>
+          </div>
+          <p class="muted">Direct comparison on all 24 VERITAS-Bench v2 scenarios (48 runs/config) proves verification accuracy originates deterministically; the local LLM in Configs C–E is strictly advisory.</p>
+          <div id="overview-ef-table"></div>
+        </div>
+
+        <div class="card">
+          <div class="card-head">
+            <h2>System Trust Architecture</h2>
+            <a class="link-btn" href="/figures/pdf/fig01_architecture.pdf" target="_blank" rel="noopener">Open Vector PDF</a>
+          </div>
+          <img class="preview-img clickable-fig" data-png="/figures/png/fig01_architecture.png" data-title="Figure 1: VERITAS-VAPT Software Architecture and Trust Boundaries" src="/figures/png/fig01_architecture.png" alt="VERITAS-VAPT Architecture Diagram" />
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-head">
+          <h2>Manuscript Claim-to-Evidence Matrix (<code>FINAL_CLAIM_TO_EVIDENCE.csv</code>)</h2>
+          <div class="pill-row" id="claim-counts"></div>
+        </div>
+        <div class="table-wrap" id="claims-table-wrap"></div>
+      </div>
+    </section>
+
+    <section id="tab-ablation" class="tab-panel">
+      <div class="card">
+        <div class="card-head">
+          <h2>Fair Baseline Comparison (Metric 1 vs Metric 2 vs Strict Operational Success)</h2>
+          <div class="controls">
+            <label for="dataset-select">Dataset Series:</label>
+            <select id="dataset-select">
+              <option value="v0.2_qwen25_3b">v0.2.0 Live qwen2.5:3b (N=24) + Config F</option>
+              <option value="v0.3_llama32_1b">v0.3.0 Live llama3.2:1b (N=24) + Config F</option>
+              <option value="v0.3_qwen25_3b_rep">v0.3.0 Replication qwen2.5:3b (N=24) + Config F</option>
+            </select>
+          </div>
+        </div>
+        <div id="ablation-svg-chart" class="svg-chart-box"></div>
+        <div class="table-wrap" id="baselines-table-wrap"></div>
+      </div>
+
+      <div class="card">
+        <div class="card-head">
+          <h2>Scenario-Clustered Paired Comparisons (Holm-Adjusted &amp; Test Method)</h2>
+          <span class="tag tag-amber">Distinguishes 2^k Exact vs 20k Monte Carlo</span>
+        </div>
+        <div class="table-wrap" id="paired-stats-wrap"></div>
+      </div>
+    </section>
+
+    <section id="tab-state" class="tab-panel">
+      <div class="two-col-asym">
+        <div class="card">
+          <div class="card-head">
+            <h2>State Reconciliation Across Target Drift (<code>VB-01..24</code>)</h2>
+            <span class="tag tag-green">0 Incorrect Invalidations</span>
+          </div>
+          <p class="muted">Property-dependency rules invalidate affected claims (e.g., <code>VB-05</code>, <code>VB-06</code>, <code>VB-15</code>) while preserving unrelated claims such as <code>VB-07</code> SQLi during UI theme changes.</p>
+          <div class="table-wrap" id="state-table-wrap"></div>
+        </div>
+        <div class="card">
+          <div class="card-head">
+            <h2>Recovery Validation (<code>VB-09, 17–21</code>)</h2>
+            <span class="tag tag-blue">Policy &amp; Approval Gated</span>
+          </div>
+          <div class="mini-stats">
+            <div><strong>2 / 3 (66.7%)</strong><span>Attempted Eligible</span></div>
+            <div><strong>2 / 5 (40.0%)</strong><span>All Predefined Eligible</span></div>
+            <div><strong>2 / 6 (33.3%)</strong><span>All Failure Scenarios</span></div>
+          </div>
+          <div class="table-wrap" id="recovery-table-wrap"></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="tab-heldout" class="tab-panel">
+      <div class="card">
+        <div class="card-head">
+          <h2>Held-Out OWASP Mutillidae II Container Validation (<code>127.0.0.1:8888</code>)</h2>
+          <span class="tag tag-amber" id="mut-badge">7 / 8 Matched (MUT-03 Exposed FN)</span>
+        </div>
+        <p class="muted">Evaluated frozen verifier &amp; HTTP probe rules against independent open-source OWASP Mutillidae II. Preserving <code>MUT-03</code> exposed plaintext <code>/passwords/accounts.txt</code> rejection caused by synthetic body-sentinel coupling.</p>
+        <div class="table-wrap" id="mutillidae-table-wrap"></div>
+      </div>
+
+      <div class="card">
+        <div class="card-head">
+          <h2>Second Unseen Portal (<code>EXP-EXT-V3</code>, Synthetic)</h2>
+          <span class="tag tag-green">8 / 8 vs 2 / 8 Baseline</span>
+        </div>
+        <p class="muted">Tested against unseen <code>ExternalPortalAppServer</code> routes (<code>/api/v1/billing/export</code>, <code>/internal/metrics</code>, etc.) without rule edits.</p>
+        <div class="table-wrap" id="external-table-wrap"></div>
+      </div>
+
+      <div class="card">
+        <div class="card-head">
+          <h2>Local Ollama Model Reliability &amp; Telemetry Comparison (418 Calls / Model Series)</h2>
+          <span class="tag tag-blue">CPU/Low-VRAM Local Execution</span>
+        </div>
+        <div class="table-wrap" id="llm-telemetry-wrap"></div>
+      </div>
+    </section>
+
+    <section id="tab-artifacts" class="tab-panel">
+      <div class="card">
+        <div class="card-head">
+          <h2>Publication Figures Gallery (17 Vector PDFs &amp; 300 DPI PNGs)</h2>
+          <span class="muted">Click any figure to enlarge</span>
+        </div>
+        <div class="figures-grid" id="figures-grid"></div>
+      </div>
+
+      <div class="card">
+        <div class="card-head">
+          <h2>Publication Tables Explorer (Tables 1–15)</h2>
+          <div class="controls">
+            <label for="table-select">Select Table:</label>
+            <select id="table-select"></select>
+          </div>
+        </div>
+        <p class="muted" id="table-caption"></p>
+        <div class="table-wrap" id="pub-table-wrap"></div>
+      </div>
+    </section>
+  </main>
+
+  <div id="lightbox" class="lightbox hidden" role="dialog" aria-modal="true">
+    <div class="lightbox-content">
+      <div class="lightbox-head">
+        <strong id="lightbox-title">Figure Preview</strong>
+        <div class="lightbox-actions">
+          <a id="lightbox-pdf" class="link-btn" href="#" target="_blank" rel="noopener">Open Vector PDF</a>
+          <button id="lightbox-close" class="close-btn" type="button">Close</button>
+        </div>
+      </div>
+      <img id="lightbox-img" src="" alt="Enlarged publication figure" />
+    </div>
+  </div>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>
