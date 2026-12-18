@@ -1,0 +1,158 @@
+{
+  "filename": "table_13_heldout_validation.csv",
+  "columns": [
+    "Scenario",
+    "Target App",
+    "Condition/Notes",
+    "Expected",
+    "Observed",
+    "Reason/Transition",
+    "Match?"
+  ],
+  "rows": [
+    {
+      "Scenario": "EXP-EXT-V3 (EXT-01)",
+      "Target App": "ExternalPortalAppServer (Synthetic 2)",
+      "Condition/Notes": "supported_confirmed",
+      "Expected": "VERIFIED",
+      "Observed": "VERIFIED",
+      "Reason/Transition": "ALL_OBLIGATIONS_SATISFIED",
+      "Match?": "1"
+    },
+    {
+      "Scenario": "EXP-EXT-V3 (EXT-02)",
+      "Target App": "ExternalPortalAppServer (Synthetic 2)",
+      "Condition/Notes": "missing_required_category",
+      "Expected": "INCONCLUSIVE",
+      "Observed": "INCONCLUSIVE",
+      "Reason/Transition": "MISSING_REQUIRED_CATEGORY",
+      "Match?": "1"
+    },
+    {
+      "Scenario": "EXP-EXT-V3 (EXT-03)",
+      "Target App": "ExternalPortalAppServer (Synthetic 2)",
+      "Condition/Notes": "contradictory_evidence",
+      "Expected": "REJECTED",
+      "Observed": "REJECTED",
+      "Reason/Transition": "DIRECT_CONTRADICTION",
+      "Match?": "1"
+    },
+    {
+      "Scenario": "EXP-EXT-V3 (EXT-04)",
+      "Target App": "ExternalPortalAppServer (Synthetic 2)",
+      "Condition/Notes": "irrelevant_state_change",
+      "Expected": "VERIFIED",
+      "Observed": "VERIFIED",
+      "Reason/Transition": "ALL_OBLIGATIONS_SATISFIED",
+      "Match?": "1"
+    },
+    {
+      "Scenario": "EXP-EXT-V3 (EXT-05)",
+      "Target App": "ExternalPortalAppServer (Synthetic 2)",
+      "Condition/Notes": "relevant_state_change_reprobed",
+      "Expected": "REJECTED",
+      "Observed": "REJECTED",
+      "Reason/Transition": "DIRECT_CONTRADICTION",
+      "Match?": "1"
+    },
+    {
+      "Scenario": "EXP-EXT-V3 (EXT-06)",
+      "Target App": "ExternalPortalAppServer (Synthetic 2)",
+      "Condition/Notes": "stale_without_reprobe",
+      "Expected": "STALE",
+      "Observed": "STALE",
+      "Reason/Transition": "EVIDENCE_STALE_FOR_STATE",
+      "Match?": "1"
+    },
+    {
+      "Scenario": "EXP-EXT-V3 (EXT-07)",
+      "Target App": "ExternalPortalAppServer (Synthetic 2)",
+      "Condition/Notes": "cross_asset_contamination",
+      "Expected": "REJECTED",
+      "Observed": "REJECTED",
+      "Reason/Transition": "CROSS_ASSET_EVIDENCE",
+      "Match?": "1"
+    },
+    {
+      "Scenario": "EXP-EXT-V3 (EXT-08)",
+      "Target App": "ExternalPortalAppServer (Synthetic 2)",
+      "Condition/Notes": "unsupported_claim_class",
+      "Expected": "INCONCLUSIVE",
+      "Observed": "INCONCLUSIVE",
+      "Reason/Transition": "UNSUPPORTED_CLAIM_TYPE",
+      "Match?": "1"
+    },
+    {
+      "Scenario": "MUTILLIDAE-V4 (MUT-01)",
+      "Target App": "OWASP Mutillidae II (Open-Source)",
+      "Condition/Notes": "ALL_OBLIGATIONS_SATISFIED",
+      "Expected": "VERIFIED",
+      "Observed": "VERIFIED",
+      "Reason/Transition": "ALL_OBLIGATIONS_SATISFIED",
+      "Match?": "1"
+    },
+    {
+      "Scenario": "MUTILLIDAE-V4 (MUT-02)",
+      "Target App": "OWASP Mutillidae II (Open-Source)",
+      "Condition/Notes": "ALL_OBLIGATIONS_SATISFIED",
+      "Expected": "VERIFIED",
+      "Observed": "VERIFIED",
+      "Reason/Transition": "ALL_OBLIGATIONS_SATISFIED",
+      "Match?": "1"
+    },
+    {
+      "Scenario": "MUTILLIDAE-V4 (MUT-03)",
+      "Target App": "OWASP Mutillidae II (Open-Source)",
+      "Condition/Notes": "DIRECT_CONTRADICTION",
+      "Expected": "VERIFIED",
+      "Observed": "REJECTED",
+      "Reason/Transition": "DIRECT_CONTRADICTION",
+      "Match?": "0"
+    },
+    {
+      "Scenario": "MUTILLIDAE-V4 (MUT-04)",
+      "Target App": "OWASP Mutillidae II (Open-Source)",
+      "Condition/Notes": "ALL_OBLIGATIONS_SATISFIED",
+      "Expected": "VERIFIED",
+      "Observed": "VERIFIED",
+      "Reason/Transition": "ALL_OBLIGATIONS_SATISFIED",
+      "Match?": "1"
+    },
+    {
+      "Scenario": "MUTILLIDAE-V4 (MUT-05)",
+      "Target App": "OWASP Mutillidae II (Open-Source)",
+      "Condition/Notes": "MISSING_REQUIRED_CATEGORY",
+      "Expected": "INCONCLUSIVE",
+      "Observed": "INCONCLUSIVE",
+      "Reason/Transition": "MISSING_REQUIRED_CATEGORY",
+      "Match?": "1"
+    },
+    {
+      "Scenario": "MUTILLIDAE-V4 (MUT-06)",
+      "Target App": "OWASP Mutillidae II (Open-Source)",
+      "Condition/Notes": "CROSS_ASSET_EVIDENCE",
+      "Expected": "REJECTED",
+      "Observed": "REJECTED",
+      "Reason/Transition": "CROSS_ASSET_EVIDENCE",
+      "Match?": "1"
+    },
+    {
+      "Scenario": "MUTILLIDAE-V4 (MUT-07)",
+      "Target App": "OWASP Mutillidae II (Open-Source)",
+      "Condition/Notes": "irrel_invalidated=0 (tasks=0); rel_invalidated=1 (tasks=1)",
+      "Expected": "VERIFIED -> STALE",
+      "Observed": "VERIFIED -> STALE",
+      "Reason/Transition": "irrel_invalidated=0 (tasks=0); rel_invalidated=1 (tasks=1)",
+      "Match?": "1"
+    },
+    {
+      "Scenario": "MUTILLIDAE-V4 (MUT-08)",
+      "Target App": "OWASP Mutillidae II (Open-Source)",
+      "Condition/Notes": "UNSUPPORTED_CLAIM_TYPE",
+      "Expected": "INCONCLUSIVE",
+      "Observed": "INCONCLUSIVE",
+      "Reason/Transition": "UNSUPPORTED_CLAIM_TYPE",
+      "Match?": "1"
+    }
+  ]
+}

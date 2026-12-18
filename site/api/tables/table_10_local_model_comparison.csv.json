@@ -1,0 +1,95 @@
+{
+  "filename": "table_10_local_model_comparison.csv",
+  "columns": [
+    "Model",
+    "Cfg",
+    "Calls",
+    "Errors",
+    "Metric 1",
+    "Pooled Unsup",
+    "Workflow Comp",
+    "Mean Inf (ms)"
+  ],
+  "rows": [
+    {
+      "Model": "qwen2.5:3b (Q4_K_M)",
+      "Cfg": "B",
+      "Calls": "52",
+      "Errors": "11",
+      "Metric 1": "0.0417",
+      "Pooled Unsup": "0.7949",
+      "Workflow Comp": "1.0000",
+      "Mean Inf (ms)": "9131.4"
+    },
+    {
+      "Model": "qwen2.5:3b (Q4_K_M)",
+      "Cfg": "C",
+      "Calls": "118",
+      "Errors": "12",
+      "Metric 1": "0.5000",
+      "Pooled Unsup": "0.5556",
+      "Workflow Comp": "1.0000",
+      "Mean Inf (ms)": "16322.8"
+    },
+    {
+      "Model": "qwen2.5:3b (Q4_K_M)",
+      "Cfg": "D",
+      "Calls": "118",
+      "Errors": "11",
+      "Metric 1": "0.7500",
+      "Pooled Unsup": "0.0000",
+      "Workflow Comp": "1.0000",
+      "Mean Inf (ms)": "16350.9"
+    },
+    {
+      "Model": "qwen2.5:3b (Q4_K_M)",
+      "Cfg": "E",
+      "Calls": "130",
+      "Errors": "10",
+      "Metric 1": "1.0000",
+      "Pooled Unsup": "0.0000",
+      "Workflow Comp": "1.0000",
+      "Mean Inf (ms)": "18527.5"
+    },
+    {
+      "Model": "llama3.2:1b (Q8_0)",
+      "Cfg": "B",
+      "Calls": "52",
+      "Errors": "18",
+      "Metric 1": "0.0208",
+      "Pooled Unsup": "0.8824",
+      "Workflow Comp": "1.0000",
+      "Mean Inf (ms)": "7531.8"
+    },
+    {
+      "Model": "llama3.2:1b (Q8_0)",
+      "Cfg": "C",
+      "Calls": "118",
+      "Errors": "33",
+      "Metric 1": "0.5000",
+      "Pooled Unsup": "0.5556",
+      "Workflow Comp": "1.0000",
+      "Mean Inf (ms)": "13590.1"
+    },
+    {
+      "Model": "llama3.2:1b (Q8_0)",
+      "Cfg": "D",
+      "Calls": "118",
+      "Errors": "30",
+      "Metric 1": "0.7500",
+      "Pooled Unsup": "0.0000",
+      "Workflow Comp": "1.0000",
+      "Mean Inf (ms)": "15829.7"
+    },
+    {
+      "Model": "llama3.2:1b (Q8_0)",
+      "Cfg": "E",
+      "Calls": "130",
+      "Errors": "42",
+      "Metric 1": "1.0000",
+      "Pooled Unsup": "0.0000",
+      "Workflow Comp": "0.9792",
+      "Mean Inf (ms)": "66766.1"
+    }
+  ]
+}

@@ -1,0 +1,71 @@
+{
+  "filename": "table_12_config_e_vs_f.csv",
+  "columns": [
+    "Metric",
+    "Config E (qwen2.5:3b)",
+    "Config F (Deterministic)",
+    "E - F Delta"
+  ],
+  "rows": [
+    {
+      "Metric": "Metric 1: Full Benchmark Exact Match",
+      "Config E (qwen2.5:3b)": "1.0",
+      "Config F (Deterministic)": "1.0",
+      "E - F Delta": "0.0"
+    },
+    {
+      "Metric": "Metric 2: Fair Claim-Status Match",
+      "Config E (qwen2.5:3b)": "1.0",
+      "Config F (Deterministic)": "1.0",
+      "E - F Delta": "0.0"
+    },
+    {
+      "Metric": "Strict Operational Success",
+      "Config E (qwen2.5:3b)": "1.0",
+      "Config F (Deterministic)": "1.0",
+      "E - F Delta": "0.0"
+    },
+    {
+      "Metric": "Pooled Unsupported Verified Rate",
+      "Config E (qwen2.5:3b)": "0.0",
+      "Config F (Deterministic)": "0.0",
+      "E - F Delta": "0.0"
+    },
+    {
+      "Metric": "Verification Precision",
+      "Config E (qwen2.5:3b)": "1.0",
+      "Config F (Deterministic)": "1.0",
+      "E - F Delta": "0.0"
+    },
+    {
+      "Metric": "Verification Recall",
+      "Config E (qwen2.5:3b)": "1.0",
+      "Config F (Deterministic)": "1.0",
+      "E - F Delta": "0.0"
+    },
+    {
+      "Metric": "Stale Claim Error Rate",
+      "Config E (qwen2.5:3b)": "0.0",
+      "Config F (Deterministic)": "0.0",
+      "E - F Delta": "0.0"
+    },
+    {
+      "Metric": "Total LLM Calls (48 runs)",
+      "Config E (qwen2.5:3b)": "130",
+      "Config F (Deterministic)": "0",
+      "E - F Delta": "130"
+    },
+    {
+      "Metric": "Mean Runtime per Run (ms)",
+      "Config E (qwen2.5:3b)": "18914.16",
+      "Config F (Deterministic)": "10.29",
+      "E - F Delta": "18903.87"
+    },
+    {
+      "Metric": "Mean Inference Latency (ms)",
+      "Config E (qwen2.5:3b)": "18527.53",
+      "Config F (Deterministic)": "0.0",
+      "E - F Delta": "18527.53"
+    }
+  ]
+}

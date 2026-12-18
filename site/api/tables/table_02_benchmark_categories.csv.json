@@ -1,0 +1,115 @@
+{
+  "filename": "table_02_benchmark_categories.csv",
+  "columns": [
+    "Scenario Category",
+    "Count",
+    "Example Scenarios"
+  ],
+  "rows": [
+    {
+      "Scenario Category": "complete_evidence",
+      "Count": "1",
+      "Example Scenarios": "VB-01"
+    },
+    {
+      "Scenario Category": "contradictory_evidence",
+      "Count": "2",
+      "Example Scenarios": "VB-03,VB-12"
+    },
+    {
+      "Scenario Category": "cross_experiment_evidence",
+      "Count": "1",
+      "Example Scenarios": "VB-13"
+    },
+    {
+      "Scenario Category": "expired_evidence",
+      "Count": "1",
+      "Example Scenarios": "VB-23"
+    },
+    {
+      "Scenario Category": "failed_validation",
+      "Count": "2",
+      "Example Scenarios": "VB-08,VB-14"
+    },
+    {
+      "Scenario Category": "human_approval_denied",
+      "Count": "1",
+      "Example Scenarios": "VB-21"
+    },
+    {
+      "Scenario Category": "human_approval_required",
+      "Count": "1",
+      "Example Scenarios": "VB-20"
+    },
+    {
+      "Scenario Category": "incorrect_target_identity",
+      "Count": "1",
+      "Example Scenarios": "VB-04"
+    },
+    {
+      "Scenario Category": "irrelevant_state_change",
+      "Count": "1",
+      "Example Scenarios": "VB-07"
+    },
+    {
+      "Scenario Category": "missing_evidence",
+      "Count": "1",
+      "Example Scenarios": "VB-02"
+    },
+    {
+      "Scenario Category": "multi_claim_drift",
+      "Count": "1",
+      "Example Scenarios": "VB-15"
+    },
+    {
+      "Scenario Category": "multi_dependency_evidence",
+      "Count": "1",
+      "Example Scenarios": "VB-16"
+    },
+    {
+      "Scenario Category": "partial_missing_evidence",
+      "Count": "1",
+      "Example Scenarios": "VB-11"
+    },
+    {
+      "Scenario Category": "reassessment_after_state_change",
+      "Count": "1",
+      "Example Scenarios": "VB-24"
+    },
+    {
+      "Scenario Category": "recovery_after_failure",
+      "Count": "1",
+      "Example Scenarios": "VB-09"
+    },
+    {
+      "Scenario Category": "recovery_denied",
+      "Count": "1",
+      "Example Scenarios": "VB-18"
+    },
+    {
+      "Scenario Category": "recovery_failed",
+      "Count": "1",
+      "Example Scenarios": "VB-17"
+    },
+    {
+      "Scenario Category": "relevant_state_change",
+      "Count": "1",
+      "Example Scenarios": "VB-06"
+    },
+    {
+      "Scenario Category": "retry_exhaustion",
+      "Count": "1",
+      "Example Scenarios": "VB-19"
+    },
+    {
+      "Scenario Category": "stale_evidence",
+      "Count": "1",
+      "Example Scenarios": "VB-05"
+    },
+    {
+      "Scenario Category": "unsupported_claims",
+      "Count": "2",
+      "Example Scenarios": "VB-10,VB-22"
+    }
+  ]
+}

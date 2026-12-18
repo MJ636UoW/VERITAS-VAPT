@@ -1,0 +1,40 @@
+{
+  "filename": "table_15_research_limitations.csv",
+  "columns": [
+    "Threat Category",
+    "Specific Limitation",
+    "Empirical / Code Evidence"
+  ],
+  "rows": [
+    {
+      "Threat Category": "Internal / Circularity",
+      "Specific Limitation": "VERITAS-Bench scenarios developed alongside verifier rules",
+      "Empirical / Code Evidence": "VB-01..VB-24 ground truth matches 100% of verifier rules by construction"
+    },
+    {
+      "Threat Category": "AI Causality",
+      "Specific Limitation": "LLM is advisory only in Configs C-E; no net accuracy delta vs F",
+      "Empirical / Code Evidence": "Config E = Config F = 1.0000 M1/M2; E adds ~18.5s latency per run"
+    },
+    {
+      "Threat Category": "Probe Adapter Brittleness",
+      "Specific Limitation": "BoundedHttpProbeRunner uses fixed synthetic payload markers",
+      "Empirical / Code Evidence": "MUT-03 OWASP Mutillidae /passwords/accounts.txt rejected (1/8 failure)"
+    },
+    {
+      "Threat Category": "Limited Generalizability",
+      "Specific Limitation": "Bounded GET HTTP checks on local labs; 6 claim types only",
+      "Empirical / Code Evidence": "Unsupported SQLi error class cleanly abstains in MUT-08 & DKR cookie"
+    },
+    {
+      "Threat Category": "Statistical Power",
+      "Specific Limitation": "N=24 yields k=6 discordant pairs for D vs C and E vs D",
+      "Empirical / Code Evidence": "Holm p = 0.0625 (> 0.05) on D vs C and E vs D despite 6/0 directional match"
+    },
+    {
+      "Threat Category": "Simulator vs Live Recovery",
+      "Specific Limitation": "Recovery actions execute scripted callbacks in VB-09..21",
+      "Empirical / Code Evidence": "TaskExecutor returns preset bool; live system patch rollout unexecuted"
+    }
+  ]
+}

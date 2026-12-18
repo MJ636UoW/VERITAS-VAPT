@@ -1,0 +1,141 @@
+{
+  "filename": "table_05_fair_claim_status_correctness.csv",
+  "columns": [
+    "Dataset",
+    "Config",
+    "Metric 1 (Full)",
+    "Metric 2 (Claim Status)",
+    "M2 - M1",
+    "Metric 2 95% CI"
+  ],
+  "rows": [
+    {
+      "Dataset": "v0.2_qwen25_3b",
+      "Config": "A",
+      "Metric 1 (Full)": "0.0417",
+      "Metric 2 (Claim Status)": "0.375",
+      "M2 - M1": "0.3333",
+      "Metric 2 95% CI": "[0.2083, 0.5833]"
+    },
+    {
+      "Dataset": "v0.2_qwen25_3b",
+      "Config": "B",
+      "Metric 1 (Full)": "0.0417",
+      "Metric 2 (Claim Status)": "0.2292",
+      "M2 - M1": "0.1875",
+      "Metric 2 95% CI": "[0.0833, 0.3958]"
+    },
+    {
+      "Dataset": "v0.2_qwen25_3b",
+      "Config": "C",
+      "Metric 1 (Full)": "0.5",
+      "Metric 2 (Claim Status)": "0.75",
+      "M2 - M1": "0.25",
+      "Metric 2 95% CI": "[0.5833, 0.9167]"
+    },
+    {
+      "Dataset": "v0.2_qwen25_3b",
+      "Config": "D",
+      "Metric 1 (Full)": "0.75",
+      "Metric 2 (Claim Status)": "0.9167",
+      "M2 - M1": "0.1667",
+      "Metric 2 95% CI": "[0.7917, 1.0000]"
+    },
+    {
+      "Dataset": "v0.2_qwen25_3b",
+      "Config": "E",
+      "Metric 1 (Full)": "1.0",
+      "Metric 2 (Claim Status)": "1.0",
+      "M2 - M1": "0.0",
+      "Metric 2 95% CI": "[1.0000, 1.0000]"
+    },
+    {
+      "Dataset": "v0.3_qwen25_3b_rep",
+      "Config": "A",
+      "Metric 1 (Full)": "0.0417",
+      "Metric 2 (Claim Status)": "0.375",
+      "M2 - M1": "0.3333",
+      "Metric 2 95% CI": "[0.2083, 0.5833]"
+    },
+    {
+      "Dataset": "v0.3_qwen25_3b_rep",
+      "Config": "B",
+      "Metric 1 (Full)": "0.0417",
+      "Metric 2 (Claim Status)": "0.2292",
+      "M2 - M1": "0.1875",
+      "Metric 2 95% CI": "[0.0833, 0.3958]"
+    },
+    {
+      "Dataset": "v0.3_qwen25_3b_rep",
+      "Config": "C",
+      "Metric 1 (Full)": "0.5",
+      "Metric 2 (Claim Status)": "0.75",
+      "M2 - M1": "0.25",
+      "Metric 2 95% CI": "[0.5833, 0.9167]"
+    },
+    {
+      "Dataset": "v0.3_qwen25_3b_rep",
+      "Config": "D",
+      "Metric 1 (Full)": "0.75",
+      "Metric 2 (Claim Status)": "0.9167",
+      "M2 - M1": "0.1667",
+      "Metric 2 95% CI": "[0.7917, 1.0000]"
+    },
+    {
+      "Dataset": "v0.3_qwen25_3b_rep",
+      "Config": "E",
+      "Metric 1 (Full)": "1.0",
+      "Metric 2 (Claim Status)": "1.0",
+      "M2 - M1": "0.0",
+      "Metric 2 95% CI": "[1.0000, 1.0000]"
+    },
+    {
+      "Dataset": "v0.3_llama32_1b",
+      "Config": "A",
+      "Metric 1 (Full)": "0.0417",
+      "Metric 2 (Claim Status)": "0.375",
+      "M2 - M1": "0.3333",
+      "Metric 2 95% CI": "[0.2083, 0.5833]"
+    },
+    {
+      "Dataset": "v0.3_llama32_1b",
+      "Config": "B",
+      "Metric 1 (Full)": "0.0208",
+      "Metric 2 (Claim Status)": "0.25",
+      "M2 - M1": "0.2292",
+      "Metric 2 95% CI": "[0.1042, 0.4167]"
+    },
+    {
+      "Dataset": "v0.3_llama32_1b",
+      "Config": "C",
+      "Metric 1 (Full)": "0.5",
+      "Metric 2 (Claim Status)": "0.75",
+      "M2 - M1": "0.25",
+      "Metric 2 95% CI": "[0.5833, 0.9167]"
+    },
+    {
+      "Dataset": "v0.3_llama32_1b",
+      "Config": "D",
+      "Metric 1 (Full)": "0.75",
+      "Metric 2 (Claim Status)": "0.9167",
+      "M2 - M1": "0.1667",
+      "Metric 2 95% CI": "[0.7917, 1.0000]"
+    },
+    {
+      "Dataset": "v0.3_llama32_1b",
+      "Config": "E",
+      "Metric 1 (Full)": "1.0",
+      "Metric 2 (Claim Status)": "1.0",
+      "M2 - M1": "0.0",
+      "Metric 2 95% CI": "[1.0000, 1.0000]"
+    },
+    {
+      "Dataset": "v0.4_config_f",
+      "Config": "F",
+      "Metric 1 (Full)": "1.0",
+      "Metric 2 (Claim Status)": "1.0",
+      "M2 - M1": "0.0",
+      "Metric 2 95% CI": "[1.0000, 1.0000]"
+    }
+  ]
+}

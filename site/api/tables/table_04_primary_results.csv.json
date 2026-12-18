@@ -1,0 +1,75 @@
+{
+  "filename": "table_04_primary_results.csv",
+  "columns": [
+    "Config",
+    "Metric 1 (n/N)",
+    "M1 95% Boot CI",
+    "Pooled Unsup",
+    "Ver Prec",
+    "Ver Rec",
+    "Stale Err",
+    "Strict Op"
+  ],
+  "rows": [
+    {
+      "Config": "A",
+      "Metric 1 (n/N)": "0.0417 (2/48)",
+      "M1 95% Boot CI": "[0.0000, 0.1250]",
+      "Pooled Unsup": "0.7778",
+      "Ver Prec": "0.2222",
+      "Ver Rec": "0.6667",
+      "Stale Err": "1.0000",
+      "Strict Op": "0.3750"
+    },
+    {
+      "Config": "B",
+      "Metric 1 (n/N)": "0.0417 (2/48)",
+      "M1 95% Boot CI": "[0.0000, 0.1250]",
+      "Pooled Unsup": "0.7949",
+      "Ver Prec": "0.2051",
+      "Ver Rec": "0.6667",
+      "Stale Err": "1.0000",
+      "Strict Op": "0.2292"
+    },
+    {
+      "Config": "C",
+      "Metric 1 (n/N)": "0.5000 (24/48)",
+      "M1 95% Boot CI": "[0.2917, 0.7083]",
+      "Pooled Unsup": "0.5556",
+      "Ver Prec": "0.4444",
+      "Ver Rec": "0.6667",
+      "Stale Err": "1.0000",
+      "Strict Op": "0.7500"
+    },
+    {
+      "Config": "D",
+      "Metric 1 (n/N)": "0.7500 (36/48)",
+      "M1 95% Boot CI": "[0.5833, 0.9167]",
+      "Pooled Unsup": "0.0000",
+      "Ver Prec": "1.0000",
+      "Ver Rec": "0.6667",
+      "Stale Err": "0.0000",
+      "Strict Op": "0.9167"
+    },
+    {
+      "Config": "E",
+      "Metric 1 (n/N)": "1.0000 (48/48)",
+      "M1 95% Boot CI": "[1.0000, 1.0000]",
+      "Pooled Unsup": "0.0000",
+      "Ver Prec": "1.0000",
+      "Ver Rec": "1.0000",
+      "Stale Err": "0.0000",
+      "Strict Op": "1.0000"
+    },
+    {
+      "Config": "F",
+      "Metric 1 (n/N)": "1.0000 (48/48)",
+      "M1 95% Boot CI": "[1.0000, 1.0000]",
+      "Pooled Unsup": "0.0000",
+      "Ver Prec": "1.0000",
+      "Ver Rec": "1.0000",
+      "Stale Err": "0.0000",
+      "Strict Op": "1.0000"
+    }
+  ]
+}

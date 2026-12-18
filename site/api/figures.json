@@ -1,0 +1,87 @@
+[
+  {
+    "name": "fig01_architecture",
+    "png_url": "/figures/png/fig01_architecture.png",
+    "pdf_url": "/figures/pdf/fig01_architecture.pdf"
+  },
+  {
+    "name": "fig02_evidence_lifecycle",
+    "png_url": "/figures/png/fig02_evidence_lifecycle.png",
+    "pdf_url": "/figures/pdf/fig02_evidence_lifecycle.pdf"
+  },
+  {
+    "name": "fig03_state_reconciliation",
+    "png_url": "/figures/png/fig03_state_reconciliation.png",
+    "pdf_url": "/figures/pdf/fig03_state_reconciliation.pdf"
+  },
+  {
+    "name": "fig04_experimental_workflow",
+    "png_url": "/figures/png/fig04_experimental_workflow.png",
+    "pdf_url": "/figures/pdf/fig04_experimental_workflow.pdf"
+  },
+  {
+    "name": "fig05_benchmark_categories",
+    "png_url": "/figures/png/fig05_benchmark_categories.png",
+    "pdf_url": "/figures/pdf/fig05_benchmark_categories.pdf"
+  },
+  {
+    "name": "fig06_exact_match_af",
+    "png_url": "/figures/png/fig06_exact_match_af.png",
+    "pdf_url": "/figures/pdf/fig06_exact_match_af.pdf"
+  },
+  {
+    "name": "fig07_metric1_vs_metric2_af",
+    "png_url": "/figures/png/fig07_metric1_vs_metric2_af.png",
+    "pdf_url": "/figures/pdf/fig07_metric1_vs_metric2_af.pdf"
+  },
+  {
+    "name": "fig08_unsupported_claim_rate",
+    "png_url": "/figures/png/fig08_unsupported_claim_rate.png",
+    "pdf_url": "/figures/pdf/fig08_unsupported_claim_rate.pdf"
+  },
+  {
+    "name": "fig09_verification_prec_rec",
+    "png_url": "/figures/png/fig09_verification_prec_rec.png",
+    "pdf_url": "/figures/pdf/fig09_verification_prec_rec.pdf"
+  },
+  {
+    "name": "fig10_state_reconciliation",
+    "png_url": "/figures/png/fig10_state_reconciliation.png",
+    "pdf_url": "/figures/pdf/fig10_state_reconciliation.pdf"
+  },
+  {
+    "name": "fig11_recovery_outcomes",
+    "png_url": "/figures/png/fig11_recovery_outcomes.png",
+    "pdf_url": "/figures/pdf/fig11_recovery_outcomes.pdf"
+  },
+  {
+    "name": "fig12_qwen_vs_llama",
+    "png_url": "/figures/png/fig12_qwen_vs_llama.png",
+    "pdf_url": "/figures/pdf/fig12_qwen_vs_llama.pdf"
+  },
+  {
+    "name": "fig13_llm_error_distribution",
+    "png_url": "/figures/png/fig13_llm_error_distribution.png",
+    "pdf_url": "/figures/pdf/fig13_llm_error_distribution.pdf"
+  },
+  {
+    "name": "fig14_config_e_vs_f",
+    "png_url": "/figures/png/fig14_config_e_vs_f.png",
+    "pdf_url": "/figures/pdf/fig14_config_e_vs_f.pdf"
+  },
+  {
+    "name": "fig15_runtime_comparison",
+    "png_url": "/figures/png/fig15_runtime_comparison.png",
+    "pdf_url": "/figures/pdf/fig15_runtime_comparison.pdf"
+  },
+  {
+    "name": "fig16_heldout_validation",
+    "png_url": "/figures/png/fig16_heldout_validation.png",
+    "pdf_url": "/figures/pdf/fig16_heldout_validation.pdf"
+  },
+  {
+    "name": "fig17_effect_sizes_cis",
+    "png_url": "/figures/png/fig17_effect_sizes_cis.png",
+    "pdf_url": "/figures/pdf/fig17_effect_sizes_cis.pdf"
+  }
+]

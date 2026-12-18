@@ -136,7 +136,7 @@ function renderSelectedDataset(baselines, dsId) {
 }
 
 async function loadPublicationTable(filename, metaList) {
-  const tbl = await fetchJson(`/api/table?name=${encodeURIComponent(filename)}`);
+  const tbl = await fetchJson(`/api/tables/${encodeURIComponent(filename)}.json`);
   const meta = metaList.find((m) => m.csv_path.endsWith(filename));
   document.getElementById("table-caption").textContent = meta ? `${meta.caption} (${meta.notes})` : "";
   document.getElementById("pub-table-wrap").innerHTML = buildTable(tbl.columns, tbl.rows);
@@ -144,15 +144,15 @@ async function loadPublicationTable(filename, metaList) {
 
 async function init() {
   const [overview, baselines, stats, stateRec, heldout, llmTel, claims, tablesMeta, figures] = await Promise.all([
-    fetchJson("/api/overview"),
-    fetchJson("/api/baselines"),
-    fetchJson("/api/statistics"),
-    fetchJson("/api/state-recovery"),
-    fetchJson("/api/heldout"),
-    fetchJson("/api/llm-telemetry"),
-    fetchJson("/api/claims"),
-    fetchJson("/api/tables"),
-    fetchJson("/api/figures"),
+    fetchJson("/api/overview.json"),
+    fetchJson("/api/baselines.json"),
+    fetchJson("/api/statistics.json"),
+    fetchJson("/api/state-recovery.json"),
+    fetchJson("/api/heldout.json"),
+    fetchJson("/api/llm-telemetry.json"),
+    fetchJson("/api/claims.json"),
+    fetchJson("/api/tables.json"),
+    fetchJson("/api/figures.json"),
   ]);
 
   document.getElementById("pill-tests").textContent = `${overview.pytest_passed}/${overview.pytest_total} Tests Passed`;

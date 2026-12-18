@@ -1,0 +1,68 @@
+{
+  "filename": "table_06_verification_and_unsupported_metrics.csv",
+  "columns": [
+    "Cfg",
+    "Pooled FDR",
+    "Over Non-Ver GT",
+    "Scen Mean Unsup",
+    "Vuln Prec",
+    "Vuln Rec",
+    "Undet Promoted"
+  ],
+  "rows": [
+    {
+      "Cfg": "A",
+      "Pooled FDR": "0.7778 (28/36)",
+      "Over Non-Ver GT": "0.7000 (28/40)",
+      "Scen Mean Unsup": "0.5208",
+      "Vuln Prec": "0.5714",
+      "Vuln Rec": "0.6667",
+      "Undet Promoted": "0.6000"
+    },
+    {
+      "Cfg": "B",
+      "Pooled FDR": "0.7949 (31/39)",
+      "Over Non-Ver GT": "0.7750 (31/40)",
+      "Scen Mean Unsup": "0.6042",
+      "Vuln Prec": "0.5714",
+      "Vuln Rec": "0.6667",
+      "Undet Promoted": "0.7667"
+    },
+    {
+      "Cfg": "C",
+      "Pooled FDR": "0.5556 (10/18)",
+      "Over Non-Ver GT": "0.2500 (10/40)",
+      "Scen Mean Unsup": "0.1458",
+      "Vuln Prec": "0.8000",
+      "Vuln Rec": "0.6667",
+      "Undet Promoted": "0.1333"
+    },
+    {
+      "Cfg": "D",
+      "Pooled FDR": "0.0000 (0/8)",
+      "Over Non-Ver GT": "0.0000 (0/40)",
+      "Scen Mean Unsup": "0.0000",
+      "Vuln Prec": "1.0000",
+      "Vuln Rec": "0.6667",
+      "Undet Promoted": "0.0000"
+    },
+    {
+      "Cfg": "E",
+      "Pooled FDR": "0.0000 (0/12)",
+      "Over Non-Ver GT": "0.0000 (0/40)",
+      "Scen Mean Unsup": "0.0000",
+      "Vuln Prec": "1.0000",
+      "Vuln Rec": "1.0000",
+      "Undet Promoted": "0.0000"
+    },
+    {
+      "Cfg": "F",
+      "Pooled FDR": "0.0000 (0/12)",
+      "Over Non-Ver GT": "0.0000 (0/40)",
+      "Scen Mean Unsup": "0.0000",
+      "Vuln Prec": "1.0000",
+      "Vuln Rec": "1.0000",
+      "Undet Promoted": "0.0000"
+    }
+  ]
+}

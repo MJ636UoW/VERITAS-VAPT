@@ -1,0 +1,57 @@
+{
+  "filename": "table_11_llm_telemetry_and_errors.csv",
+  "columns": [
+    "Run Series",
+    "Digest Prefix",
+    "Size/Quant",
+    "Calls",
+    "Valid",
+    "Malformed",
+    "Halluc IDs",
+    "Timeouts",
+    "B-Fallbacks",
+    "E Prompt Tok",
+    "E Eval Tok"
+  ],
+  "rows": [
+    {
+      "Run Series": "qwen2.5:3b (v0.2)",
+      "Digest Prefix": "357c53fb659c",
+      "Size/Quant": "3.1B (Q4_K_M)",
+      "Calls": "418",
+      "Valid": "374",
+      "Malformed": "0",
+      "Halluc IDs": "44",
+      "Timeouts": "0",
+      "B-Fallbacks": "11",
+      "E Prompt Tok": "28625",
+      "E Eval Tok": "11853"
+    },
+    {
+      "Run Series": "qwen2.5:3b (v0.3 rep)",
+      "Digest Prefix": "357c53fb659c",
+      "Size/Quant": "3.1B (Q4_K_M)",
+      "Calls": "418",
+      "Valid": "379",
+      "Malformed": "1",
+      "Halluc IDs": "37",
+      "Timeouts": "1",
+      "B-Fallbacks": "12",
+      "E Prompt Tok": "28625",
+      "E Eval Tok": "12019"
+    },
+    {
+      "Run Series": "llama3.2:1b (v0.3)",
+      "Digest Prefix": "baf6a787fdff",
+      "Size/Quant": "1.2B (Q8_0)",
+      "Calls": "418",
+      "Valid": "295",
+      "Malformed": "46",
+      "Halluc IDs": "72",
+      "Timeouts": "5",
+      "B-Fallbacks": "18",
+      "E Prompt Tok": "28729",
+      "E Eval Tok": "12035"
+    }
+  ]
+}

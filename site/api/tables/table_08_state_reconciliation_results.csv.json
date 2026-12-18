@@ -1,0 +1,40 @@
+{
+  "filename": "table_08_state_reconciliation_results.csv",
+  "columns": [
+    "Metric",
+    "Count",
+    "Details"
+  ],
+  "rows": [
+    {
+      "Metric": "Total benchmark scenarios",
+      "Count": "24",
+      "Details": "VB-01..VB-24 (48 paired seed runs per full config)"
+    },
+    {
+      "Metric": "Scenarios with state change",
+      "Count": "6",
+      "Details": "VB-05, VB-06, VB-07, VB-15, VB-16, VB-24"
+    },
+    {
+      "Metric": "Relevant component invalidations",
+      "Count": "7",
+      "Details": "clm_vb05, clm_vb06, clm_vb07_ui, clm_vb15_hdr/debug, clm_vb16, clm_vb24"
+    },
+    {
+      "Metric": "Unrelated claims preserved under drift",
+      "Count": "2",
+      "Details": "VB-07 primary SQLi claim & VB-16 cross-asset claim preserved"
+    },
+    {
+      "Metric": "Incorrectly invalidated / preserved stale",
+      "Count": "0",
+      "Details": "0 / 0 across Configs D, E, and F"
+    },
+    {
+      "Metric": "Reassessment tasks created & re-verified",
+      "Count": "7 created",
+      "Details": "VB-06, VB-16, VB-24 re-verified; VB-05, VB-15 left STALE without re-probe"
+    }
+  ]
+}

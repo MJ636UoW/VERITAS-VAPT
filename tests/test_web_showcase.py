@@ -55,6 +55,14 @@ def test_web_showcase_api_endpoints_and_path_guards() -> None:
             tbl = json.loads(resp.read().decode("utf-8"))
             assert len(tbl["rows"]) == 6
 
+        with opener.open(f"{base}/api/overview.json") as resp:
+            ov_json = json.loads(resp.read().decode("utf-8"))
+            assert ov_json["research_version"] == "v0.4-final-validation"
+
+        with opener.open(f"{base}/api/tables/table_04_primary_results.csv.json") as resp:
+            tbl_json = json.loads(resp.read().decode("utf-8"))
+            assert len(tbl_json["rows"]) == 6
+
         with opener.open(f"{base}/figures/png/fig01_architecture.png") as resp:
             png = resp.read()
             assert resp.status == 200
@@ -72,3 +80,24 @@ def test_web_showcase_api_endpoints_and_path_guards() -> None:
         server.shutdown()
         server.server_close()
         thread.join(timeout=2)
+
+
+def test_build_netlify_site_exports_complete_static_bundle(tmp_path: Path) -> None:
+    import sys
+
+    root = Path(__file__).resolve().parents[1]
+    sys.path.insert(0, str(root / "scripts"))
+    from build_netlify_site import build_site  # noqa: E402
+
+    out_site = tmp_path / "site"
+    counts = build_site(root_dir=root, out_dir=out_site)
+    assert counts["api_files"] == 9
+    assert counts["table_files"] == 15
+    assert counts["png_files"] == 17
+    assert counts["pdf_files"] == 17
+    assert (out_site / "index.html").is_file()
+    assert (out_site / "static" / "app.js").is_file()
+    assert (out_site / "api" / "overview.json").is_file()
+    assert (out_site / "api" / "tables" / "table_04_primary_results.csv.json").is_file()
+    assert (out_site / "figures" / "png" / "fig01_architecture.png").is_file()
+    assert (out_site / "figures" / "pdf" / "fig01_architecture.pdf").is_file()

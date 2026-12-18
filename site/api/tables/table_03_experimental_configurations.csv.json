@@ -1,0 +1,61 @@
+{
+  "filename": "table_03_experimental_configurations.csv",
+  "columns": [
+    "Config",
+    "LLM Reasoning",
+    "Det. Verifier",
+    "State Reconcil.",
+    "Recovery Engine",
+    "Role in Design"
+  ],
+  "rows": [
+    {
+      "Config": "A",
+      "LLM Reasoning": "Off",
+      "Det. Verifier": "Off",
+      "State Reconcil.": "Off",
+      "Recovery Engine": "Off",
+      "Role in Design": "Scanner/rule baseline"
+    },
+    {
+      "Config": "B",
+      "LLM Reasoning": "On (Local)",
+      "Det. Verifier": "Off",
+      "State Reconcil.": "Off",
+      "Recovery Engine": "Off",
+      "Role in Design": "Unverified LLM confidence-threshold agent"
+    },
+    {
+      "Config": "C",
+      "LLM Reasoning": "On (Advisory)",
+      "Det. Verifier": "On",
+      "State Reconcil.": "Off",
+      "Recovery Engine": "Off",
+      "Role in Design": "LLM + static deterministic verification"
+    },
+    {
+      "Config": "D",
+      "LLM Reasoning": "On (Advisory)",
+      "Det. Verifier": "On",
+      "State Reconcil.": "On",
+      "Recovery Engine": "Off",
+      "Role in Design": "LLM + verification + state reconciliation"
+    },
+    {
+      "Config": "E",
+      "LLM Reasoning": "On (Advisory)",
+      "Det. Verifier": "On",
+      "State Reconcil.": "On",
+      "Recovery Engine": "On",
+      "Role in Design": "Complete VERITAS system with LLM"
+    },
+    {
+      "Config": "F",
+      "LLM Reasoning": "Off (0 calls)",
+      "Det. Verifier": "On",
+      "State Reconcil.": "On",
+      "Recovery Engine": "On",
+      "Role in Design": "Complete deterministic VERITAS without LLM (v0.4)"
+    }
+  ]
+}

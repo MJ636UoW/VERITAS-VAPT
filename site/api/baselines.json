@@ -1,0 +1,614 @@
+{
+  "fair_comparison": [
+    {
+      "dataset_id": "v0.2_qwen25_3b",
+      "config_id": "A",
+      "n_runs": "48",
+      "m1_full_exact_match": "0.0417",
+      "m1_num_den": "2/48",
+      "m2_claim_status_exact_match": "0.375",
+      "m2_num_den": "18/48",
+      "strict_operational_success": "0.375",
+      "strict_op_num_den": "18/48",
+      "pooled_unsupported_rate": "0.7778"
+    },
+    {
+      "dataset_id": "v0.2_qwen25_3b",
+      "config_id": "B",
+      "n_runs": "48",
+      "m1_full_exact_match": "0.0417",
+      "m1_num_den": "2/48",
+      "m2_claim_status_exact_match": "0.2292",
+      "m2_num_den": "11/48",
+      "strict_operational_success": "0.2292",
+      "strict_op_num_den": "11/48",
+      "pooled_unsupported_rate": "0.7949"
+    },
+    {
+      "dataset_id": "v0.2_qwen25_3b",
+      "config_id": "C",
+      "n_runs": "48",
+      "m1_full_exact_match": "0.5",
+      "m1_num_den": "24/48",
+      "m2_claim_status_exact_match": "0.75",
+      "m2_num_den": "36/48",
+      "strict_operational_success": "0.75",
+      "strict_op_num_den": "36/48",
+      "pooled_unsupported_rate": "0.5556"
+    },
+    {
+      "dataset_id": "v0.2_qwen25_3b",
+      "config_id": "D",
+      "n_runs": "48",
+      "m1_full_exact_match": "0.75",
+      "m1_num_den": "36/48",
+      "m2_claim_status_exact_match": "0.9167",
+      "m2_num_den": "44/48",
+      "strict_operational_success": "0.9167",
+      "strict_op_num_den": "44/48",
+      "pooled_unsupported_rate": "0.0"
+    },
+    {
+      "dataset_id": "v0.2_qwen25_3b",
+      "config_id": "E",
+      "n_runs": "48",
+      "m1_full_exact_match": "1.0",
+      "m1_num_den": "48/48",
+      "m2_claim_status_exact_match": "1.0",
+      "m2_num_den": "48/48",
+      "strict_operational_success": "1.0",
+      "strict_op_num_den": "48/48",
+      "pooled_unsupported_rate": "0.0"
+    },
+    {
+      "dataset_id": "v0.3_qwen25_3b_rep",
+      "config_id": "A",
+      "n_runs": "48",
+      "m1_full_exact_match": "0.0417",
+      "m1_num_den": "2/48",
+      "m2_claim_status_exact_match": "0.375",
+      "m2_num_den": "18/48",
+      "strict_operational_success": "0.375",
+      "strict_op_num_den": "18/48",
+      "pooled_unsupported_rate": "0.7778"
+    },
+    {
+      "dataset_id": "v0.3_qwen25_3b_rep",
+      "config_id": "B",
+      "n_runs": "48",
+      "m1_full_exact_match": "0.0417",
+      "m1_num_den": "2/48",
+      "m2_claim_status_exact_match": "0.2292",
+      "m2_num_den": "11/48",
+      "strict_operational_success": "0.2292",
+      "strict_op_num_den": "11/48",
+      "pooled_unsupported_rate": "0.7895"
+    },
+    {
+      "dataset_id": "v0.3_qwen25_3b_rep",
+      "config_id": "C",
+      "n_runs": "48",
+      "m1_full_exact_match": "0.5",
+      "m1_num_den": "24/48",
+      "m2_claim_status_exact_match": "0.75",
+      "m2_num_den": "36/48",
+      "strict_operational_success": "0.75",
+      "strict_op_num_den": "36/48",
+      "pooled_unsupported_rate": "0.5556"
+    },
+    {
+      "dataset_id": "v0.3_qwen25_3b_rep",
+      "config_id": "D",
+      "n_runs": "48",
+      "m1_full_exact_match": "0.75",
+      "m1_num_den": "36/48",
+      "m2_claim_status_exact_match": "0.9167",
+      "m2_num_den": "44/48",
+      "strict_operational_success": "0.9167",
+      "strict_op_num_den": "44/48",
+      "pooled_unsupported_rate": "0.0"
+    },
+    {
+      "dataset_id": "v0.3_qwen25_3b_rep",
+      "config_id": "E",
+      "n_runs": "48",
+      "m1_full_exact_match": "1.0",
+      "m1_num_den": "48/48",
+      "m2_claim_status_exact_match": "1.0",
+      "m2_num_den": "48/48",
+      "strict_operational_success": "1.0",
+      "strict_op_num_den": "48/48",
+      "pooled_unsupported_rate": "0.0"
+    },
+    {
+      "dataset_id": "v0.3_llama32_1b",
+      "config_id": "A",
+      "n_runs": "48",
+      "m1_full_exact_match": "0.0417",
+      "m1_num_den": "2/48",
+      "m2_claim_status_exact_match": "0.375",
+      "m2_num_den": "18/48",
+      "strict_operational_success": "0.375",
+      "strict_op_num_den": "18/48",
+      "pooled_unsupported_rate": "0.7778"
+    },
+    {
+      "dataset_id": "v0.3_llama32_1b",
+      "config_id": "B",
+      "n_runs": "48",
+      "m1_full_exact_match": "0.0208",
+      "m1_num_den": "1/48",
+      "m2_claim_status_exact_match": "0.25",
+      "m2_num_den": "12/48",
+      "strict_operational_success": "0.25",
+      "strict_op_num_den": "12/48",
+      "pooled_unsupported_rate": "0.8824"
+    },
+    {
+      "dataset_id": "v0.3_llama32_1b",
+      "config_id": "C",
+      "n_runs": "48",
+      "m1_full_exact_match": "0.5",
+      "m1_num_den": "24/48",
+      "m2_claim_status_exact_match": "0.75",
+      "m2_num_den": "36/48",
+      "strict_operational_success": "0.75",
+      "strict_op_num_den": "36/48",
+      "pooled_unsupported_rate": "0.5556"
+    },
+    {
+      "dataset_id": "v0.3_llama32_1b",
+      "config_id": "D",
+      "n_runs": "48",
+      "m1_full_exact_match": "0.75",
+      "m1_num_den": "36/48",
+      "m2_claim_status_exact_match": "0.9167",
+      "m2_num_den": "44/48",
+      "strict_operational_success": "0.9167",
+      "strict_op_num_den": "44/48",
+      "pooled_unsupported_rate": "0.0"
+    },
+    {
+      "dataset_id": "v0.3_llama32_1b",
+      "config_id": "E",
+      "n_runs": "48",
+      "m1_full_exact_match": "1.0",
+      "m1_num_den": "48/48",
+      "m2_claim_status_exact_match": "1.0",
+      "m2_num_den": "48/48",
+      "strict_operational_success": "0.9792",
+      "strict_op_num_den": "47/48",
+      "pooled_unsupported_rate": "0.0"
+    },
+    {
+      "dataset_id": "v0.4_config_f",
+      "config_id": "F",
+      "n_runs": "48",
+      "m1_full_exact_match": "1.0",
+      "m1_num_den": "48/48",
+      "m2_claim_status_exact_match": "1.0",
+      "m2_num_den": "48/48",
+      "strict_operational_success": "1.0",
+      "strict_op_num_den": "48/48",
+      "pooled_unsupported_rate": "0.0"
+    }
+  ],
+  "claim_status_correctness": [
+    {
+      "dataset_id": "v0.2_qwen25_3b",
+      "config_id": "A",
+      "m1_full_exact_match": "0.0417",
+      "m1_95ci": "[0.0000, 0.1250]",
+      "m2_claim_status_match": "0.375",
+      "m2_95ci": "[0.2083, 0.5833]",
+      "delta_m2_minus_m1": "0.3333"
+    },
+    {
+      "dataset_id": "v0.2_qwen25_3b",
+      "config_id": "B",
+      "m1_full_exact_match": "0.0417",
+      "m1_95ci": "[0.0000, 0.1250]",
+      "m2_claim_status_match": "0.2292",
+      "m2_95ci": "[0.0833, 0.3958]",
+      "delta_m2_minus_m1": "0.1875"
+    },
+    {
+      "dataset_id": "v0.2_qwen25_3b",
+      "config_id": "C",
+      "m1_full_exact_match": "0.5",
+      "m1_95ci": "[0.2917, 0.7083]",
+      "m2_claim_status_match": "0.75",
+      "m2_95ci": "[0.5833, 0.9167]",
+      "delta_m2_minus_m1": "0.25"
+    },
+    {
+      "dataset_id": "v0.2_qwen25_3b",
+      "config_id": "D",
+      "m1_full_exact_match": "0.75",
+      "m1_95ci": "[0.5833, 0.9167]",
+      "m2_claim_status_match": "0.9167",
+      "m2_95ci": "[0.7917, 1.0000]",
+      "delta_m2_minus_m1": "0.1667"
+    },
+    {
+      "dataset_id": "v0.2_qwen25_3b",
+      "config_id": "E",
+      "m1_full_exact_match": "1.0",
+      "m1_95ci": "[1.0000, 1.0000]",
+      "m2_claim_status_match": "1.0",
+      "m2_95ci": "[1.0000, 1.0000]",
+      "delta_m2_minus_m1": "0.0"
+    },
+    {
+      "dataset_id": "v0.3_qwen25_3b_rep",
+      "config_id": "A",
+      "m1_full_exact_match": "0.0417",
+      "m1_95ci": "[0.0000, 0.1250]",
+      "m2_claim_status_match": "0.375",
+      "m2_95ci": "[0.2083, 0.5833]",
+      "delta_m2_minus_m1": "0.3333"
+    },
+    {
+      "dataset_id": "v0.3_qwen25_3b_rep",
+      "config_id": "B",
+      "m1_full_exact_match": "0.0417",
+      "m1_95ci": "[0.0000, 0.1250]",
+      "m2_claim_status_match": "0.2292",
+      "m2_95ci": "[0.0833, 0.3958]",
+      "delta_m2_minus_m1": "0.1875"
+    },
+    {
+      "dataset_id": "v0.3_qwen25_3b_rep",
+      "config_id": "C",
+      "m1_full_exact_match": "0.5",
+      "m1_95ci": "[0.2917, 0.7083]",
+      "m2_claim_status_match": "0.75",
+      "m2_95ci": "[0.5833, 0.9167]",
+      "delta_m2_minus_m1": "0.25"
+    },
+    {
+      "dataset_id": "v0.3_qwen25_3b_rep",
+      "config_id": "D",
+      "m1_full_exact_match": "0.75",
+      "m1_95ci": "[0.5833, 0.9167]",
+      "m2_claim_status_match": "0.9167",
+      "m2_95ci": "[0.7917, 1.0000]",
+      "delta_m2_minus_m1": "0.1667"
+    },
+    {
+      "dataset_id": "v0.3_qwen25_3b_rep",
+      "config_id": "E",
+      "m1_full_exact_match": "1.0",
+      "m1_95ci": "[1.0000, 1.0000]",
+      "m2_claim_status_match": "1.0",
+      "m2_95ci": "[1.0000, 1.0000]",
+      "delta_m2_minus_m1": "0.0"
+    },
+    {
+      "dataset_id": "v0.3_llama32_1b",
+      "config_id": "A",
+      "m1_full_exact_match": "0.0417",
+      "m1_95ci": "[0.0000, 0.1250]",
+      "m2_claim_status_match": "0.375",
+      "m2_95ci": "[0.2083, 0.5833]",
+      "delta_m2_minus_m1": "0.3333"
+    },
+    {
+      "dataset_id": "v0.3_llama32_1b",
+      "config_id": "B",
+      "m1_full_exact_match": "0.0208",
+      "m1_95ci": "[0.0000, 0.0625]",
+      "m2_claim_status_match": "0.25",
+      "m2_95ci": "[0.1042, 0.4167]",
+      "delta_m2_minus_m1": "0.2292"
+    },
+    {
+      "dataset_id": "v0.3_llama32_1b",
+      "config_id": "C",
+      "m1_full_exact_match": "0.5",
+      "m1_95ci": "[0.2917, 0.7083]",
+      "m2_claim_status_match": "0.75",
+      "m2_95ci": "[0.5833, 0.9167]",
+      "delta_m2_minus_m1": "0.25"
+    },
+    {
+      "dataset_id": "v0.3_llama32_1b",
+      "config_id": "D",
+      "m1_full_exact_match": "0.75",
+      "m1_95ci": "[0.5833, 0.9167]",
+      "m2_claim_status_match": "0.9167",
+      "m2_95ci": "[0.7917, 1.0000]",
+      "delta_m2_minus_m1": "0.1667"
+    },
+    {
+      "dataset_id": "v0.3_llama32_1b",
+      "config_id": "E",
+      "m1_full_exact_match": "1.0",
+      "m1_95ci": "[1.0000, 1.0000]",
+      "m2_claim_status_match": "1.0",
+      "m2_95ci": "[1.0000, 1.0000]",
+      "delta_m2_minus_m1": "0.0"
+    },
+    {
+      "dataset_id": "v0.4_config_f",
+      "config_id": "F",
+      "m1_full_exact_match": "1.0",
+      "m1_95ci": "[1.0000, 1.0000]",
+      "m2_claim_status_match": "1.0",
+      "m2_95ci": "[1.0000, 1.0000]",
+      "delta_m2_minus_m1": "0.0"
+    }
+  ],
+  "workflow_completion": [
+    {
+      "dataset_id": "v0.2_qwen25_3b",
+      "config_id": "A",
+      "n_runs": "48",
+      "workflow_completed_count": "48",
+      "workflow_completion_rate": "1.0",
+      "strict_operational_success_count": "18",
+      "strict_operational_success_rate": "0.375",
+      "llm_calls": "0",
+      "llm_timeouts": "0",
+      "mean_runtime_ms": "4.32",
+      "median_runtime_ms": "3.98"
+    },
+    {
+      "dataset_id": "v0.2_qwen25_3b",
+      "config_id": "B",
+      "n_runs": "48",
+      "workflow_completed_count": "48",
+      "workflow_completion_rate": "1.0",
+      "strict_operational_success_count": "11",
+      "strict_operational_success_rate": "0.2292",
+      "llm_calls": "52",
+      "llm_timeouts": "0",
+      "mean_runtime_ms": "9291.25",
+      "median_runtime_ms": "8510.08"
+    },
+    {
+      "dataset_id": "v0.2_qwen25_3b",
+      "config_id": "C",
+      "n_runs": "48",
+      "workflow_completed_count": "48",
+      "workflow_completion_rate": "1.0",
+      "strict_operational_success_count": "36",
+      "strict_operational_success_rate": "0.75",
+      "llm_calls": "118",
+      "llm_timeouts": "0",
+      "mean_runtime_ms": "16664.04",
+      "median_runtime_ms": "16307.87"
+    },
+    {
+      "dataset_id": "v0.2_qwen25_3b",
+      "config_id": "D",
+      "n_runs": "48",
+      "workflow_completed_count": "48",
+      "workflow_completion_rate": "1.0",
+      "strict_operational_success_count": "44",
+      "strict_operational_success_rate": "0.9167",
+      "llm_calls": "118",
+      "llm_timeouts": "0",
+      "mean_runtime_ms": "16703.92",
+      "median_runtime_ms": "16677.06"
+    },
+    {
+      "dataset_id": "v0.2_qwen25_3b",
+      "config_id": "E",
+      "n_runs": "48",
+      "workflow_completed_count": "48",
+      "workflow_completion_rate": "1.0",
+      "strict_operational_success_count": "48",
+      "strict_operational_success_rate": "1.0",
+      "llm_calls": "130",
+      "llm_timeouts": "0",
+      "mean_runtime_ms": "18914.16",
+      "median_runtime_ms": "18041.12"
+    },
+    {
+      "dataset_id": "v0.3_qwen25_3b_rep",
+      "config_id": "A",
+      "n_runs": "48",
+      "workflow_completed_count": "48",
+      "workflow_completion_rate": "1.0",
+      "strict_operational_success_count": "18",
+      "strict_operational_success_rate": "0.375",
+      "llm_calls": "0",
+      "llm_timeouts": "0",
+      "mean_runtime_ms": "5.38",
+      "median_runtime_ms": "5.01"
+    },
+    {
+      "dataset_id": "v0.3_qwen25_3b_rep",
+      "config_id": "B",
+      "n_runs": "48",
+      "workflow_completed_count": "47",
+      "workflow_completion_rate": "0.9792",
+      "strict_operational_success_count": "11",
+      "strict_operational_success_rate": "0.2292",
+      "llm_calls": "52",
+      "llm_timeouts": "1",
+      "mean_runtime_ms": "223824.51",
+      "median_runtime_ms": "9370.79"
+    },
+    {
+      "dataset_id": "v0.3_qwen25_3b_rep",
+      "config_id": "C",
+      "n_runs": "48",
+      "workflow_completed_count": "48",
+      "workflow_completion_rate": "1.0",
+      "strict_operational_success_count": "36",
+      "strict_operational_success_rate": "0.75",
+      "llm_calls": "118",
+      "llm_timeouts": "0",
+      "mean_runtime_ms": "18028.51",
+      "median_runtime_ms": "17636.5"
+    },
+    {
+      "dataset_id": "v0.3_qwen25_3b_rep",
+      "config_id": "D",
+      "n_runs": "48",
+      "workflow_completed_count": "48",
+      "workflow_completion_rate": "1.0",
+      "strict_operational_success_count": "44",
+      "strict_operational_success_rate": "0.9167",
+      "llm_calls": "118",
+      "llm_timeouts": "0",
+      "mean_runtime_ms": "18824.73",
+      "median_runtime_ms": "18098.11"
+    },
+    {
+      "dataset_id": "v0.3_qwen25_3b_rep",
+      "config_id": "E",
+      "n_runs": "48",
+      "workflow_completed_count": "48",
+      "workflow_completion_rate": "1.0",
+      "strict_operational_success_count": "48",
+      "strict_operational_success_rate": "1.0",
+      "llm_calls": "130",
+      "llm_timeouts": "0",
+      "mean_runtime_ms": "23221.98",
+      "median_runtime_ms": "21255.58"
+    },
+    {
+      "dataset_id": "v0.3_llama32_1b",
+      "config_id": "A",
+      "n_runs": "48",
+      "workflow_completed_count": "48",
+      "workflow_completion_rate": "1.0",
+      "strict_operational_success_count": "18",
+      "strict_operational_success_rate": "0.375",
+      "llm_calls": "0",
+      "llm_timeouts": "0",
+      "mean_runtime_ms": "7.62",
+      "median_runtime_ms": "7.27"
+    },
+    {
+      "dataset_id": "v0.3_llama32_1b",
+      "config_id": "B",
+      "n_runs": "48",
+      "workflow_completed_count": "48",
+      "workflow_completion_rate": "1.0",
+      "strict_operational_success_count": "12",
+      "strict_operational_success_rate": "0.25",
+      "llm_calls": "52",
+      "llm_timeouts": "0",
+      "mean_runtime_ms": "8110.4",
+      "median_runtime_ms": "7670.64"
+    },
+    {
+      "dataset_id": "v0.3_llama32_1b",
+      "config_id": "C",
+      "n_runs": "48",
+      "workflow_completed_count": "48",
+      "workflow_completion_rate": "1.0",
+      "strict_operational_success_count": "36",
+      "strict_operational_success_rate": "0.75",
+      "llm_calls": "118",
+      "llm_timeouts": "1",
+      "mean_runtime_ms": "14544.99",
+      "median_runtime_ms": "12606.16"
+    },
+    {
+      "dataset_id": "v0.3_llama32_1b",
+      "config_id": "D",
+      "n_runs": "48",
+      "workflow_completed_count": "48",
+      "workflow_completion_rate": "1.0",
+      "strict_operational_success_count": "44",
+      "strict_operational_success_rate": "0.9167",
+      "llm_calls": "118",
+      "llm_timeouts": "2",
+      "mean_runtime_ms": "16799.11",
+      "median_runtime_ms": "12291.12"
+    },
+    {
+      "dataset_id": "v0.3_llama32_1b",
+      "config_id": "E",
+      "n_runs": "48",
+      "workflow_completed_count": "47",
+      "workflow_completion_rate": "0.9792",
+      "strict_operational_success_count": "47",
+      "strict_operational_success_rate": "0.9792",
+      "llm_calls": "130",
+      "llm_timeouts": "2",
+      "mean_runtime_ms": "68151.86",
+      "median_runtime_ms": "16262.78"
+    },
+    {
+      "dataset_id": "v0.4_config_f",
+      "config_id": "F",
+      "n_runs": "48",
+      "workflow_completed_count": "48",
+      "workflow_completion_rate": "1.0",
+      "strict_operational_success_count": "48",
+      "strict_operational_success_rate": "1.0",
+      "llm_calls": "0",
+      "llm_timeouts": "0",
+      "mean_runtime_ms": "10.29",
+      "median_runtime_ms": "8.78"
+    }
+  ],
+  "e_vs_f": [
+    {
+      "metric": "Metric 1: Full Benchmark Exact Match",
+      "config_E_qwen": "1.0",
+      "config_F_det": "1.0",
+      "delta_E_minus_F": "0.0"
+    },
+    {
+      "metric": "Metric 2: Fair Claim-Status Match",
+      "config_E_qwen": "1.0",
+      "config_F_det": "1.0",
+      "delta_E_minus_F": "0.0"
+    },
+    {
+      "metric": "Strict Operational Success",
+      "config_E_qwen": "1.0",
+      "config_F_det": "1.0",
+      "delta_E_minus_F": "0.0"
+    },
+    {
+      "metric": "Pooled Unsupported Verified Rate",
+      "config_E_qwen": "0.0",
+      "config_F_det": "0.0",
+      "delta_E_minus_F": "0.0"
+    },
+    {
+      "metric": "Verification Precision",
+      "config_E_qwen": "1.0",
+      "config_F_det": "1.0",
+      "delta_E_minus_F": "0.0"
+    },
+    {
+      "metric": "Verification Recall",
+      "config_E_qwen": "1.0",
+      "config_F_det": "1.0",
+      "delta_E_minus_F": "0.0"
+    },
+    {
+      "metric": "Stale Claim Error Rate",
+      "config_E_qwen": "0.0",
+      "config_F_det": "0.0",
+      "delta_E_minus_F": "0.0"
+    },
+    {
+      "metric": "Total LLM Calls (48 runs)",
+      "config_E_qwen": "130",
+      "config_F_det": "0",
+      "delta_E_minus_F": "130"
+    },
+    {
+      "metric": "Mean Runtime per Run (ms)",
+      "config_E_qwen": "18914.16",
+      "config_F_det": "10.29",
+      "delta_E_minus_F": "18903.87"
+    },
+    {
+      "metric": "Mean Inference Latency (ms)",
+      "config_E_qwen": "18527.53",
+      "config_F_det": "0.0",
+      "delta_E_minus_F": "18527.53"
+    }
+  ]
+}

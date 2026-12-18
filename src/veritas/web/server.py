@@ -91,22 +91,29 @@ class _ShowcaseHandler(BaseHTTPRequestHandler):
             self._send_file(pdf_dir, path.removeprefix("/figures/pdf/"), "application/pdf")
             return
 
-        if path == "/api/overview":
+        if path in {"/api/overview", "/api/overview.json"}:
             self._send_json(200, repo.get_overview())
-        elif path == "/api/baselines":
+        elif path in {"/api/baselines", "/api/baselines.json"}:
             self._send_json(200, repo.get_baselines())
-        elif path == "/api/statistics":
+        elif path in {"/api/statistics", "/api/statistics.json"}:
             self._send_json(200, repo.get_statistics())
-        elif path == "/api/state-recovery":
+        elif path in {"/api/state-recovery", "/api/state-recovery.json"}:
             self._send_json(200, repo.get_state_and_recovery())
-        elif path == "/api/heldout":
+        elif path in {"/api/heldout", "/api/heldout.json"}:
             self._send_json(200, repo.get_heldout())
-        elif path == "/api/llm-telemetry":
+        elif path in {"/api/llm-telemetry", "/api/llm-telemetry.json"}:
             self._send_json(200, repo.get_llm_telemetry())
-        elif path == "/api/claims":
+        elif path in {"/api/claims", "/api/claims.json"}:
             self._send_json(200, repo.get_claims())
-        elif path == "/api/tables":
+        elif path in {"/api/tables", "/api/tables.json"}:
             self._send_json(200, repo.list_tables())
+        elif path.startswith("/api/tables/") and path.endswith(".json"):
+            rel_tbl = path.removeprefix("/api/tables/").removesuffix(".json")
+            tbl = repo.get_table(rel_tbl)
+            if tbl is None:
+                self._send_json(404, {"error": "table_not_found"})
+            else:
+                self._send_json(200, tbl)
         elif path == "/api/table":
             q = parse_qs(parsed.query)
             name = (q.get("name") or [""])[0]
@@ -115,7 +122,7 @@ class _ShowcaseHandler(BaseHTTPRequestHandler):
                 self._send_json(404, {"error": "table_not_found"})
             else:
                 self._send_json(200, tbl)
-        elif path == "/api/figures":
+        elif path in {"/api/figures", "/api/figures.json"}:
             self._send_json(200, repo.list_figures())
         else:
             self._send_json(404, {"error": "unknown_endpoint"})

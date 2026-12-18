@@ -1,0 +1,77 @@
+{
+  "filename": "table_14_runtime_overhead.csv",
+  "columns": [
+    "Dataset",
+    "Cfg",
+    "LLM Calls",
+    "Mean Wall (ms)",
+    "Median Wall (ms)",
+    "Mean Inf (ms)",
+    "Mean CPU (ms)"
+  ],
+  "rows": [
+    {
+      "Dataset": "v0.4_config_f",
+      "Cfg": "F",
+      "LLM Calls": "0",
+      "Mean Wall (ms)": "10.29",
+      "Median Wall (ms)": "8.78",
+      "Mean Inf (ms)": "0.0",
+      "Mean CPU (ms)": "9.77"
+    },
+    {
+      "Dataset": "v0.2_qwen25_3b",
+      "Cfg": "A",
+      "LLM Calls": "0",
+      "Mean Wall (ms)": "4.32",
+      "Median Wall (ms)": "3.98",
+      "Mean Inf (ms)": "0.0",
+      "Mean CPU (ms)": "3.91"
+    },
+    {
+      "Dataset": "v0.2_qwen25_3b",
+      "Cfg": "B",
+      "LLM Calls": "52",
+      "Mean Wall (ms)": "9291.25",
+      "Median Wall (ms)": "8510.08",
+      "Mean Inf (ms)": "9131.37",
+      "Mean CPU (ms)": "28.97"
+    },
+    {
+      "Dataset": "v0.2_qwen25_3b",
+      "Cfg": "C",
+      "LLM Calls": "118",
+      "Mean Wall (ms)": "16664.04",
+      "Median Wall (ms)": "16307.87",
+      "Mean Inf (ms)": "16322.8",
+      "Mean CPU (ms)": "53.39"
+    },
+    {
+      "Dataset": "v0.2_qwen25_3b",
+      "Cfg": "D",
+      "LLM Calls": "118",
+      "Mean Wall (ms)": "16703.92",
+      "Median Wall (ms)": "16677.06",
+      "Mean Inf (ms)": "16350.88",
+      "Mean CPU (ms)": "52.08"
+    },
+    {
+      "Dataset": "v0.2_qwen25_3b",
+      "Cfg": "E",
+      "LLM Calls": "130",
+      "Mean Wall (ms)": "18914.16",
+      "Median Wall (ms)": "18041.12",
+      "Mean Inf (ms)": "18527.53",
+      "Mean CPU (ms)": "65.1"
+    },
+    {
+      "Dataset": "v0.3_llama32_1b",
+      "Cfg": "E",
+      "LLM Calls": "130",
+      "Mean Wall (ms)": "68151.86",
+      "Median Wall (ms)": "16262.78",
+      "Mean Inf (ms)": "66766.11",
+      "Mean CPU (ms)": "89.84"
+    }
+  ]
+}

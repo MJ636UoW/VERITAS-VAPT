@@ -1,0 +1,356 @@
+{
+  "qwen25_3b_v2": [
+    {
+      "config_id": "A",
+      "inference_modes": [
+        "none_baseline"
+      ],
+      "runs": 48,
+      "total_llm_calls": 0,
+      "total_prompt_tokens": 0,
+      "total_eval_tokens": 0,
+      "total_llm_errors": 0,
+      "malformed_or_validation_errors": 0,
+      "hallucinated_ref_errors": 0,
+      "timeouts": 0,
+      "config_b_fallbacks": 0,
+      "digests": [],
+      "quantization_levels": [],
+      "mean_inference_latency_ms": 0.0,
+      "mean_total_runtime_ms": 4.32,
+      "gpu_vram_used_mib_max": null
+    },
+    {
+      "config_id": "B",
+      "inference_modes": [
+        "live_ollama"
+      ],
+      "runs": 48,
+      "total_llm_calls": 52,
+      "total_prompt_tokens": 12961,
+      "total_eval_tokens": 6186,
+      "total_llm_errors": 11,
+      "malformed_or_validation_errors": 0,
+      "hallucinated_ref_errors": 11,
+      "timeouts": 0,
+      "config_b_fallbacks": 11,
+      "digests": [
+        "357c53fb659c5076de1d65ccb0b397446227b71a42be9d1603d46168015c9e4b"
+      ],
+      "quantization_levels": [
+        "Q4_K_M"
+      ],
+      "mean_inference_latency_ms": 9131.37,
+      "mean_total_runtime_ms": 9291.25,
+      "gpu_vram_used_mib_max": 219
+    },
+    {
+      "config_id": "C",
+      "inference_modes": [
+        "live_ollama"
+      ],
+      "runs": 48,
+      "total_llm_calls": 118,
+      "total_prompt_tokens": 26058,
+      "total_eval_tokens": 10497,
+      "total_llm_errors": 12,
+      "malformed_or_validation_errors": 0,
+      "hallucinated_ref_errors": 12,
+      "timeouts": 0,
+      "config_b_fallbacks": 0,
+      "digests": [
+        "357c53fb659c5076de1d65ccb0b397446227b71a42be9d1603d46168015c9e4b"
+      ],
+      "quantization_levels": [
+        "Q4_K_M"
+      ],
+      "mean_inference_latency_ms": 16322.8,
+      "mean_total_runtime_ms": 16664.04,
+      "gpu_vram_used_mib_max": 234
+    },
+    {
+      "config_id": "D",
+      "inference_modes": [
+        "live_ollama"
+      ],
+      "runs": 48,
+      "total_llm_calls": 118,
+      "total_prompt_tokens": 26088,
+      "total_eval_tokens": 10174,
+      "total_llm_errors": 11,
+      "malformed_or_validation_errors": 0,
+      "hallucinated_ref_errors": 11,
+      "timeouts": 0,
+      "config_b_fallbacks": 0,
+      "digests": [
+        "357c53fb659c5076de1d65ccb0b397446227b71a42be9d1603d46168015c9e4b"
+      ],
+      "quantization_levels": [
+        "Q4_K_M"
+      ],
+      "mean_inference_latency_ms": 16350.88,
+      "mean_total_runtime_ms": 16703.92,
+      "gpu_vram_used_mib_max": 171
+    },
+    {
+      "config_id": "E",
+      "inference_modes": [
+        "live_ollama"
+      ],
+      "runs": 48,
+      "total_llm_calls": 130,
+      "total_prompt_tokens": 28625,
+      "total_eval_tokens": 11853,
+      "total_llm_errors": 10,
+      "malformed_or_validation_errors": 0,
+      "hallucinated_ref_errors": 10,
+      "timeouts": 0,
+      "config_b_fallbacks": 0,
+      "digests": [
+        "357c53fb659c5076de1d65ccb0b397446227b71a42be9d1603d46168015c9e4b"
+      ],
+      "quantization_levels": [
+        "Q4_K_M"
+      ],
+      "mean_inference_latency_ms": 18527.53,
+      "mean_total_runtime_ms": 18914.16,
+      "gpu_vram_used_mib_max": 171
+    }
+  ],
+  "qwen25_3b_v3_rep": [
+    {
+      "config_id": "A",
+      "inference_modes": [
+        "none_baseline"
+      ],
+      "runs": 48,
+      "total_llm_calls": 0,
+      "total_prompt_tokens": 0,
+      "total_eval_tokens": 0,
+      "total_llm_errors": 0,
+      "malformed_or_validation_errors": 0,
+      "hallucinated_ref_errors": 0,
+      "timeouts": 0,
+      "config_b_fallbacks": 0,
+      "digests": [],
+      "quantization_levels": [],
+      "mean_inference_latency_ms": 0.0,
+      "mean_total_runtime_ms": 5.38,
+      "gpu_vram_used_mib_max": null
+    },
+    {
+      "config_id": "B",
+      "inference_modes": [
+        "live_ollama"
+      ],
+      "runs": 48,
+      "total_llm_calls": 52,
+      "total_prompt_tokens": 12712,
+      "total_eval_tokens": 5991,
+      "total_llm_errors": 11,
+      "malformed_or_validation_errors": 0,
+      "hallucinated_ref_errors": 10,
+      "timeouts": 1,
+      "config_b_fallbacks": 11,
+      "digests": [
+        "357c53fb659c5076de1d65ccb0b397446227b71a42be9d1603d46168015c9e4b"
+      ],
+      "quantization_levels": [
+        "Q4_K_M"
+      ],
+      "mean_inference_latency_ms": 223472.11,
+      "mean_total_runtime_ms": 223824.51,
+      "gpu_vram_used_mib_max": 0
+    },
+    {
+      "config_id": "C",
+      "inference_modes": [
+        "live_ollama"
+      ],
+      "runs": 48,
+      "total_llm_calls": 118,
+      "total_prompt_tokens": 26058,
+      "total_eval_tokens": 10441,
+      "total_llm_errors": 9,
+      "malformed_or_validation_errors": 0,
+      "hallucinated_ref_errors": 9,
+      "timeouts": 0,
+      "config_b_fallbacks": 0,
+      "digests": [
+        "357c53fb659c5076de1d65ccb0b397446227b71a42be9d1603d46168015c9e4b"
+      ],
+      "quantization_levels": [
+        "Q4_K_M"
+      ],
+      "mean_inference_latency_ms": 16814.31,
+      "mean_total_runtime_ms": 18028.51,
+      "gpu_vram_used_mib_max": 0
+    },
+    {
+      "config_id": "D",
+      "inference_modes": [
+        "live_ollama"
+      ],
+      "runs": 48,
+      "total_llm_calls": 118,
+      "total_prompt_tokens": 26088,
+      "total_eval_tokens": 10469,
+      "total_llm_errors": 10,
+      "malformed_or_validation_errors": 1,
+      "hallucinated_ref_errors": 9,
+      "timeouts": 0,
+      "config_b_fallbacks": 0,
+      "digests": [
+        "357c53fb659c5076de1d65ccb0b397446227b71a42be9d1603d46168015c9e4b"
+      ],
+      "quantization_levels": [
+        "Q4_K_M"
+      ],
+      "mean_inference_latency_ms": 17491.5,
+      "mean_total_runtime_ms": 18824.73,
+      "gpu_vram_used_mib_max": 0
+    },
+    {
+      "config_id": "E",
+      "inference_modes": [
+        "live_ollama"
+      ],
+      "runs": 48,
+      "total_llm_calls": 130,
+      "total_prompt_tokens": 28625,
+      "total_eval_tokens": 12019,
+      "total_llm_errors": 9,
+      "malformed_or_validation_errors": 0,
+      "hallucinated_ref_errors": 9,
+      "timeouts": 0,
+      "config_b_fallbacks": 0,
+      "digests": [
+        "357c53fb659c5076de1d65ccb0b397446227b71a42be9d1603d46168015c9e4b"
+      ],
+      "quantization_levels": [
+        "Q4_K_M"
+      ],
+      "mean_inference_latency_ms": 21544.14,
+      "mean_total_runtime_ms": 23221.98,
+      "gpu_vram_used_mib_max": 0
+    }
+  ],
+  "llama32_1b_v3": [
+    {
+      "config_id": "A",
+      "inference_modes": [
+        "none_baseline"
+      ],
+      "runs": 48,
+      "total_llm_calls": 0,
+      "total_prompt_tokens": 0,
+      "total_eval_tokens": 0,
+      "total_llm_errors": 0,
+      "malformed_or_validation_errors": 0,
+      "hallucinated_ref_errors": 0,
+      "timeouts": 0,
+      "config_b_fallbacks": 0,
+      "digests": [],
+      "quantization_levels": [],
+      "mean_inference_latency_ms": 0.0,
+      "mean_total_runtime_ms": 7.62,
+      "gpu_vram_used_mib_max": null
+    },
+    {
+      "config_id": "B",
+      "inference_modes": [
+        "live_ollama"
+      ],
+      "runs": 48,
+      "total_llm_calls": 52,
+      "total_prompt_tokens": 13057,
+      "total_eval_tokens": 7830,
+      "total_llm_errors": 18,
+      "malformed_or_validation_errors": 0,
+      "hallucinated_ref_errors": 18,
+      "timeouts": 0,
+      "config_b_fallbacks": 18,
+      "digests": [
+        "baf6a787fdffd633537aa2eb51cfd54cb93ff08e28040095462bb63daf552878"
+      ],
+      "quantization_levels": [
+        "Q8_0"
+      ],
+      "mean_inference_latency_ms": 7531.81,
+      "mean_total_runtime_ms": 8110.4,
+      "gpu_vram_used_mib_max": 0
+    },
+    {
+      "config_id": "C",
+      "inference_modes": [
+        "live_ollama"
+      ],
+      "runs": 48,
+      "total_llm_calls": 118,
+      "total_prompt_tokens": 26275,
+      "total_eval_tokens": 11115,
+      "total_llm_errors": 33,
+      "malformed_or_validation_errors": 13,
+      "hallucinated_ref_errors": 19,
+      "timeouts": 1,
+      "config_b_fallbacks": 0,
+      "digests": [
+        "baf6a787fdffd633537aa2eb51cfd54cb93ff08e28040095462bb63daf552878"
+      ],
+      "quantization_levels": [
+        "Q8_0"
+      ],
+      "mean_inference_latency_ms": 13590.15,
+      "mean_total_runtime_ms": 14544.99,
+      "gpu_vram_used_mib_max": 0
+    },
+    {
+      "config_id": "D",
+      "inference_modes": [
+        "live_ollama"
+      ],
+      "runs": 48,
+      "total_llm_calls": 118,
+      "total_prompt_tokens": 26130,
+      "total_eval_tokens": 10780,
+      "total_llm_errors": 30,
+      "malformed_or_validation_errors": 12,
+      "hallucinated_ref_errors": 16,
+      "timeouts": 2,
+      "config_b_fallbacks": 0,
+      "digests": [
+        "baf6a787fdffd633537aa2eb51cfd54cb93ff08e28040095462bb63daf552878"
+      ],
+      "quantization_levels": [
+        "Q8_0"
+      ],
+      "mean_inference_latency_ms": 15829.7,
+      "mean_total_runtime_ms": 16799.11,
+      "gpu_vram_used_mib_max": 0
+    },
+    {
+      "config_id": "E",
+      "inference_modes": [
+        "live_ollama"
+      ],
+      "runs": 48,
+      "total_llm_calls": 130,
+      "total_prompt_tokens": 28729,
+      "total_eval_tokens": 12035,
+      "total_llm_errors": 42,
+      "malformed_or_validation_errors": 21,
+      "hallucinated_ref_errors": 19,
+      "timeouts": 2,
+      "config_b_fallbacks": 0,
+      "digests": [
+        "baf6a787fdffd633537aa2eb51cfd54cb93ff08e28040095462bb63daf552878"
+      ],
+      "quantization_levels": [
+        "Q8_0"
+      ],
+      "mean_inference_latency_ms": 66766.11,
+      "mean_total_runtime_ms": 68151.86,
+      "gpu_vram_used_mib_max": 0
+    }
+  ]
+}

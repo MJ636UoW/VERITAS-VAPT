@@ -1,0 +1,345 @@
+{
+  "filename": "table_07_paired_statistical_comparisons.csv",
+  "columns": [
+    "Comparison",
+    "Metric",
+    "k",
+    "Mean Diff",
+    "95% Boot CI",
+    "p_raw",
+    "Holm p (m=6)",
+    "Test Method"
+  ],
+  "rows": [
+    {
+      "Comparison": "E vs A (qwen2.5:3b)",
+      "Metric": "metric1_full_exact_match",
+      "k": "23",
+      "Mean Diff": "0.9583",
+      "95% Boot CI": "[0.8750, 1.0000]",
+      "p_raw": "5e-05",
+      "Holm p (m=6)": "0.0003",
+      "Test Method": "monte_carlo_sign_flip_20000"
+    },
+    {
+      "Comparison": "E vs A (qwen2.5:3b)",
+      "Metric": "metric2_claim_status_match",
+      "k": "15",
+      "Mean Diff": "0.625",
+      "95% Boot CI": "[0.4167, 0.7917]",
+      "p_raw": "6.1e-05",
+      "Holm p (m=6)": "0.000305",
+      "Test Method": "exhaustive_sign_flip_2^15=32768"
+    },
+    {
+      "Comparison": "E vs A (qwen2.5:3b)",
+      "Metric": "strict_operational_success",
+      "k": "15",
+      "Mean Diff": "0.625",
+      "95% Boot CI": "[0.4167, 0.7917]",
+      "p_raw": "6.1e-05",
+      "Holm p (m=6)": "0.000305",
+      "Test Method": "exhaustive_sign_flip_2^15=32768"
+    },
+    {
+      "Comparison": "E vs B (qwen2.5:3b)",
+      "Metric": "metric1_full_exact_match",
+      "k": "23",
+      "Mean Diff": "0.9583",
+      "95% Boot CI": "[0.8750, 1.0000]",
+      "p_raw": "5e-05",
+      "Holm p (m=6)": "0.0003",
+      "Test Method": "monte_carlo_sign_flip_20000"
+    },
+    {
+      "Comparison": "E vs B (qwen2.5:3b)",
+      "Metric": "metric2_claim_status_match",
+      "k": "19",
+      "Mean Diff": "0.7708",
+      "95% Boot CI": "[0.6042, 0.9167]",
+      "p_raw": "5e-05",
+      "Holm p (m=6)": "0.0003",
+      "Test Method": "monte_carlo_sign_flip_20000"
+    },
+    {
+      "Comparison": "E vs B (qwen2.5:3b)",
+      "Metric": "strict_operational_success",
+      "k": "19",
+      "Mean Diff": "0.7708",
+      "95% Boot CI": "[0.6042, 0.9167]",
+      "p_raw": "5e-05",
+      "Holm p (m=6)": "0.0003",
+      "Test Method": "monte_carlo_sign_flip_20000"
+    },
+    {
+      "Comparison": "E vs C (qwen2.5:3b)",
+      "Metric": "metric1_full_exact_match",
+      "k": "12",
+      "Mean Diff": "0.5",
+      "95% Boot CI": "[0.2917, 0.7083]",
+      "p_raw": "0.000488",
+      "Holm p (m=6)": "0.001952",
+      "Test Method": "exhaustive_sign_flip_2^12=4096"
+    },
+    {
+      "Comparison": "E vs C (qwen2.5:3b)",
+      "Metric": "metric2_claim_status_match",
+      "k": "6",
+      "Mean Diff": "0.25",
+      "95% Boot CI": "[0.0833, 0.4167]",
+      "p_raw": "0.03125",
+      "Holm p (m=6)": "0.09375",
+      "Test Method": "exhaustive_sign_flip_2^6=64"
+    },
+    {
+      "Comparison": "E vs C (qwen2.5:3b)",
+      "Metric": "strict_operational_success",
+      "k": "6",
+      "Mean Diff": "0.25",
+      "95% Boot CI": "[0.0833, 0.4167]",
+      "p_raw": "0.03125",
+      "Holm p (m=6)": "0.09375",
+      "Test Method": "exhaustive_sign_flip_2^6=64"
+    },
+    {
+      "Comparison": "C vs B (qwen2.5:3b)",
+      "Metric": "metric1_full_exact_match",
+      "k": "11",
+      "Mean Diff": "0.4583",
+      "95% Boot CI": "[0.2500, 0.6667]",
+      "p_raw": "0.000977",
+      "Holm p (m=6)": "0.002931",
+      "Test Method": "exhaustive_sign_flip_2^11=2048"
+    },
+    {
+      "Comparison": "C vs B (qwen2.5:3b)",
+      "Metric": "metric2_claim_status_match",
+      "k": "13",
+      "Mean Diff": "0.5208",
+      "95% Boot CI": "[0.3333, 0.7083]",
+      "p_raw": "0.000244",
+      "Holm p (m=6)": "0.000976",
+      "Test Method": "exhaustive_sign_flip_2^13=8192"
+    },
+    {
+      "Comparison": "C vs B (qwen2.5:3b)",
+      "Metric": "strict_operational_success",
+      "k": "13",
+      "Mean Diff": "0.5208",
+      "95% Boot CI": "[0.3333, 0.7083]",
+      "p_raw": "0.000244",
+      "Holm p (m=6)": "0.000976",
+      "Test Method": "exhaustive_sign_flip_2^13=8192"
+    },
+    {
+      "Comparison": "D vs C (qwen2.5:3b)",
+      "Metric": "metric1_full_exact_match",
+      "k": "6",
+      "Mean Diff": "0.25",
+      "95% Boot CI": "[0.0833, 0.4167]",
+      "p_raw": "0.03125",
+      "Holm p (m=6)": "0.0625",
+      "Test Method": "exhaustive_sign_flip_2^6=64"
+    },
+    {
+      "Comparison": "D vs C (qwen2.5:3b)",
+      "Metric": "metric2_claim_status_match",
+      "k": "4",
+      "Mean Diff": "0.1667",
+      "95% Boot CI": "[0.0417, 0.3333]",
+      "p_raw": "0.125",
+      "Holm p (m=6)": "0.25",
+      "Test Method": "exhaustive_sign_flip_2^4=16"
+    },
+    {
+      "Comparison": "D vs C (qwen2.5:3b)",
+      "Metric": "strict_operational_success",
+      "k": "4",
+      "Mean Diff": "0.1667",
+      "95% Boot CI": "[0.0417, 0.3333]",
+      "p_raw": "0.125",
+      "Holm p (m=6)": "0.25",
+      "Test Method": "exhaustive_sign_flip_2^4=16"
+    },
+    {
+      "Comparison": "E vs D (qwen2.5:3b)",
+      "Metric": "metric1_full_exact_match",
+      "k": "6",
+      "Mean Diff": "0.25",
+      "95% Boot CI": "[0.0833, 0.4167]",
+      "p_raw": "0.03125",
+      "Holm p (m=6)": "0.0625",
+      "Test Method": "exhaustive_sign_flip_2^6=64"
+    },
+    {
+      "Comparison": "E vs D (qwen2.5:3b)",
+      "Metric": "metric2_claim_status_match",
+      "k": "2",
+      "Mean Diff": "0.0833",
+      "95% Boot CI": "[0.0000, 0.2083]",
+      "p_raw": "0.5",
+      "Holm p (m=6)": "0.5",
+      "Test Method": "exhaustive_sign_flip_2^2=4"
+    },
+    {
+      "Comparison": "E vs D (qwen2.5:3b)",
+      "Metric": "strict_operational_success",
+      "k": "2",
+      "Mean Diff": "0.0833",
+      "95% Boot CI": "[0.0000, 0.2083]",
+      "p_raw": "0.5",
+      "Holm p (m=6)": "0.5",
+      "Test Method": "exhaustive_sign_flip_2^2=4"
+    },
+    {
+      "Comparison": "F vs A (deterministic)",
+      "Metric": "metric1_full_exact_match",
+      "k": "23",
+      "Mean Diff": "0.9583",
+      "95% Boot CI": "[0.8750, 1.0000]",
+      "p_raw": "5e-05",
+      "Holm p (m=6)": "",
+      "Test Method": "monte_carlo_sign_flip_20000"
+    },
+    {
+      "Comparison": "F vs A (deterministic)",
+      "Metric": "metric2_claim_status_match",
+      "k": "15",
+      "Mean Diff": "0.625",
+      "95% Boot CI": "[0.4167, 0.7917]",
+      "p_raw": "6.1e-05",
+      "Holm p (m=6)": "",
+      "Test Method": "exhaustive_sign_flip_2^15=32768"
+    },
+    {
+      "Comparison": "F vs A (deterministic)",
+      "Metric": "strict_operational_success",
+      "k": "15",
+      "Mean Diff": "0.625",
+      "95% Boot CI": "[0.4167, 0.7917]",
+      "p_raw": "6.1e-05",
+      "Holm p (m=6)": "",
+      "Test Method": "exhaustive_sign_flip_2^15=32768"
+    },
+    {
+      "Comparison": "F vs B (deterministic vs qwen)",
+      "Metric": "metric1_full_exact_match",
+      "k": "23",
+      "Mean Diff": "0.9583",
+      "95% Boot CI": "[0.8750, 1.0000]",
+      "p_raw": "5e-05",
+      "Holm p (m=6)": "",
+      "Test Method": "monte_carlo_sign_flip_20000"
+    },
+    {
+      "Comparison": "F vs B (deterministic vs qwen)",
+      "Metric": "metric2_claim_status_match",
+      "k": "19",
+      "Mean Diff": "0.7708",
+      "95% Boot CI": "[0.6042, 0.9167]",
+      "p_raw": "5e-05",
+      "Holm p (m=6)": "",
+      "Test Method": "monte_carlo_sign_flip_20000"
+    },
+    {
+      "Comparison": "F vs B (deterministic vs qwen)",
+      "Metric": "strict_operational_success",
+      "k": "19",
+      "Mean Diff": "0.7708",
+      "95% Boot CI": "[0.6042, 0.9167]",
+      "p_raw": "5e-05",
+      "Holm p (m=6)": "",
+      "Test Method": "monte_carlo_sign_flip_20000"
+    },
+    {
+      "Comparison": "E vs F (LLM+VERITAS vs Det-VERITAS)",
+      "Metric": "metric1_full_exact_match",
+      "k": "0",
+      "Mean Diff": "0.0",
+      "95% Boot CI": "[0.0000, 0.0000]",
+      "p_raw": "1.0",
+      "Holm p (m=6)": "",
+      "Test Method": "no_non_zero_differences"
+    },
+    {
+      "Comparison": "E vs F (LLM+VERITAS vs Det-VERITAS)",
+      "Metric": "metric2_claim_status_match",
+      "k": "0",
+      "Mean Diff": "0.0",
+      "95% Boot CI": "[0.0000, 0.0000]",
+      "p_raw": "1.0",
+      "Holm p (m=6)": "",
+      "Test Method": "no_non_zero_differences"
+    },
+    {
+      "Comparison": "E vs F (LLM+VERITAS vs Det-VERITAS)",
+      "Metric": "strict_operational_success",
+      "k": "0",
+      "Mean Diff": "0.0",
+      "95% Boot CI": "[0.0000, 0.0000]",
+      "p_raw": "1.0",
+      "Holm p (m=6)": "",
+      "Test Method": "no_non_zero_differences"
+    },
+    {
+      "Comparison": "E vs B (llama3.2:1b)",
+      "Metric": "metric1_full_exact_match",
+      "k": "24",
+      "Mean Diff": "0.9792",
+      "95% Boot CI": "[0.9375, 1.0000]",
+      "p_raw": "5e-05",
+      "Holm p (m=6)": "",
+      "Test Method": "monte_carlo_sign_flip_20000"
+    },
+    {
+      "Comparison": "E vs B (llama3.2:1b)",
+      "Metric": "metric2_claim_status_match",
+      "k": "19",
+      "Mean Diff": "0.75",
+      "95% Boot CI": "[0.5833, 0.8958]",
+      "p_raw": "5e-05",
+      "Holm p (m=6)": "",
+      "Test Method": "monte_carlo_sign_flip_20000"
+    },
+    {
+      "Comparison": "E vs B (llama3.2:1b)",
+      "Metric": "strict_operational_success",
+      "k": "19",
+      "Mean Diff": "0.7292",
+      "95% Boot CI": "[0.5625, 0.8750]",
+      "p_raw": "5e-05",
+      "Holm p (m=6)": "",
+      "Test Method": "monte_carlo_sign_flip_20000"
+    },
+    {
+      "Comparison": "E(llama) vs F(det) Strict Op",
+      "Metric": "metric1_full_exact_match",
+      "k": "0",
+      "Mean Diff": "0.0",
+      "95% Boot CI": "[0.0000, 0.0000]",
+      "p_raw": "1.0",
+      "Holm p (m=6)": "",
+      "Test Method": "no_non_zero_differences"
+    },
+    {
+      "Comparison": "E(llama) vs F(det) Strict Op",
+      "Metric": "metric2_claim_status_match",
+      "k": "0",
+      "Mean Diff": "0.0",
+      "95% Boot CI": "[0.0000, 0.0000]",
+      "p_raw": "1.0",
+      "Holm p (m=6)": "",
+      "Test Method": "no_non_zero_differences"
+    },
+    {
+      "Comparison": "E(llama) vs F(det) Strict Op",
+      "Metric": "strict_operational_success",
+      "k": "1",
+      "Mean Diff": "-0.0208",
+      "95% Boot CI": "[-0.0625, 0.0000]",
+      "p_raw": "1.0",
+      "Holm p (m=6)": "",
+      "Test Method": "exhaustive_sign_flip_2^1=2"
+    }
+  ]
+}

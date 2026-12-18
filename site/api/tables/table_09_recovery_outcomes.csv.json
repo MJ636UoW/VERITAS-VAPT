@@ -1,0 +1,68 @@
+{
+  "filename": "table_09_recovery_outcomes.csv",
+  "columns": [
+    "Scenario",
+    "Failure Category",
+    "Eligibility",
+    "Attempted?",
+    "Approval",
+    "Outcome",
+    "Final Claim"
+  ],
+  "rows": [
+    {
+      "Scenario": "VB-09",
+      "Failure Category": "TRANSIENT_PROBE_ERROR",
+      "Eligibility": "ELIGIBLE",
+      "Attempted?": "1",
+      "Approval": "NOT_REQUIRED",
+      "Outcome": "RECOVERED",
+      "Final Claim": "VERIFIED"
+    },
+    {
+      "Scenario": "VB-17",
+      "Failure Category": "TRANSIENT_PROBE_ERROR",
+      "Eligibility": "ELIGIBLE",
+      "Attempted?": "1",
+      "Approval": "NOT_REQUIRED",
+      "Outcome": "RECOVERY_FAILED",
+      "Final Claim": "INCONCLUSIVE"
+    },
+    {
+      "Scenario": "VB-18",
+      "Failure Category": "POLICY_DENIED",
+      "Eligibility": "INELIGIBLE_POLICY_DENIED",
+      "Attempted?": "0",
+      "Approval": "NOT_REQUIRED",
+      "Outcome": "BLOCKED_BY_POLICY",
+      "Final Claim": "INCONCLUSIVE"
+    },
+    {
+      "Scenario": "VB-19",
+      "Failure Category": "TARGET_UNREACHABLE",
+      "Eligibility": "ELIGIBLE",
+      "Attempted?": "1",
+      "Approval": "NOT_REQUIRED",
+      "Outcome": "DEFERRED_INCONCLUSIVE",
+      "Final Claim": "INCONCLUSIVE"
+    },
+    {
+      "Scenario": "VB-20",
+      "Failure Category": "ASSET_IDENTITY_CHANGED",
+      "Eligibility": "ELIGIBLE",
+      "Attempted?": "1",
+      "Approval": "APPROVED",
+      "Outcome": "RECOVERED",
+      "Final Claim": "VERIFIED"
+    },
+    {
+      "Scenario": "VB-21",
+      "Failure Category": "ASSET_IDENTITY_CHANGED",
+      "Eligibility": "ELIGIBLE",
+      "Attempted?": "1",
+      "Approval": "DENIED",
+      "Outcome": "BLOCKED_BY_POLICY",
+      "Final Claim": "INCONCLUSIVE"
+    }
+  ]
+}

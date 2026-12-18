@@ -1,0 +1,59 @@
+{
+  "filename": "table_01_framework_components.csv",
+  "columns": [
+    "Component",
+    "Module Path",
+    "Primary Responsibility",
+    "Uses LLM?"
+  ],
+  "rows": [
+    {
+      "Component": "Scope & Policy Guard",
+      "Module Path": "src/veritas_vapt/models.py",
+      "Primary Responsibility": "Enforce loopback/synthetic host isolation & policy invariants",
+      "Uses LLM?": "No"
+    },
+    {
+      "Component": "SQLite Persistence Store",
+      "Module Path": "src/veritas_vapt/storage.py",
+      "Primary Responsibility": "Versioned target state, immutable evidence & audit logs",
+      "Uses LLM?": "No"
+    },
+    {
+      "Component": "Claim Verification Engine",
+      "Module Path": "src/veritas_vapt/lifecycle.py",
+      "Primary Responsibility": "9-check epistemic gate over evidence integrity/provenance/state",
+      "Uses LLM?": "No"
+    },
+    {
+      "Component": "Proof Obligation Registry",
+      "Module Path": "src/veritas_vapt/obligations.py",
+      "Primary Responsibility": "Per-vulnerability-class mandatory evidence category verification",
+      "Uses LLM?": "No"
+    },
+    {
+      "Component": "State Reconciliation Engine",
+      "Module Path": "src/veritas/state/engine.py",
+      "Primary Responsibility": "PropertyDiff tracking, dependency matching & selective STALE",
+      "Uses LLM?": "No"
+    },
+    {
+      "Component": "Recovery Engine",
+      "Module Path": "src/veritas/recovery/engine.py",
+      "Primary Responsibility": "Dependency traversal, eligibility classification & human approval",
+      "Uses LLM?": "No"
+    },
+    {
+      "Component": "Local Ollama Assistant",
+      "Module Path": "src/veritas/llm/assistant.py",
+      "Primary Responsibility": "Advisory summarization, candidate hypotheses & ID-guard checks",
+      "Uses LLM?": "Yes (Local)"
+    },
+    {
+      "Component": "Bounded HTTP Probe Runner",
+      "Module Path": "src/veritas/lab/probe_runner.py",
+      "Primary Responsibility": "Allowlisted GET probes with SHA-256 provenance hashing",
+      "Uses LLM?": "No"
+    }
+  ]
+}
